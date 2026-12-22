@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Netgatewaysaver.Core/Netgatewaysaver.Core.csproj" />
+  <Project Path="Netgatewaysaver.Desktop/Netgatewaysaver.Desktop.csproj" />
+  <Project Path="Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj" />
+  <Project Path="Netgatewaysaver.Platform.Linux/Netgatewaysaver.Platform.Linux.csproj" />
+  <Project Path="Netgatewaysaver.Platform.MacOS/Netgatewaysaver.Platform.MacOS.csproj" />
+  <Project Path="Netgatewaysaver.csproj" />
+  <Project Path="Tests/Netgatewaysaver.Tests.csproj" />
+  <Project Path="Tests/Core/Netgatewaysaver.Core.Tests.csproj" />
+</Solution>

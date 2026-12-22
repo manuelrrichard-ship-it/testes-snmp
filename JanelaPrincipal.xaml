@@ -1,0 +1,1458 @@
+<Window x:Class="Netgatewaysaver.JanelaPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:Netgatewaysaver.Controls"
+        Title="Netgatewaysaver" Width="1200" Height="780" MinWidth="1000" MinHeight="640"
+        Background="{StaticResource InkBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{StaticResource DeckBrush}" BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel Margin="0,28,0,24">
+                <StackPanel DockPanel.Dock="Top" Margin="24,0,24,28">
+                    <TextBlock Text="Netgatewaysaver" FontFamily="Bahnschrift, Segoe UI" FontSize="19"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding AdapterText}" Style="{StaticResource Muted}"
+                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding LocalIpText}" Style="{StaticResource Muted}"
+                               FontFamily="Cascadia Mono, Consolas" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="24,0">
+                    <Button Content="Varrer agora" Command="{Binding VarreduraAgoraCommand}"
+                            Style="{StaticResource Primary}" />
+                    <Button Content="Aprovações / Solicitações" Click="OnAprovacoes" Margin="0,8,0,0" Style="{StaticResource Primary}" />
+                    <Button x:Name="UserManagementButton" Content="Gestão de usuários" Click="OnUsuarios" Margin="0,8,0,0" Style="{StaticResource Primary}" />
+                    <Button Content="Encerrar sessão" Click="OnLogout" Margin="0,8,0,0" Style="{StaticResource Primary}" />
+                    <TextBlock Text="Intervalo da varredura" Style="{StaticResource Muted}" Margin="0,18,0,4" />
+                    <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding IntervalIndex}"
+                             HorizontalAlignment="Left">
+                        <ListBoxItem Content="5 s" Padding="0,6,14,6" />
+                        <ListBoxItem Content="10 s" Padding="0,6,14,6" />
+                        <ListBoxItem Content="30 s" Padding="0,6,14,6" />
+                    </ListBox>
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource Muted}"
+                               TextWrapping="Wrap" Margin="0,14,0,0" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ListBox x:Name="Nav" Style="{StaticResource Nav}" SelectedIndex="{Binding SelectedPage}">
+                        <ListBoxItem Content="Painel" />
+                        <ListBoxItem Content="Redes" />
+                        <ListBoxItem Content="Canais" />
+                        <ListBoxItem Content="Velocidade" />
+                        <ListBoxItem Content="Equipamentos" />
+                        <ListBoxItem Content="Tráfego" />
+                        <ListBoxItem Content="Interfaces" />
+                        <ListBoxItem Content="Protocolos" />
+                        <ListBoxItem Content="Pacote" />
+                        <ListBoxItem Content="Terminal" />
+                        <ListBoxItem Content="Inventário" />
+                        <ListBoxItem Content="Monitoramento" />
+                        <ListBoxItem Content="Topologia" />
+                        <ListBoxItem Content="Nmap" />
+                        <ListBoxItem Content="Diagnóstico" />
+                        <ListBoxItem Content="Roteamento" />
+                        <ListBoxItem Content="Busca global" />
+                    </ListBox>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Column="1" Style="{StaticResource Pages}"
+                    SelectedIndex="{Binding SelectedIndex, ElementName=Nav}">
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding HealthScore}" FontFamily="Bahnschrift, Segoe UI"
+                                       FontSize="116" LineHeight="116" LineStackingStrategy="BlockLineHeight"
+                                       Foreground="{Binding HealthScore, Converter={StaticResource ScoreBrush}}" />
+                            <StackPanel VerticalAlignment="Bottom" Margin="18,0,0,18">
+                                <TextBlock Text="{Binding HealthLabel}" FontSize="22" FontWeight="SemiBold" />
+                                <TextBlock Text="saúde da conexão" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Margin="0,0,0,18">
+                            <TextBlock Text="{Binding Connected.DisplaySsid, FallbackValue='Sem Wi-Fi conectado'}"
+                                       FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Right"
+                                       Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="{Binding Connected.Summary, FallbackValue='Os dados de rádio aparecem quando houver conexão Wi-Fi.'}"
+                                       Style="{StaticResource Muted}" HorizontalAlignment="Right" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,12,0,0" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                            <TextBlock Text="Roteador (gateway)" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Gateway.Avg, StringFormat='{}{0:0} ms', FallbackValue='—', TargetNullValue='—'}"
+                                       Style="{StaticResource Readout}" />
+                            <TextBlock Text="{Binding Gateway.Jitter, StringFormat='oscilação {0:0.0} ms', TargetNullValue='oscilação —'}"
+                                       Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Gateway.LossPercent, StringFormat='perda {0:0.#}%'}"
+                                       Style="{StaticResource Muted}" />
+                            <ctl:ControleDeMinigrafico Height="68" Margin="0,12,0,0" ZeroBased="True"
+                                                  Values="{Binding GatewaySeriesValues}"
+                                                  Stroke="{StaticResource AccentBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="24,0">
+                            <TextBlock Text="Internet (1.1.1.1)" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Internet.Avg, StringFormat='{}{0:0} ms', FallbackValue='—', TargetNullValue='—'}"
+                                       Style="{StaticResource Readout}" />
+                            <TextBlock Text="{Binding Internet.Jitter, StringFormat='oscilação {0:0.0} ms', TargetNullValue='oscilação —'}"
+                                       Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Internet.LossPercent, StringFormat='perda {0:0.#}%'}"
+                                       Style="{StaticResource Muted}" />
+                            <ctl:ControleDeMinigrafico Height="68" Margin="0,12,0,0" ZeroBased="True"
+                                                  Values="{Binding InternetSeriesValues}"
+                                                  Stroke="{StaticResource InfoBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="24,0">
+                            <TextBlock Text="Sinal" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Connected.Rssi, StringFormat='{}{0} dBm', FallbackValue='—'}"
+                                       Style="{StaticResource Readout}" />
+                            <TextBlock Text="{Binding Connected.QualityLabel, FallbackValue='sem conexão'}"
+                                       Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding Connected.SignalPercent, StringFormat='{}{0}% do máximo', FallbackValue=' '}"
+                                       Style="{StaticResource Muted}" />
+                            <ctl:ControleDeMinigrafico Height="68" Margin="0,12,0,0"
+                                                  Values="{Binding SignalSeriesValues}"
+                                                  Stroke="{StaticResource GoodBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="3" Margin="24,0,0,0">
+                            <TextBlock Text="Tráfego no adaptador" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding DownMbps, StringFormat='{}{0:0.0} Mbps'}"
+                                       Style="{StaticResource Readout}" />
+                            <TextBlock Text="recebidos" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{Binding UpMbps, StringFormat='{}{0:0.0} Mbps enviados'}"
+                                       Style="{StaticResource Muted}" />
+                            <ctl:ControleDeMinigrafico Height="68" Margin="0,12,0,0" ZeroBased="True"
+                                                  Values="{Binding DownSeriesValues}"
+                                                  Stroke="{StaticResource TextBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding TopFindings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="9" Height="9" Margin="0,5,14,0" VerticalAlignment="Top"
+                                             Fill="{Binding Severidade, Converter={StaticResource SeverityBrush}}" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}"
+                                                   TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Exportar CSV" Style="{StaticResource Ghost}"
+                                Click="OnExport" />
+                        <TextBlock Text="Redes ao redor" Style="{StaticResource PageTitle}" />
+                    </DockPanel>
+
+                    <DockPanel Grid.Row="1" Margin="0,20,0,16">
+                        <ListBox DockPanel.Dock="Right" Style="{StaticResource Segmented}"
+                                 SelectedIndex="{Binding BandFilterIndex}">
+                            <ListBoxItem Content="Todas" />
+                            <ListBoxItem Content="2,4 GHz" />
+                            <ListBoxItem Content="5 GHz" />
+                            <ListBoxItem Content="6 GHz" />
+                        </ListBox>
+                        <Grid HorizontalAlignment="Left" Width="300">
+                            <TextBox Style="{StaticResource Field}"
+                                     Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Buscar por nome ou BSSID" Margin="11,0,0,0"
+                                       VerticalAlignment="Center" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Search}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="2" Style="{StaticResource Table}" ItemsSource="{Binding NetworksView}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Sinal" Width="110" SortMemberPath="Rssi">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ProgressBar Style="{StaticResource Meter}" Margin="0,0,16,0"
+                                                     Value="{Binding SignalPercent, Mode=OneWay}"
+                                                     Foreground="{Binding Rssi, Converter={StaticResource RssiBrush}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="dBm" Width="64" SortMemberPath="Rssi"
+                                                Binding="{Binding Rssi, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Rede" Width="2*" SortMemberPath="Ssid"
+                                                Binding="{Binding DisplaySsid, Mode=OneWay}" />
+                            <DataGridTextColumn Header="BSSID" Width="1.4*" SortMemberPath="Bssid"
+                                                Binding="{Binding Bssid, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+                                        <Setter Property="FontSize" Value="12" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Canal" Width="64" SortMemberPath="Channel"
+                                                Binding="{Binding Channel, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Banda" Width="84" SortMemberPath="Band"
+                                                Binding="{Binding BandLabel, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Wi-Fi" Width="84" SortMemberPath="Generation"
+                                                Binding="{Binding Generation, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Segurança" Width="1.2*" SortMemberPath="Security"
+                                                Binding="{Binding Security, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="150" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <ListBox DockPanel.Dock="Right" Style="{StaticResource Segmented}"
+                                 SelectedIndex="{Binding ChannelBandIndex}">
+                            <ListBoxItem Content="2,4 GHz" />
+                            <ListBoxItem Content="5 GHz" />
+                            <ListBoxItem Content="6 GHz" />
+                        </ListBox>
+                        <TextBlock Text="Espectro e canais" Style="{StaticResource PageTitle}" />
+                    </DockPanel>
+
+                    <ctl:ControleDeEspectro Grid.Row="1" Margin="0,12,0,8"
+                                         Networks="{Binding Spectrum}" Band="{Binding ChannelBand}" />
+
+                    <TextBlock Grid.Row="2" Text="{Binding ChannelAdvice}" TextWrapping="Wrap" Margin="0,0,0,12"
+                               FontSize="14" />
+
+                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding ChannelLoads}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Width="96" Margin="0,0,16,12">
+                                        <TextBlock Text="{Binding Channel, StringFormat='canal {0}'}" />
+                                        <ProgressBar x:Name="Bar" Style="{StaticResource Meter}" Margin="0,5,0,4"
+                                                     Value="{Binding Occupancy, Mode=OneWay}" />
+                                        <TextBlock x:Name="Tag" Style="{StaticResource Muted}"
+                                                   Text="{Binding Occupancy, StringFormat='{}{0:0}%'}" />
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                            <Setter TargetName="Tag" Property="Text" Value="sua rede" />
+                                            <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource InfoBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsBest}" Value="True">
+                                            <Setter TargetName="Tag" Property="Text" Value="melhor canal" />
+                                            <Setter TargetName="Tag" Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                            <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="340" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Margin="0,0,40,0">
+                        <TextBlock Text="Teste de velocidade" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding SpeedLive, StringFormat='{}{0:0.0}'}"
+                                   FontFamily="Bahnschrift, Segoe UI" FontSize="132" LineHeight="132"
+                                   LineStackingStrategy="BlockLineHeight" Margin="0,24,0,0" />
+                        <TextBlock Text="Mbps" Style="{StaticResource Muted}" />
+                        <TextBlock Text="{Binding SpeedPhase}" FontSize="15" Margin="0,18,0,8" />
+                        <ProgressBar Style="{StaticResource Meter}" Maximum="1"
+                                     Value="{Binding SpeedFraction, Mode=OneWay}"
+                                     Foreground="{StaticResource AccentBrush}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                            <Button Content="Iniciar teste" Style="{StaticResource Primary}"
+                                    Command="{Binding ExecutarTesteDeVelocidadeCommand}" />
+                            <Button Content="Cancelar" Style="{StaticResource Ghost}" Margin="12,0,0,0"
+                                    Command="{Binding ExecutarTesteDeVelocidadeCancelCommand}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,24,0,0" MaxWidth="520"
+                                   Text="O teste baixa e envia dados durante cerca de 16 segundos usando os servidores da Cloudflare e, em conexões rápidas, pode consumir centenas de MB. A latência medida durante o teste mostra se a rede engasga sob carga (bufferbloat)." />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Último resultado" Style="{StaticResource Muted}" Margin="0,6,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding LastSpeed.DownMbps, StringFormat='{}{0:0.0}', FallbackValue='—'}"
+                                           Style="{StaticResource Readout}" />
+                                <TextBlock Text="Mbps de download" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding LastSpeed.UpMbps, StringFormat='{}{0:0.0}', FallbackValue='—'}"
+                                           Style="{StaticResource Readout}" />
+                                <TextBlock Text="Mbps de upload" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,22,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding LastSpeed.IdleMs, StringFormat='{}{0:0} ms', FallbackValue='—', TargetNullValue='—'}"
+                                           FontSize="18" />
+                                <TextBlock Text="em repouso" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding LastSpeed.LoadedMs, StringFormat='{}{0:0} ms', FallbackValue='—', TargetNullValue='—'}"
+                                           FontSize="18" />
+                                <TextBlock Text="sob carga" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{Binding LastSpeed.BloatGrade, FallbackValue='—'}" FontSize="18"
+                                           Foreground="{StaticResource AccentBrush}" />
+                                <TextBlock Text="bufferbloat" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Histórico da sessão" Style="{StaticResource Muted}" Margin="0,32,0,8" />
+                        <ItemsControl ItemsSource="{Binding SpeedHistory}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="70" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="40" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding At, StringFormat='HH:mm:ss'}" Style="{StaticResource Muted}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding DownMbps, StringFormat='↓ {0:0.0}'}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding UpMbps, StringFormat='↑ {0:0.0}'}" />
+                                        <TextBlock Grid.Column="3" Text="{Binding BloatGrade}" HorizontalAlignment="Right"
+                                                   Foreground="{StaticResource AccentBrush}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Equipamentos e portas" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding LocalNetworkText}" Style="{StaticResource Muted}"
+                                   FontFamily="Cascadia Mono, Consolas" Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Margin="0,22,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="400" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Margin="0,0,32,0">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <Button Content="Descobrir equipamentos" Style="{StaticResource Primary}"
+                                        Command="{Binding DescobrirHostsCommand}" />
+                                <Button Content="Cancelar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding DescobrirHostsCancelCommand}" />
+                            </StackPanel>
+                            <ProgressBar DockPanel.Dock="Top" Style="{StaticResource Meter}" Maximum="1"
+                                         Margin="0,14,0,6" Foreground="{StaticResource AccentBrush}"
+                                         Value="{Binding DiscoveryFraction, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding DiscoveryStatus}"
+                                       Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                      ItemsSource="{Binding Hosts}" SelectedItem="{Binding SelectedHost}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="IP" Width="1.2*" SortMemberPath="Ip"
+                                                        Binding="{Binding Ip, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Nome" Width="1.5*" SortMemberPath="Label"
+                                                        Binding="{Binding Label, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="MAC" Width="1.5*" SortMemberPath="Mac"
+                                                        Binding="{Binding Mac, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="ms" Width="44" SortMemberPath="RttMs"
+                                                        Binding="{Binding RttText, Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="1">
+                            <TextBlock DockPanel.Dock="Top" Text="Alvo (IP ou nome; só redes privadas)"
+                                       Style="{StaticResource Muted}" />
+                            <TextBox DockPanel.Dock="Top" Style="{StaticResource Field}" Width="300"
+                                     HorizontalAlignment="Left" Margin="0,4,0,16"
+                                     Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock DockPanel.Dock="Top" Text="Portas" Style="{StaticResource Muted}" />
+                            <ListBox DockPanel.Dock="Top" Style="{StaticResource Segmented}"
+                                     HorizontalAlignment="Left" SelectedIndex="{Binding PortPresetIndex}">
+                                <ListBoxItem Content="Rápida" Padding="0,6,16,6"
+                                             ToolTip="15 portas comuns: SSH, Telnet, HTTP(S), SMB, RDP…" />
+                                <ListBoxItem Content="Rede" Padding="0,6,16,6"
+                                             ToolTip="Portas de gerência de equipamentos: SSH, Telnet, HTTP(S), BGP, NETCONF, Smart Install…" />
+                                <ListBoxItem Content="1–1024" Padding="0,6,16,6" />
+                                <ListBoxItem Content="Todas" Padding="0,6,16,6"
+                                             ToolTip="1 a 65535; pode levar alguns minutos" />
+                                <ListBoxItem Content="Livre" Padding="0,6,16,6"
+                                             ToolTip="Informe portas e intervalos, como 22,80,8000-8100" />
+                            </ListBox>
+                            <TextBox DockPanel.Dock="Top" Style="{StaticResource Field}" Width="300"
+                                     HorizontalAlignment="Left" Margin="0,8,0,16"
+                                     IsEnabled="{Binding IsCustomPorts}"
+                                     Text="{Binding CustomPorts, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <Button Content="Escanear portas" Style="{StaticResource Primary}"
+                                        Command="{Binding VerificarPortasCommand}" />
+                                <Button Content="Cancelar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding VerificarPortasCancelCommand}" />
+                                <Button Content="Abrir no terminal" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding AbrirTerminalDoAlvoCommand}"
+                                        ToolTip="Abre SSH (porta 22) ou Telnet (porta 23) para o alvo" />
+                            </StackPanel>
+                            <ProgressBar DockPanel.Dock="Top" Style="{StaticResource Meter}" Maximum="1"
+                                         Margin="0,14,0,6" Foreground="{StaticResource AccentBrush}"
+                                         Value="{Binding ScanFraction, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding ScanStatus}"
+                                       Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                      ItemsSource="{Binding OpenPorts}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Porta" Width="64" SortMemberPath="Port"
+                                                        Binding="{Binding Port, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Serviço" Width="1.2*" SortMemberPath="Service"
+                                                        Binding="{Binding Service, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Detalhe anunciado" Width="2*"
+                                                        Binding="{Binding Banner, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Observação" Width="2*"
+                                                        Binding="{Binding Note, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="ms" Width="44" SortMemberPath="RttMs"
+                                                        Binding="{Binding RttMs, StringFormat='{}{0:0}', Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.1*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Reiniciar como administrador" Style="{StaticResource Ghost}"
+                                    Margin="0,0,10,0" Click="OnRestartAsAdmin"
+                                    Visibility="{Binding NeedsAdmin, Converter={StaticResource BoolToVis}}" />
+                            <Button Content="{Binding CaptureButtonText}" Style="{StaticResource Primary}"
+                                    Command="{Binding AlternarCapturaCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="Tráfego por IP" Style="{StaticResource PageTitle}" />
+                    </DockPanel>
+
+                    <Grid Grid.Row="1" Margin="0,14,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,32,0" MinWidth="200">
+                            <TextBlock Text="{Binding TotalRateText}" Style="{StaticResource Readout}" />
+                            <TextBlock Text="{Binding CaptureStatus}" Style="{StaticResource Muted}"
+                                       TextWrapping="Wrap" MaxWidth="460" />
+                        </StackPanel>
+                        <ctl:ControleDeMinigrafico Grid.Column="1" Height="56" ZeroBased="True"
+                                              Values="{Binding TrafficSeriesValues}"
+                                              Stroke="{StaticResource AccentBrush}" />
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="280" />
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                  ItemsSource="{Binding TrafficView}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="IP" Width="1.2*" SortMemberPath="Key"
+                                                    Binding="{Binding Ip, Mode=OneWay}"
+                                                    ElementStyle="{StaticResource MonoText}" />
+                                <DataGridTextColumn Header="Nome" Width="1.6*" SortMemberPath="Label"
+                                                    Binding="{Binding Label, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Entrada" Width="*" SortMemberPath="BytesIn"
+                                                    Binding="{Binding InText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Saída" Width="*" SortMemberPath="BytesOut"
+                                                    Binding="{Binding OutText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Taxa" Width="*" SortMemberPath="RateBps"
+                                                    Binding="{Binding RateText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Pacotes" Width="0.9*" SortMemberPath="Packets"
+                                                    Binding="{Binding Packets, StringFormat='{}{0:N0}', Mode=OneWay}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Column="1" Margin="28,0,0,0">
+                            <TextBlock Text="Serviços mais ativos" Style="{StaticResource Muted}" Margin="0,0,0,10" />
+                            <ItemsControl ItemsSource="{Binding TopPorts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,7">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding BytesText}"
+                                                       Style="{StaticResource Muted}" Margin="12,0,0,0" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Grid.Row="3" Text="Conexões TCP e portas em escuta neste computador"
+                               Style="{StaticResource Muted}" Margin="0,18,0,8" />
+
+                    <DataGrid Grid.Row="4" Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                              ItemsSource="{Binding Connections}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Proto" Width="56" SortMemberPath="Protocol"
+                                                Binding="{Binding Protocol, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Local" Width="1.4*" SortMemberPath="Local"
+                                                Binding="{Binding Local, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Remoto" Width="1.4*" SortMemberPath="Remote"
+                                                Binding="{Binding Remote, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Estado" Width="*" SortMemberPath="State"
+                                                Binding="{Binding State, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Processo" Width="*" SortMemberPath="Process"
+                                                Binding="{Binding Process, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.2*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="110" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                            <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding ListenModeIndex}"
+                                     Margin="0,0,14,0"
+                                     ToolTip="Automático: começa a escutar assim que um cabo ou adaptador USB for conectado">
+                                <ListBoxItem Content="Automático" />
+                                <ListBoxItem Content="Manual" />
+                            </ListBox>
+                            <Button Content="{Binding L2ButtonText}" Style="{StaticResource Primary}"
+                                    Command="{Binding AlternarCapturaCamada2Command}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Interfaces e switches" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding L2Status}" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                       Margin="0,6,24,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Grid.Row="1" Margin="0,16,0,0" Padding="16,10" Background="{StaticResource DeckBrush}"
+                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="3,0,0,0"
+                            Visibility="{Binding HasDetectedSwitch, Converter={StaticResource BoolToVis}}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Abrir terminal" Style="{StaticResource Ghost}"
+                                    Margin="16,0,0,0" VerticalAlignment="Center"
+                                    Command="{Binding AbrirTerminalDoSwitchDetectadoCommand}"
+                                    Visibility="{Binding CanOpenDetectedSwitch, Converter={StaticResource BoolToVis}}" />
+                            <StackPanel>
+                                <TextBlock Text="Switch detectado" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" />
+                                <TextBlock Text="{Binding DetectedSwitchText}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="2" Margin="0,16,0,0" Style="{StaticResource Table}"
+                              RowStyle="{StaticResource PlainRow}" ItemsSource="{Binding InterfaceList}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Interface" Width="1.4*" SortMemberPath="Name"
+                                                Binding="{Binding Name, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Tipo" Width="0.9*" Binding="{Binding Type, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Estado" Width="1*" Binding="{Binding Status, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Velocidade" Width="0.9*" Binding="{Binding Speed, Mode=OneWay}" />
+                            <DataGridTextColumn Header="IPv4" Width="1.3*" Binding="{Binding Ipv4, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="MAC" Width="1.4*" Binding="{Binding Mac, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Entrada" Width="0.9*" Binding="{Binding DownRate, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Saída" Width="0.9*" Binding="{Binding UpRate, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="3" Margin="0,16,0,6" Style="{StaticResource Muted}"
+                               Text="Vizinhos anunciados por CDP, LLDP e STP (precisa da escuta ligada e do Npcap). Dois cliques abrem o pacote com o endereço de gerência." />
+
+                    <DataGrid Grid.Row="4" Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                              ItemsSource="{Binding NeighborList}" MouseDoubleClick="OnNeighborDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Proto" Width="0.6*" Binding="{Binding Protocol, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Equipamento" Width="1.4*" Binding="{Binding Device, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Porta" Width="0.9*" Binding="{Binding Port, Mode=OneWay}" />
+                            <DataGridTextColumn Header="IP de gerência" Width="1.2*" Binding="{Binding ManagementIp, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Plataforma" Width="1.6*" Binding="{Binding Platform, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Interface" Width="1*" Binding="{Binding Interface, Mode=OneWay}" />
+                            <DataGridTextColumn Header="VLAN" Width="0.5*" Binding="{Binding Vlan, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Visto" Width="0.7*" Binding="{Binding Seen, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="5" Margin="0,16,0,6" Style="{StaticResource Muted}"
+                               Text="Eventos de cabo, adaptadores USB e portas console" />
+
+                    <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding LinkEvents}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="64" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding TimeText}" Style="{StaticResource Muted}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.5*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                            <Button Content="{Binding PauseButtonText}" Style="{StaticResource Ghost}"
+                                    Command="{Binding AlternarPausaDosQuadrosCommand}"
+                                    ToolTip="Congela a lista de quadros para escolher um com calma" />
+                            <Button Content="Abrir pacote" Style="{StaticResource Ghost}" Margin="10,0,10,0"
+                                    Command="{Binding AbrirQuadroSelecionadoCommand}"
+                                    ToolTip="Mostra o quadro selecionado inteiro, campo a campo (ou dê dois cliques na linha)" />
+                            <Button Content="{Binding L2ButtonText}" Style="{StaticResource Primary}"
+                                    Command="{Binding AlternarCapturaCamada2Command}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Protocolos na rede" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding L2Status}" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                       Margin="0,6,24,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" Margin="0,16,0,0" Style="{StaticResource Table}"
+                              RowStyle="{StaticResource PlainRow}" ItemsSource="{Binding ProtocolList}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Protocolo" Width="1.6*" SortMemberPath="Name"
+                                                Binding="{Binding Name, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Pacotes" Width="1*" SortMemberPath="Packets"
+                                                Binding="{Binding Packets, StringFormat='{}{0:N0}', Mode=OneWay}" />
+                            <DataGridTextColumn Header="Pacotes/s" Width="0.9*" SortMemberPath="PacketsPerSecond"
+                                                Binding="{Binding PpsText, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Volume" Width="1*" SortMemberPath="Bytes"
+                                                Binding="{Binding BytesText, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Parcela" Width="0.8*" SortMemberPath="Percent"
+                                                Binding="{Binding PercentText, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2" Margin="0,16,0,6" Style="{StaticResource Muted}"
+                               Text="Quadros recentes (amostra de até 300 por segundo)" />
+
+                    <DataGrid Grid.Row="3" Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                              ItemsSource="{Binding RecentFrames}" SelectedItem="{Binding SelectedFrame}"
+                              MouseDoubleClick="OnFrameDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Hora" Width="100" Binding="{Binding TimeText, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Interface" Width="0.9*" Binding="{Binding Interface, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Protocolo" Width="0.9*" Binding="{Binding Protocol, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Origem" Width="1.3*" Binding="{Binding Source, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Destino" Width="1.3*" Binding="{Binding Destination, Mode=OneWay}"
+                                                ElementStyle="{StaticResource MonoText}" />
+                            <DataGridTextColumn Header="Detalhe" Width="2.6*" Binding="{Binding Info, Mode=OneWay}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.6*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Pacote" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding PacketTitle}" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                   FontFamily="Cascadia Mono, Consolas" Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Margin="0,16,0,0" Style="{StaticResource Table}"
+                              RowStyle="{StaticResource PlainRow}" RowHeight="NaN"
+                              ItemsSource="{Binding PacketFields}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Camada" Width="1*" Binding="{Binding Layer, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                        <Setter Property="Margin" Value="0,6" />
+                                        <Setter Property="VerticalAlignment" Value="Top" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Campo" Width="1.8*" Binding="{Binding Field, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                        <Setter Property="Margin" Value="0,6" />
+                                        <Setter Property="VerticalAlignment" Value="Top" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Valor" Width="3.4*" Binding="{Binding Value, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MonoText}">
+                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                        <Setter Property="Margin" Value="0,6" />
+                                        <Setter Property="VerticalAlignment" Value="Top" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Bytes" Width="0.7*" Binding="{Binding Bytes, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MonoText}">
+                                        <Setter Property="Foreground" Value="{StaticResource MuteBrush}" />
+                                        <Setter Property="Margin" Value="0,6" />
+                                        <Setter Property="VerticalAlignment" Value="Top" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2" Margin="0,14,0,6" Style="{StaticResource Muted}"
+                               Text="Quadro completo em hexadecimal (offset, bytes e ASCII)" />
+
+                    <TextBox Grid.Row="3" Style="{StaticResource Field}" Background="{StaticResource InkBrush}"
+                             FontFamily="Cascadia Mono, Consolas" FontSize="12" IsReadOnly="True"
+                             TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             Text="{Binding PacketHex, Mode=OneWay}" />
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Terminal" Style="{StaticResource PageTitle}" />
+
+                    <WrapPanel Grid.Row="1" Margin="0,16,0,12">
+                        <StackPanel Margin="0,0,18,8">
+                            <TextBlock Text="Conexão" Style="{StaticResource Muted}" />
+                            <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding TerminalProtocolIndex}"
+                                     IsEnabled="{Binding CanConnectTerminal}">
+                                <ListBoxItem Content="SSH" />
+                                <ListBoxItem Content="Telnet" />
+                                <ListBoxItem Content="Console" />
+                            </ListBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,8" Width="190"
+                                    Visibility="{Binding IsNetworkSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Host ou IP" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                            <TextBox Style="{StaticResource Field}"
+                                     Text="{Binding TerminalHost, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,8" Width="70"
+                                    Visibility="{Binding IsNetworkSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Porta" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                            <TextBox Style="{StaticResource Field}"
+                                     Text="{Binding TerminalPort, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,8" Width="130"
+                                    Visibility="{Binding IsSshSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Usuário" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                            <TextBox Style="{StaticResource Field}"
+                                     Text="{Binding TerminalUser, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,8" Width="140"
+                                    Visibility="{Binding IsSshSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Senha (não é salva)" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                            <PasswordBox x:Name="PasswordInput" Style="{StaticResource PasswordField}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,10,8" Visibility="{Binding IsConsoleSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Porta COM (detectadas automaticamente)" Style="{StaticResource Muted}" />
+                            <ListBox Style="{StaticResource Segmented}" ItemsSource="{Binding ComPorts}"
+                                     SelectedItem="{Binding ConsolePort}" MinWidth="120" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,8" Width="90"
+                                    Visibility="{Binding IsConsoleSession, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Baud" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                            <TextBox Style="{StaticResource Field}"
+                                     Text="{Binding ConsoleBaud, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,8">
+                            <Button Content="Conectar" Style="{StaticResource Primary}" Click="OnTerminalConnect"
+                                    IsEnabled="{Binding CanConnectTerminal}" />
+                            <Button Content="Desconectar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                    Command="{Binding DesconectarTerminalCommand}" />
+                            <Button Content="Limpar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                    Command="{Binding LimparTerminalCommand}" />
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <TextBox x:Name="TerminalBox" Grid.Row="2" Style="{StaticResource Field}"
+                             Background="{StaticResource InkBrush}" Padding="6"
+                             FontFamily="Cascadia Mono, Consolas" FontSize="13"
+                             IsReadOnly="True" IsReadOnlyCaretVisible="False" AcceptsReturn="True" AcceptsTab="True"
+                             TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             Text="{Binding TerminalText, Mode=OneWay}"
+                             PreviewKeyDown="OnTerminalKeyDown" PreviewTextInput="OnTerminalTextInput"
+                             TextChanged="AoAlterarTextoDoTerminal" MouseDown="AoClicarNoTerminal" />
+
+                    <StackPanel Grid.Row="3" Margin="0,8,0,0">
+                        <TextBlock Text="{Binding TerminalStatus}" Style="{StaticResource Muted}" />
+                        <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Text="Digite direto no terminal; Tab, ? e setas funcionam no equipamento. Ctrl+C e Ctrl+Z vão para ele. Use Ctrl+Insert para copiar o texto selecionado e Shift+Insert ou Ctrl+V para colar." />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="360" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,28,0">
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="{Binding FormTitle}" Style="{StaticResource PageTitle}" FontSize="20" />
+
+                            <TextBlock Text="Nome" Style="{StaticResource Muted}" Margin="0,16,0,3" />
+                            <TextBox Style="{StaticResource Field}" Text="{Binding FormName, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Endereço IP ou host" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <TextBox Style="{StaticResource Field}" Text="{Binding FormAddress, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Tipo" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding FormTypeIndex}">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBoxItem Content="Switch" Padding="0,5,14,5" />
+                                <ListBoxItem Content="Roteador" Padding="0,5,14,5" />
+                                <ListBoxItem Content="OLT" Padding="0,5,14,5" />
+                                <ListBoxItem Content="Transporte óptico" Padding="0,5,14,5" />
+                                <ListBoxItem Content="Servidor" Padding="0,5,14,5" />
+                                <ListBoxItem Content="Outro" Padding="0,5,14,5" />
+                            </ListBox>
+
+                            <TextBlock Text="Fabricante" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <TextBox Style="{StaticResource Field}" Text="{Binding FormVendor, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Localização" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <TextBox Style="{StaticResource Field}" Text="{Binding FormLocation, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Número de série (opcional)" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <TextBox Style="{StaticResource Field}" Text="{Binding FormSerialNumber, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <Border Height="1" Background="{StaticResource LineBrush}" Margin="0,20,0,4" />
+
+                            <TextBlock Text="Monitoramento" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding FormMonitorIndex}" HorizontalAlignment="Left">
+                                <ListBoxItem Content="SNMP ligado" Padding="0,5,16,5" />
+                                <ListBoxItem Content="Só inventário" Padding="0,5,16,5" />
+                            </ListBox>
+
+                            <TextBlock Text="Versão do SNMP" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <ListBox Style="{StaticResource Segmented}" SelectedIndex="{Binding FormVersionIndex}" HorizontalAlignment="Left"
+                                     ToolTip="v1/v2c usam community sem criptografia. v3 usa SHA-256 e AES-128 (authPriv).">
+                                <ListBoxItem Content="v1" Padding="0,5,16,5" />
+                                <ListBoxItem Content="v2c" Padding="0,5,16,5" />
+                                <ListBoxItem Content="v3 (SHA-256/AES-128)" Padding="0,5,16,5" />
+                            </ListBox>
+
+                            <TextBlock Text="Comunidade (SNMPv1/v2c — protegida pelo Windows)" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <PasswordBox x:Name="CommunityInput" Style="{StaticResource PasswordField}" />
+
+                            <TextBlock Text="Usuário SNMPv3 (USM)" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <TextBox x:Name="SnmpV3UserInput" Style="{StaticResource Field}" Text="{Binding FormSnmpV3UserName, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Senha de autenticação (SHA-256)" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <PasswordBox x:Name="SnmpV3AuthInput" Style="{StaticResource PasswordField}" />
+
+                            <TextBlock Text="Senha de privacidade (AES-128)" Style="{StaticResource Muted}" Margin="0,12,0,3" />
+                            <PasswordBox x:Name="SnmpV3PrivacyInput" Style="{StaticResource PasswordField}" />
+                            <TextBlock Text="SNMPv3 exige senhas distintas de pelo menos 8 bytes. Ao editar, deixe as senhas vazias para conservar as atuais." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0" />
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Porta" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                                    <TextBox Style="{StaticResource Field}" Text="{Binding FormPort, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Intervalo (s)" Style="{StaticResource Muted}" Margin="0,0,0,3" />
+                                    <TextBox Style="{StaticResource Field}" Text="{Binding FormPoll, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                <Button Content="Salvar" Style="{StaticResource Primary}" Click="OnDeviceSave" />
+                                <Button Content="Testar SNMP" Style="{StaticResource Ghost}" Margin="10,0,0,0" Click="OnDeviceTest" />
+                                <Button Content="Limpar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Click="OnDeviceClear" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding FormStatus}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <DockPanel Grid.Column="1">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Content="Editar" Style="{StaticResource Ghost}" Click="OnDeviceEdit" />
+                                <Button Content="Remover" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding RemoverDispositivoSelecionadoCommand}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Inventário" Style="{StaticResource PageTitle}" />
+                                <TextBlock Text="{Binding SummaryText}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                  ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Estado" Width="1.2*" SortMemberPath="StatusText">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="9" Height="9" Margin="0,0,8,0"
+                                                         Fill="{Binding StatusSeverity, Converter={StaticResource SeverityBrush}}" />
+                                                <TextBlock Text="{Binding StatusText}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Nome" Width="1.3*" Binding="{Binding Name, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Endereço" Width="1.2*" Binding="{Binding Address, Mode=OneWay}"
+                                                    ElementStyle="{StaticResource MonoText}" />
+                                <DataGridTextColumn Header="Tipo" Width="1*" Binding="{Binding Type, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Fabricante" Width="1*" Binding="{Binding Vendor, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Local" Width="1*" Binding="{Binding Location, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Última consulta" Width="1*" Binding="{Binding LastPollText, Mode=OneWay}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.15*" />
+                        <RowDefinition Height="1.25*" />
+                        <RowDefinition Height="1*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                            <StackPanel Margin="0,0,28,0">
+                                <TextBlock Text="{Binding AlarmsCritical}" Style="{StaticResource Readout}"
+                                           Foreground="{StaticResource BadBrush}" />
+                                <TextBlock Text="alarmes críticos" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding AlarmsWarning}" Style="{StaticResource Readout}"
+                                           Foreground="{StaticResource WarnBrush}" />
+                                <TextBlock Text="avisos" Style="{StaticResource Muted}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Monitoramento SNMP" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding SummaryText}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                            <TextBlock Text="{Binding LastAlarmText}" Foreground="{StaticResource WarnBrush}" FontSize="12" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Grid Grid.Row="1" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="400" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}" Margin="0,0,24,0"
+                                  ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Estado" Width="1.3*" SortMemberPath="StatusText">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="9" Height="9" Margin="0,0,8,0"
+                                                         Fill="{Binding StatusSeverity, Converter={StaticResource SeverityBrush}}" />
+                                                <TextBlock Text="{Binding StatusText}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Equipamento" Width="1.4*" Binding="{Binding Name, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Entrada" Width="1*" Binding="{Binding InText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Saída" Width="1*" Binding="{Binding OutText, Mode=OneWay}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <DockPanel Grid.Column="1">
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding DeviceChartTitle}" Style="{StaticResource Muted}" />
+                            <WrapPanel DockPanel.Dock="Top" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding SelectedDevice.UptimeText, StringFormat='uptime {0}'}" Margin="0,0,18,0" />
+                                <TextBlock Text="{Binding SelectedDevice.CpuText, StringFormat='CPU {0}'}" Margin="0,0,18,0" />
+                                <TextBlock Text="{Binding SelectedDevice.InterfacesText, StringFormat='interfaces: {0}'}" Margin="0,0,18,0" />
+                            </WrapPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding SelectedDevice.ErrorText}" Foreground="{StaticResource WarnBrush}"
+                                       FontSize="12" TextWrapping="Wrap" />
+                            <ctl:ControleDeGrafico Series="{Binding DeviceChart}" Unit="bps" MinHeight="110" />
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="340" />
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}" Margin="0,0,24,0"
+                                  ItemsSource="{Binding SelectedInterfaces}" SelectedItem="{Binding SelectedInterface}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Interface" Width="1.3*" SortMemberPath="Index" Binding="{Binding Name, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Descrição" Width="1.2*" Binding="{Binding Alias, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Estado" Width="0.9*" SortMemberPath="OperUp" Binding="{Binding StatusText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Velocidade" Width="0.9*" SortMemberPath="SpeedBps" Binding="{Binding SpeedText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Entrada" Width="0.9*" SortMemberPath="InBps" Binding="{Binding InText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Saída" Width="0.9*" SortMemberPath="OutBps" Binding="{Binding OutText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Uso" Width="0.6*" SortMemberPath="UtilPercent" Binding="{Binding UtilText, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Erros" Width="0.6*" SortMemberPath="ErrorsDelta" Binding="{Binding ErrorsDelta, Mode=OneWay}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <DockPanel Grid.Column="1">
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding InterfaceChartTitle}" Style="{StaticResource Muted}" />
+                            <ctl:ControleDeGrafico Series="{Binding InterfaceChart}" Unit="bps" MinHeight="100" />
+                        </DockPanel>
+                    </Grid>
+
+                    <DockPanel Grid.Row="3" Margin="0,12,0,0">
+                        <TextBlock DockPanel.Dock="Top" Text="Alarmes (ativos primeiro, depois os resolvidos)" Style="{StaticResource Muted}" Margin="0,0,0,6" />
+                        <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}" ItemsSource="{Binding AlarmRows}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Grau" Width="0.7*" SortMemberPath="Severidade">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Ellipse Width="10" Height="10" HorizontalAlignment="Left"
+                                                     Fill="{Binding Severidade, Converter={StaticResource SeverityBrush}}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Equipamento" Width="1.2*" Binding="{Binding Device, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Alarme" Width="1.6*" Binding="{Binding Title, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Detalhe" Width="3*" Binding="{Binding Detail, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Desde" Width="1.1*" Binding="{Binding Since, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Vezes" Width="0.6*" Binding="{Binding Count, Mode=OneWay}" />
+                                <DataGridTextColumn Header="Estado" Width="1.4*" Binding="{Binding State, Mode=OneWay}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Diagrama de conexões" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding TopologyStatus}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Margin="0,16,0,10" Background="{StaticResource DeckBrush}"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4">
+                        <ctl:ControleDeTopologia Graph="{Binding Topology}" />
+                    </Border>
+
+                    <TextBlock Grid.Row="2" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                               Text="Arraste os dispositivos para reorganizar. Linhas tracejadas são ligações físicas (CDP e LLDP); linhas cheias são tráfego, mais grossas quanto maior a taxa. Endereços públicos aparecem agrupados em Internet. O tráfego precisa da escuta ligada." />
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Nmap" Style="{StaticResource PageTitle}" />
+
+                    <Grid Grid.Row="1" Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="420" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Margin="0,0,28,0">
+                            <TextBlock DockPanel.Dock="Top" Text="Executável do nmap" Style="{StaticResource Muted}" />
+                            <TextBox DockPanel.Dock="Top" Style="{StaticResource Field}" Margin="0,4,0,14"
+                                     FontFamily="Cascadia Mono, Consolas" FontSize="12"
+                                     Text="{Binding NmapPath, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock DockPanel.Dock="Top" Text="Alvo (IP, nome ou rede privada)" Style="{StaticResource Muted}" />
+                            <DockPanel DockPanel.Dock="Top" Margin="0,4,0,14">
+                                <Button DockPanel.Dock="Right" Content="Minha rede" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding UsarMinhaRedeNoNmapCommand}" />
+                                <TextBox Style="{StaticResource Field}" Text="{Binding NmapTarget, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+
+                            <TextBlock DockPanel.Dock="Top" Text="Perfil" Style="{StaticResource Muted}" />
+                            <ListBox DockPanel.Dock="Top" Style="{StaticResource Segmented}" SelectedIndex="{Binding NmapProfileIndex}"
+                                     HorizontalAlignment="Left">
+                                <ListBoxItem Content="Descoberta" Padding="0,6,12,6" />
+                                <ListBoxItem Content="Portas" Padding="0,6,12,6" />
+                                <ListBoxItem Content="Rede" Padding="0,6,12,6" />
+                                <ListBoxItem Content="SNMP" Padding="0,6,12,6" />
+                                <ListBoxItem Content="Serviços" Padding="0,6,12,6" />
+                                <ListBoxItem Content="SO" Padding="0,6,12,6" />
+                            </ListBox>
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding NmapProfileHint}" Style="{StaticResource Muted}"
+                                       TextWrapping="Wrap" Margin="0,4,0,12" />
+
+                            <TextBlock DockPanel.Dock="Top" Text="Portas (opcional, como 22,80,8000-8100)" Style="{StaticResource Muted}" />
+                            <TextBox DockPanel.Dock="Top" Style="{StaticResource Field}" Margin="0,4,0,14"
+                                     Text="{Binding NmapPorts, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <Button Content="Executar nmap" Style="{StaticResource Primary}" Command="{Binding ExecutarNmapCommand}" />
+                                <Button Content="Cancelar" Style="{StaticResource Ghost}" Margin="10,0,0,0"
+                                        Command="{Binding ExecutarNmapCancelCommand}" />
+                            </StackPanel>
+                            <ProgressBar DockPanel.Dock="Top" Style="{StaticResource Meter}" Maximum="1" Margin="0,14,0,6"
+                                         Foreground="{StaticResource AccentBrush}" Value="{Binding NmapFraction, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding NmapStatus}" Style="{StaticResource Muted}"
+                                       TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                      ItemsSource="{Binding NmapHosts}" SelectedItem="{Binding SelectedNmapHost}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="IP" Width="1.1*" Binding="{Binding Ip, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Nome" Width="1.1*" Binding="{Binding Label, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Fabricante" Width="1.3*" Binding="{Binding MacText, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Portas" Width="0.8*" Binding="{Binding OpenPortsText, Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="1">
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <Button DockPanel.Dock="Right" Content="Adicionar ao inventário" Style="{StaticResource Primary}"
+                                        VerticalAlignment="Top" Command="{Binding AdicionarNmapAoInventarioCommand}" />
+                                <StackPanel>
+                                    <TextBlock Text="{Binding SelectedNmapHost.Ip, FallbackValue='Selecione um equipamento da lista'}"
+                                               FontSize="18" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding SelectedNmapHost.OsText, StringFormat='Sistema: {0}', FallbackValue=' '}"
+                                               Style="{StaticResource Muted}" Margin="0,3,0,0" />
+                                    <TextBlock Text="{Binding SelectedNmapHost.LatencyText, StringFormat='Latência: {0}', FallbackValue=' '}"
+                                               Style="{StaticResource Muted}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                      ItemsSource="{Binding NmapHostPorts}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Porta" Width="0.7*" SortMemberPath="Port" Binding="{Binding Port, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Proto" Width="0.6*" Binding="{Binding Protocol, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Estado" Width="1*" Binding="{Binding State, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Serviço" Width="1.1*" Binding="{Binding Service, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Versão" Width="2.4*" Binding="{Binding Version, Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Diagnóstico" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding HealthScore, StringFormat='nota {0}'}" VerticalAlignment="Bottom"
+                                   Margin="18,0,0,3" FontSize="15"
+                                   Foreground="{Binding HealthScore, Converter={StaticResource ScoreBrush}}" />
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" Margin="0,24,0,0" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Findings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="3,0,0,0" Padding="16,2,0,2" Margin="0,0,0,22"
+                                            BorderBrush="{Binding Severidade, Converter={StaticResource SeverityBrush}}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}"
+                                                       FontSize="13" TextWrapping="Wrap" MaxWidth="720"
+                                                       HorizontalAlignment="Left" Margin="0,3,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <DockPanel>
+                        <StackPanel>
+                            <TextBlock Text="Roteamento OSPF / BGP" Style="{StaticResource PageTitle}"/>
+                            <TextBlock Text="Rotas obtidas via SNMP, caminho calculado e capacidade conhecida dos enlaces." Style="{StaticResource Muted}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                        <Button DockPanel.Dock="Right" Content="Atualizar coleta SNMP" Command="{Binding AtualizarColetaDeRotasCommand}" Style="{StaticResource Primary}" Padding="18,9"/>
+                    </DockPanel>
+                    <TextBlock Grid.Row="1" Text="{Binding RoutingStatus}" Style="{StaticResource Muted}" Margin="0,16,0,14" TextWrapping="Wrap"/>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="2*"/><RowDefinition Height="150"/><RowDefinition Height="170"/></Grid.RowDefinitions>
+                        <GroupBox Header="Tabela de rotas IPv4" Margin="0,0,12,12">
+                            <DataGrid ItemsSource="{Binding RoutingEntries}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Equipamento" Binding="{Binding Device}" Width="*"/>
+                                    <DataGridTextColumn Header="IP" Binding="{Binding DeviceIp}" Width="105"/>
+                                    <DataGridTextColumn Header="Destino" Binding="{Binding Destination}" Width="115"/>
+                                    <DataGridTextColumn Header="Máscara" Binding="{Binding Mask}" Width="110"/>
+                                    <DataGridTextColumn Header="Next-hop" Binding="{Binding NextHop}" Width="115"/>
+                                    <DataGridTextColumn Header="Métrica" Binding="{Binding Metric}" Width="65"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Column="1" Header="Cálculo de caminho Dijkstra" Margin="0,0,0,12">
+                            <StackPanel Margin="12">
+                                <TextBlock Text="IP de origem (roteador cadastrado)" Style="{StaticResource Muted}"/>
+                                <TextBox Text="{Binding RouteOrigin, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10"/>
+                                <TextBlock Text="IP de destino ou host" Style="{StaticResource Muted}"/>
+                                <TextBox Text="{Binding RouteDestination, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10"/>
+                                <Button Content="Calcular melhor caminho" Command="{Binding CalcularRotaCommand}" Style="{StaticResource Primary}" HorizontalAlignment="Left" Padding="16,8"/>
+                                <TextBlock Text="{Binding RouteResult}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Grid.Row="1" Header="Vizinhos BGP">
+                            <DataGrid ItemsSource="{Binding RoutingPeers}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Equipamento" Binding="{Binding Device}" Width="*"/>
+                                    <DataGridTextColumn Header="Peer" Binding="{Binding PeerAddress}" Width="150"/>
+                                    <DataGridTextColumn Header="AS" Binding="{Binding AsNumber}" Width="90"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding State}" Width="130"/>
+                                    <DataGridTextColumn Header="OID" Binding="{Binding Oid}" Width="2*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Row="1" Grid.Column="1" Header="Árvore OID coletada" Margin="0,0,0,0">
+                            <TreeView ItemsSource="{Binding OidRoots}">
+                                <TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                        <StackPanel Orientation="Horizontal" ToolTip="{Binding Oid}"><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Value}" Style="{StaticResource Muted}" Margin="8,0,0,0"/></StackPanel>
+                                    </HierarchicalDataTemplate>
+                                </TreeView.ItemTemplate>
+                            </TreeView>
+                        </GroupBox>
+                        <GroupBox Grid.Row="2" Grid.ColumnSpan="2" Header="Rotas BGP recebidas pelo equipamento">
+                            <DataGrid ItemsSource="{Binding BgpRoutes}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Prefixo" Binding="{Binding Prefix}" Width="130"/>
+                                    <DataGridTextColumn Header="Peer" Binding="{Binding PeerAddress}" Width="120"/>
+                                    <DataGridTextColumn Header="Next-hop" Binding="{Binding NextHop}" Width="120"/>
+                                    <DataGridTextColumn Header="AS-PATH" Binding="{Binding AsPath}" Width="2*"/>
+                                    <DataGridTextColumn Header="LOCAL_PREF" Binding="{Binding LocalPref}" Width="95"/>
+                                    <DataGridTextColumn Header="MED" Binding="{Binding Med}" Width="70"/>
+                                    <DataGridCheckBoxColumn Header="Melhor" Binding="{Binding IsBest}" Width="65"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="40,32,40,28">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Busca global da rede" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="Pesquisa no inventário, endereços IP, MACs aprendidos, rotas, peers BGP, vizinhos L2 e quadros recentes." Style="{StaticResource Muted}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <DockPanel Grid.Row="1" Margin="0,20,0,16">
+                        <Button DockPanel.Dock="Right" Content="Pesquisar" Command="{Binding PesquisarRedeCommand}" Style="{StaticResource Primary}" Padding="18,8"/>
+                        <TextBox Text="{Binding GlobalSearch, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" Margin="0,0,10,0" Height="36"/>
+                    </DockPanel>
+                    <Grid Grid.Row="2">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock Text="{Binding SearchStatus}" Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding SearchResults}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="130"/>
+                                <DataGridTextColumn Header="Valor" Binding="{Binding Value}" Width="220"/>
+                                <DataGridTextColumn Header="Equipamento / endereço" Binding="{Binding Device}" Width="220"/>
+                                <DataGridTextColumn Header="Detalhes" Binding="{Binding Detail}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
+    <RootNamespace>Netgatewaysaver</RootNamespace>
+    <AssemblyName>Netgatewaysaver</AssemblyName>
+    <Version>4.1.0-preview.8</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <Compile Remove="Netgatewaysaver.Core/**/*.cs" />
+    <Compile Remove="Netgatewaysaver.Desktop/**/*.cs" />
+    <Compile Remove="Netgatewaysaver.Platform.Windows/**/*.cs" />
+    <Compile Remove="Plataformas/Windows/**/*.cs" />
+    <Compile Remove="Plataformas/Linux/**/*.cs" />
+    <Compile Remove="Plataformas/MacOS/**/*.cs" />
+    <Compile Remove="Models/**/*.cs" />
+    <Compile Remove="Services/**/*.cs" />
+    <Compile Remove="Security/AutenticacaoLocal.cs" />
+    <Compile Remove="Security/ControleDeAcesso.cs" />
+    <Compile Remove="Security/SessaoAplicacao.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Netgatewaysaver.Core/Netgatewaysaver.Core.csproj" />
+    <ProjectReference Include="Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+</Project>
