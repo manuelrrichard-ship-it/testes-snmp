@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <RootNamespace>Netgatewaysaver</RootNamespace>
+    <AssemblyName>Netgatewaysaver.Platform.MacOS</AssemblyName>
+    <Version>4.1.0-preview.8</Version>
+	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	  <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj" />
+    <Compile Include="../Plataformas/MacOS/**/*.cs" Link="Plataforma/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

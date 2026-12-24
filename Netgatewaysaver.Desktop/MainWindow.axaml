@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Netgatewaysaver.Desktop.JanelaPrincipal"
+        Width="1040" Height="720" MinWidth="820" MinHeight="560"
+        Title="Netgatewaysaver · Engenharia de redes"
+        Background="#1E1E1E">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="*">
+    <Border Grid.Row="0" Background="#252526" Padding="24,18" BorderBrush="#3E3E42" BorderThickness="0,0,0,1">
+      <StackPanel Spacing="5">
+        <TextBlock Text="NETGATEWAYSAVER" Foreground="#D4D4D4" FontSize="12" FontWeight="Bold"/>
+        <TextBlock Text="Engenharia e observabilidade de redes" Foreground="#A78BFA" FontSize="25" FontWeight="SemiBold"/>
+        <TextBlock Text="Prévia multiplataforma · painel técnico de capacidades" Foreground="#9D9D9D" FontSize="13"/>
+        <TextBlock Text="Provedores nativos selecionados automaticamente para o sistema operacional." Foreground="#D7BA7D" FontSize="11"/>
+      </StackPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="24" RowDefinitions="Auto,Auto,*" ColumnDefinitions="*">
+      <Border Grid.Row="0" Background="#252526" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="8" Padding="16">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="24" RowSpacing="8">
+          <StackPanel Grid.Column="0" Spacing="4"><TextBlock Text="PLATAFORMA" Foreground="#9D9D9D" FontSize="10"/><TextBlock Text="{Binding Plataforma}" Foreground="#D4D4D4" FontSize="14"/></StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="RUNTIME" Foreground="#9D9D9D" FontSize="10"/><TextBlock Text="{Binding Runtime}" Foreground="#D4D4D4" FontSize="14"/></StackPanel>
+          <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Versao}" Foreground="#A78BFA" FontSize="12"/>
+        </Grid>
+      </Border>
+      <StackPanel Grid.Row="1" Margin="0,24,0,12" Spacing="4">
+        <TextBlock Text="Capacidades detectadas" Foreground="#D4D4D4" FontSize="19" FontWeight="SemiBold"/>
+        <TextBlock Text="A disponibilidade real é verificada no ambiente; capacidades pendentes não são anunciadas como implementadas." Foreground="#9D9D9D" FontSize="12" TextWrapping="Wrap"/>
+      </StackPanel>
+      <ScrollViewer Grid.Row="2">
+        <ItemsControl ItemsSource="{Binding Capacidades}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Background="#252526" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="7" Padding="14" Margin="0,0,0,8">
+                <Grid ColumnDefinitions="190,*" ColumnSpacing="18">
+                  <TextBlock Grid.Column="0" Text="{Binding Identificador}" Foreground="#C586C0" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                  <StackPanel Grid.Column="1" Spacing="5">
+                    <TextBlock Text="{Binding Estado}" Foreground="#A78BFA" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Descricao}" Foreground="#D4D4D4" FontSize="12" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
