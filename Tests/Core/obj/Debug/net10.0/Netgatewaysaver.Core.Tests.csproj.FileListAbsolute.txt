@@ -1,0 +1,5 @@
+C:\Netgatewaysaver\Tests\Core\obj\Debug\net10.0\Netgatewaysaver.Core.Tests.csproj.AssemblyReference.cache
+C:\Netgatewaysaver\Tests\Core\obj\Debug\net10.0\Netgatewaysaver.Core.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Netgatewaysaver\Tests\Core\obj\Debug\net10.0\Netgatewaysaver.Core.Tests.AssemblyInfoInputs.cache
+C:\Netgatewaysaver\Tests\Core\obj\Debug\net10.0\Netgatewaysaver.Core.Tests.AssemblyInfo.cs
+C:\Netgatewaysaver\Tests\Core\obj\Debug\net10.0\Netgatewaysaver.Core.Tests.csproj.CoreCompileInputs.cache

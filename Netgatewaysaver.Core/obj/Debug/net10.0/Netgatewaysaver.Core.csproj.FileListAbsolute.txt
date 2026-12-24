@@ -1,0 +1,11 @@
+C:\Netgatewaysaver\Netgatewaysaver.Core\bin\Debug\net10.0\Netgatewaysaver.Core.deps.json
+C:\Netgatewaysaver\Netgatewaysaver.Core\bin\Debug\net10.0\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Core\bin\Debug\net10.0\Netgatewaysaver.Core.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatewaysaver.Core.csproj.AssemblyReference.cache
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatewaysaver.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatewaysaver.Core.csproj.CoreCompileInputs.cache
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\refint\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatewaysaver.Core.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\ref\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Core\obj\Debug\net10.0\Netgatew.DA481395.Up2Date

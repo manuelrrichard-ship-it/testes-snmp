@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
+    <RootNamespace>Netgatewaysaver</RootNamespace>
+    <AssemblyName>Netgatewaysaver.Core</AssemblyName>
+    <Version>4.1.0-preview.8</Version>
+
+  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Models/**/*.cs" Link="Modelos/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Services/**/*.cs" Link="Servicos/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Security/AutenticacaoLocal.cs" Link="Seguranca/AutenticacaoLocal.cs" />
+    <Compile Include="../Security/ControleDeAcesso.cs" Link="Seguranca/ControleDeAcesso.cs" />
+    <Compile Include="../Security/SessaoAplicacao.cs" Link="Seguranca/SessaoAplicacao.cs" />
+    <Compile Remove="**/AssemblyInfo.cs" />
+    <Compile Remove="../**/AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Lextm.SharpSnmpLib" Version="12.5.9" />
+    <PackageReference Include="SharpPcap" Version="6.3.1" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

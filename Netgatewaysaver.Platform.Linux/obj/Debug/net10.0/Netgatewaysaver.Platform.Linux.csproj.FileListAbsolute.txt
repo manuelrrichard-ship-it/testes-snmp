@@ -1,0 +1,15 @@
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\bin\Debug\net10.0\Netgatewaysaver.Platform.Linux.deps.json
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\bin\Debug\net10.0\Netgatewaysaver.Platform.Linux.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\bin\Debug\net10.0\Netgatewaysaver.Platform.Linux.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\bin\Debug\net10.0\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\bin\Debug\net10.0\Netgatewaysaver.Core.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.csproj.AssemblyReference.cache
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.GeneratedMSBuildEditorConfig.editorconfig
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.AssemblyInfoInputs.cache
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.AssemblyInfo.cs
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.csproj.CoreCompileInputs.cache
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatew.3A6A0C9B.Up2Date
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\refint\Netgatewaysaver.Platform.Linux.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\Netgatewaysaver.Platform.Linux.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Linux\obj\Debug\net10.0\ref\Netgatewaysaver.Platform.Linux.dll

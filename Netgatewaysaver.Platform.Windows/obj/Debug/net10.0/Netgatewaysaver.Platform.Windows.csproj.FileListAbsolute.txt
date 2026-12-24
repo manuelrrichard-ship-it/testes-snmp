@@ -1,0 +1,13 @@
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.deps.json
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Core.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Core.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.csproj.AssemblyReference.cache
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.GeneratedMSBuildEditorConfig.editorconfig
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.csproj.CoreCompileInputs.cache
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatew.B52EC35F.Up2Date
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\refint\Netgatewaysaver.Platform.Windows.dll
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.pdb
+C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\ref\Netgatewaysaver.Platform.Windows.dll
