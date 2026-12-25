@@ -3,14 +3,19 @@ namespace Netgatewaysaver.Models;
 public sealed record EntradaDeRota(string Device, string DeviceIp, string Destination, string Mask,
     string NextHop, int IfIndex, long Metric, string Protocol, string Oid);
 
-public sealed record LigacaoDeRoteamento(string From, string To, long Cost, double CapacityBps, string Protocol);
+public sealed record LigacaoDeRoteamento(string From, string To, long Cost, double CapacityBps, string Protocol, int InterfaceIndex = 0, string InterfaceName = "")
+{
+    public string CapacityText => CapacityBps > 0 && double.IsFinite(CapacityBps)
+        ? $"{CapacityBps / 1_000_000d:0.##} Mbps"
+        : "Não informada";
+}
 public sealed record CaminhoDeRoteamento(IReadOnlyList<string> Nodes, long TotalCost, double BottleneckBps, string Protocol)
 {
     public string PathText => string.Join("  →  ", Nodes);
     public string CapacityText => BottleneckBps > 0 ? $"{BottleneckBps / 1_000_000:0.##} Mbps" : "Não informada";
 }
 
-public sealed record EntradaMac(string Device, string Mac, string PortIndex, string Status);
+public sealed record EntradaMac(string Device, string Mac, string PortIndex, string Status, int InterfaceIndex = 0, string InterfaceName = "");
 
 public sealed record RotaBgp(string Device, string PeerAddress, string Prefix, string NextHop, string AsPath, string Med, string LocalPref, bool IsBest, string Oid);
 

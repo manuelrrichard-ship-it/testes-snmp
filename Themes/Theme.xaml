@@ -3,10 +3,12 @@
 
     <SolidColorBrush x:Key="InkBrush" Color="#1E1E1E" />
     <SolidColorBrush x:Key="DeckBrush" Color="#252526" />
-    <SolidColorBrush x:Key="RaisedBrush" Color="#2D2D30" />
+    <SolidColorBrush x:Key="RaisedBrush" Color="#303034" />
+    <SolidColorBrush x:Key="TableAltBrush" Color="#29292D" />
+    <SolidColorBrush x:Key="BestRouteBrush" Color="#243B34" />
     <SolidColorBrush x:Key="LineBrush" Color="#3E3E42" />
-    <SolidColorBrush x:Key="TextBrush" Color="#D4D4D4" />
-    <SolidColorBrush x:Key="MuteBrush" Color="#A0A0A0" />
+    <SolidColorBrush x:Key="TextBrush" Color="#E6E6E6" />
+    <SolidColorBrush x:Key="MuteBrush" Color="#B8B8B8" />
     <SolidColorBrush x:Key="AccentBrush" Color="#9B6DFF" />
     <SolidColorBrush x:Key="GoodBrush" Color="#4EC9B0" />
     <SolidColorBrush x:Key="WarnBrush" Color="#D7BA7D" />
@@ -273,8 +275,9 @@
     </Style>
 
     <Style x:Key="TableHeader" TargetType="DataGridColumnHeader">
-        <Setter Property="Foreground" Value="{StaticResource MuteBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -302,6 +305,8 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        <Setter Property="FontSize" Value="12.5" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGridCell">
@@ -332,6 +337,9 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         <Style.Triggers>
+            <Trigger Property="AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{StaticResource TableAltBrush}" />
+            </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource DeckBrush}" />
             </Trigger>
@@ -340,6 +348,16 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+    <Style x:Key="BgpRouteRow" TargetType="DataGridRow" BasedOn="{StaticResource PlainRow}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsBest}" Value="True">
+                <Setter Property="Background" Value="{StaticResource BestRouteBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="MonoText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
         <Setter Property="FontSize" Value="12" />
@@ -352,8 +370,9 @@
         <Setter Property="GridLinesVisibility" Value="None" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="RowBackground" Value="Transparent" />
-        <Setter Property="AlternatingRowBackground" Value="Transparent" />
+        <Setter Property="AlternatingRowBackground" Value="{StaticResource TableAltBrush}" />
         <Setter Property="RowHeight" Value="38" />
+        <Setter Property="AlternationCount" Value="2" />
         <Setter Property="AutoGenerateColumns" Value="False" />
         <Setter Property="IsReadOnly" Value="True" />
         <Setter Property="CanUserResizeColumns" Value="False" />

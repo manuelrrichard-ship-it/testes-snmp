@@ -15,6 +15,7 @@ public partial class ModeloDeVisaoPrincipal
     private const int SearchPageIndex = 16;
     private readonly ColetorDeRotas _routingCollector = new();
     private readonly CalculadorCaminhoMinimo _calculadorCaminho = new();
+    private readonly AnalisadorDeContingencia _analisadorDeContingencia = new();
     private readonly List<EntradaDeRota> _routingEntries = [];
     private readonly List<VizinhoDeRoteamento> _routingPeers = [];
     private readonly List<LigacaoDeRoteamento> _ospfLinks = [];
@@ -23,9 +24,13 @@ public partial class ModeloDeVisaoPrincipal
     private readonly List<EstadoDoOid> _routingOids = [];
     private readonly Dictionary<string, HashSet<ResultadoDaBuscaDeRede>> _searchIndex = new(StringComparer.OrdinalIgnoreCase);
     private CancellationTokenSource? _routingCts;
+    private DateTimeOffset? _routingSnapshotCapturedAt;
+    private bool _routingSnapshotComplete;
+    private bool _routingCollectionInProgress;
 
     public ObservableCollection<EntradaDeRota> RoutingEntries { get; } = [];
     public ObservableCollection<VizinhoDeRoteamento> RoutingPeers { get; } = [];
+    public ObservableCollection<LigacaoDeRoteamento> OspfLinks { get; } = [];
     public ObservableCollection<RotaBgp> BgpRoutes { get; } = [];
     public ObservableCollection<EntradaMac> MacEntries { get; } = [];
     public ObservableCollection<ResultadoDaBuscaDeRede> SearchResults { get; } = [];
@@ -35,6 +40,9 @@ public partial class ModeloDeVisaoPrincipal
     [ObservableProperty] private string _routeOrigin = "";
     [ObservableProperty] private string _routeDestination = "";
     [ObservableProperty] private string _routeResult = "Informe origem e destino para calcular o caminho.";
+    [ObservableProperty] private string _contingencyLinkFrom = "";
+    [ObservableProperty] private string _contingencyLinkTo = "";
+    [ObservableProperty] private string _contingencyResult = "Informe os dois roteadores do enlace a simular. A análise usa somente dados coletados.";
     [ObservableProperty] private CaminhoDeRoteamento? _calculatedPath;
     [ObservableProperty] private string _globalSearch = "";
     [ObservableProperty] private string _searchStatus = "Pesquise por IP, MAC, serial, equipamento, prefixo ou OID.";
@@ -55,6 +63,7 @@ public partial class ModeloDeVisaoPrincipal
         _routingCts?.Cancel();
         var coletaAtual = new CancellationTokenSource(TimeSpan.FromMinutes(2));
         _routingCts = coletaAtual;
+        _routingCollectionInProgress = true;
         CancellationToken token = coletaAtual.Token;
 
         try
@@ -108,19 +117,27 @@ public partial class ModeloDeVisaoPrincipal
             _bgpRoutes.Clear(); _bgpRoutes.AddRange(bgpRoutes);
             _macEntries.Clear(); _macEntries.AddRange(macEntries);
             _routingOids.Clear(); _routingOids.AddRange(oids);
+            _routingSnapshotCapturedAt = DateTimeOffset.UtcNow;
+            _routingSnapshotComplete = ok == enabled.Count;
 
             RoutingEntries.Clear(); foreach (var item in routes) RoutingEntries.Add(item);
             RoutingPeers.Clear(); foreach (var item in peers) RoutingPeers.Add(item);
+            OspfLinks.Clear(); foreach (var item in ospfLinks) OspfLinks.Add(item);
             BgpRoutes.Clear(); foreach (var item in bgpRoutes) BgpRoutes.Add(item);
             MacEntries.Clear(); foreach (var item in macEntries) MacEntries.Add(item);
             ConstruirArvoreDeOid(oids);
             ArmazenamentoDoInventario.Salvar(Devices.Select(d => d.Device));
 
-            RoutingStatus = $"Coleta concluída: {ok}/{enabled.Count} equipamentos; {routes.Count} rotas IPv4; {ospfLinks.Count} adjacências OSPF FULL; {peers.Count} peers BGP; {bgpRoutes.Count} rotas BGP; {macEntries.Count} MACs FDB; {oids.Count} OIDs lidos. OSPF/BGP dependem das MIBs expostas pelo fabricante.";
+            int macsComInterface = macEntries.Count(m => m.InterfaceIndex > 0);
+            RoutingStatus = $"Coleta concluída: {ok}/{enabled.Count} equipamentos; {routes.Count} rotas IPv4; {ospfLinks.Count} adjacências OSPF FULL com métrica correlacionada; {peers.Count} peers BGP; {bgpRoutes.Count} rotas BGP; {macEntries.Count} MACs FDB ({macsComInterface} portas físicas mapeadas); {oids.Count} OIDs lidos. A disponibilidade depende das MIBs expostas pelo fabricante.";
         }
         finally
         {
-            if (ReferenceEquals(_routingCts, coletaAtual)) _routingCts = null;
+            if (ReferenceEquals(_routingCts, coletaAtual))
+            {
+                _routingCts = null;
+                _routingCollectionInProgress = false;
+            }
             coletaAtual.Dispose();
         }
     }
@@ -133,12 +150,13 @@ public partial class ModeloDeVisaoPrincipal
         var links = new List<LigacaoDeRoteamento>(_ospfLinks);
         foreach (var route in _routingEntries)
         {
+            if (route.Metric <= 0) continue;
             var nextDevice = Devices.FirstOrDefault(d => d.Address.Equals(route.NextHop, StringComparison.OrdinalIgnoreCase));
             if (nextDevice is null) continue;
             var sourceDevice = Devices.FirstOrDefault(d => d.Address.Equals(route.DeviceIp, StringComparison.OrdinalIgnoreCase));
             double capacity = sourceDevice?.LastSnapshot?.Interfaces
                 .FirstOrDefault(i => i.Index == route.IfIndex)?.SpeedBps ?? 0;
-            links.Add(new LigacaoDeRoteamento(route.DeviceIp, route.NextHop, Math.Max(1, route.Metric), capacity, route.Protocol));
+            links.Add(new LigacaoDeRoteamento(route.DeviceIp, route.NextHop, route.Metric, capacity, route.Protocol, route.IfIndex));
         }
 
         var destinationRouter = _routingEntries
@@ -151,6 +169,70 @@ public partial class ModeloDeVisaoPrincipal
         CalculatedPath = path;
         RouteResult = path is null ? "Nenhum caminho foi encontrado com as rotas coletadas. Verifique vizinhanças, permissões SNMP e tabelas anunciadas." :
             $"Caminho: {path.PathText}\nCusto acumulado: {path.TotalCost}\nGargalo de capacidade conhecida: {path.CapacityText}\nOrigem dos dados: {path.Protocol}. O resultado é baseado nas rotas coletadas, não substitui a LSDB completa do OSPF.";
+    }
+
+    [RelayCommand]
+    private async Task SimularContingenciaAsync()
+    {
+        SessaoAplicacao.Exigir(PermissaoAplicacao.ConsultarMonitoramento, "roteamento:simulacao-contingencia");
+        if (_routingCollectionInProgress)
+        {
+            ContingencyResult = "A coleta SNMP ainda está em andamento. Aguarde a conclusão para simular sobre um snapshot consistente.";
+            return;
+        }
+        try
+        {
+            var enlaces = _ospfLinks.ToArray();
+            var rotas = _routingEntries.ToArray();
+            var rotasBgp = _bgpRoutes.ToArray();
+            string extremoA = ContingencyLinkFrom;
+            string extremoB = ContingencyLinkTo;
+            string origem = RouteOrigin;
+            string destino = RouteDestination;
+            ContingencyResult = "Calculando cenário com o snapshot coletado; nenhuma configuração será alterada nos equipamentos…";
+            var resultado = await Task.Run(() => _analisadorDeContingencia.SimularFalhaDeEnlace(
+                enlaces, rotas, rotasBgp, extremoA, extremoB, origem, destino));
+
+            var linhas = new List<string> { resultado.Resumo };
+            if (_routingSnapshotCapturedAt is { } instanteColeta)
+            {
+                var idade = DateTimeOffset.UtcNow - instanteColeta;
+                linhas.Add($"Snapshot coletado em {instanteColeta.ToLocalTime():dd/MM/yyyy HH:mm:ss}; idade {idade.TotalMinutes:0.#} min.");
+                if (idade > TimeSpan.FromMinutes(5))
+                    linhas.Add("ATENÇÃO: snapshot com mais de 5 minutos. Atualize a coleta antes de usar o resultado em uma decisão operacional.");
+            }
+            else
+            {
+                linhas.Add("ATENÇÃO: ainda não existe snapshot de roteamento coletado nesta sessão.");
+            }
+            if (!_routingSnapshotComplete)
+                linhas.Add("ATENÇÃO: a última coleta foi parcial; nem todos os equipamentos habilitados responderam.");
+
+            linhas.Add(resultado.EnlaceNoCaminhoPrincipal
+                ? "O enlace faz parte do caminho principal calculado."
+                : "O enlace não foi confirmado como parte do caminho principal informado.");
+
+            if (resultado.CaminhoPrincipal is not null)
+                linhas.Add($"Principal antes da falha: {resultado.CaminhoPrincipal.PathText} (custo {resultado.CaminhoPrincipal.TotalCost}).");
+            if (resultado.CaminhoAlternativo is not null)
+                linhas.Add($"Alternativo após retirar o enlace: {resultado.CaminhoAlternativo.PathText} (custo {resultado.CaminhoAlternativo.TotalCost}; gargalo nominal {resultado.CaminhoAlternativo.CapacityText}).");
+
+            if (resultado.PrefixosRelacionados.Count > 0)
+            {
+                linhas.Add("Prefixos BGP relacionados aos peers nos extremos:");
+                linhas.AddRange(resultado.PrefixosRelacionados.Take(20).Select(p =>
+                    $"• {p.Prefixo} · peer {p.PeerAfetado} · peers alternativos observados: {p.QuantidadeDePeersAlternativos} · {p.Avaliacao}"));
+                if (resultado.PrefixosRelacionados.Count > 20)
+                    linhas.Add($"Mais {resultado.PrefixosRelacionados.Count - 20} prefixo(s) omitido(s) da visualização.");
+            }
+
+            linhas.AddRange(resultado.Observacoes.Select(o => $"• {o}"));
+            ContingencyResult = string.Join(Environment.NewLine, linhas);
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            ContingencyResult = $"Não foi possível simular: {ex.Message}";
+        }
     }
 
     [RelayCommand]
@@ -220,7 +302,9 @@ public partial class ModeloDeVisaoPrincipal
         foreach (var br in _bgpRoutes)
             Add(new ResultadoDaBuscaDeRede("Rota BGP", br.Prefix, br.Device, $"Peer {br.PeerAddress} · AS_PATH {br.AsPath} · LOCAL_PREF {br.LocalPref} · MED {br.Med}"), br.Prefix, br.PeerAddress, br.NextHop, br.AsPath, br.LocalPref, br.Med);
         foreach (var mac in _macEntries)
-            Add(new ResultadoDaBuscaDeRede("MAC FDB", mac.Mac, mac.Device, $"Porta {mac.PortIndex} · status {mac.Status}"), mac.Mac, mac.Device, mac.PortIndex);
+            Add(new ResultadoDaBuscaDeRede("MAC FDB", mac.Mac, mac.Device,
+                $"Bridge Port {mac.PortIndex} · {mac.InterfaceName} · ifIndex {mac.InterfaceIndex} · status {mac.Status}"),
+                mac.Mac, mac.Device, mac.PortIndex, mac.InterfaceName, mac.InterfaceIndex.ToString());
         foreach (var p in _routingPeers)
             Add(new ResultadoDaBuscaDeRede("Peer BGP", p.PeerAddress, p.Device, $"AS {p.AsNumber} · {p.State}"), p.PeerAddress, p.AsNumber, p.State, p.Device);
         foreach (var n in NeighborList)

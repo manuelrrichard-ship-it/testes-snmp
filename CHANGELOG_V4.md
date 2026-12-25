@@ -1,3 +1,31 @@
+
+## 4.1.0-preview.17
+
+- Corrigida paginação de ordens para usar cursor composto por data e ID.
+- Adicionado controle otimista de versão nos repositórios de ordens em memória e JSON.
+- Adicionados testes para cursor inválido, duplicidade de página e atualização obsoleta.
+- Adicionado workflow de CI e baseline de gates de release/produção.
+- Não houve declaração de build/teste aprovados: execução requer SDK .NET 10.0.405.
+
+# Changelog v4
+
+## 4.1.0-preview.14
+- Adicionado `AvaliadorDeAlarmesOpticos` com confirmação por amostras consecutivas, histerese configurável e limpeza com confirmação independente.
+- Amostras fora de ordem ou repetidas não alteram o estado; leituras inválidas não limpam alarmes ativos.
+- Políticas exigem limites finitos, métrica correspondente, unidade informada e parâmetros de temporização válidos.
+- Os limites continuam sendo fornecidos por perfil de transceptor/equipamento; não há thresholds universais presumidos.
+
+### Telemetria óptica
+- Criado `ProcessadorDeTelemetriaOptica` para validar leituras normalizadas de qualquer adaptador.
+- Validação de timestamp UTC, valores finitos/válidos, janela de aceitação e unidades compatíveis com a métrica; nenhuma conversão implícita.
+- Deduplicação idempotente em janela limitada a 100.000 amostras recentes para evitar crescimento ilimitado de memória.
+- Detecção de telemetria ausente/desatualizada e cálculo descritivo de variação absoluta/percentual.
+- Dois testes adicionados ao conjunto Core.
+- Coleta ENTITY-SENSOR-MIB e conectores NCE-T/ONC não estão implementados nesta versão; a ingestão espera dados normalizados.
+
+### Validação
+- XML/projetos e ZIP serão verificados estruturalmente. Build, restore, testes runtime e NuGet Audit dependem do SDK .NET 10.0.405, ausente neste ambiente.
+
 ## 4.1.0-preview.8 — correções de integração de APIs internas
 
 - Corrigidas chamadas à `SerieDeslizante`: `Add` foi substituído pelo método existente `Adicionar`.
@@ -107,3 +135,85 @@
 - Adicionados testes de limites ópticos, ocupação DWDM e conversões THz/nm.
 - Documentadas as lacunas de coleta real, MIBs proprietárias, LSDB/LSA, MPLS e comprovação do caminho físico.
 - Build/testes não executados: SDK .NET ausente no ambiente desta atualização.
+
+## 4.1.0-preview.9 — correlação OSPF, FDB e rotas IPv4
+
+- Coleta CIDR IPv4 via IP-FORWARD-MIB, com fallback para a tabela IP-MIB legada.
+- Métrica OSPF correlacionada por adjacência e interface, sem reutilizar o menor custo global.
+- Correlação MAC/FDB até `ifIndex` e `ifName`/`ifDescr` por BRIDGE-MIB e IF-MIB.
+- Capacidade nominal da interface associada às adjacências OSPF por `ifHighSpeed`/`ifSpeed`.
+- Limite de quatro caminhadas SNMP simultâneas por equipamento.
+- Documentação operacional em `Documentacao/ETAPA_09_CORRELACAO_OSPF_FDB_ROTAS.md`.
+
+
+## 4.1.0-preview.10 — 24/12/2026
+
+### Contingência ISP
+- Adicionado simulador somente leitura para falha de enlace OSPF.
+- Calcula caminho principal e alternativo após retirar o enlace em ambos os sentidos.
+- Estima gargalo pela menor capacidade nominal conhecida no caminho; não interpreta capacidade nominal como banda livre.
+- Correlaciona prefixos BGP anunciados por peers diretamente associados aos extremos e procura outros peers com o mesmo prefixo.
+- Exibe ressalvas para FIB, convergência, política BGP, identidade dos roteadores e ausência de headroom.
+- Execução do cálculo em background a partir de snapshots em memória, sem novas consultas SNMP.
+- Adicionados testes automatizados para caminho alternativo, redundância BGP, enlace ausente, direção OSPF e métrica zero.
+- Snapshot recebe alerta quando parcial, ausente ou com mais de cinco minutos; simulação é bloqueada durante uma coleta em andamento.
+
+### Segurança e engenharia
+- Simulação não envia comandos de configuração nem SNMP SET.
+- Acesso protegido por `ConsultarMonitoramento`.
+- Documentadas as referências RFC 2328, 4271, 8345, 8346, 8349, 9129, 9403 e 9522, além de NIST SP 800-82 e orientação CISA/FBI/NSA.
+- Identificada versão mais recente de Lextm.SharpSnmpLib na galeria NuGet; atualização adiada até restore, auditoria e testes multiplataforma com SDK disponível.
+- Build, NuGet Audit e testes runtime não foram executados neste ambiente sem .NET SDK/MSBuild.
+
+
+## 4.1.0-preview.11 — 24/12/2026
+
+### Camada física e contingência
+- Adicionados modelos de portas físicas e conexões ponto a ponto, com slot, placa, ifName/ifIndex, tipo de meio, conector, velocidade, estados e referência a elemento óptico/canal DWDM.
+- Conexões registram sentido, origem de evidência, confiança, confirmação, cabo, fibra, circuito, distância e atenuação.
+- Correlacionador valida referências e calcula caminho físico sem presumir bidirecionalidade quando o sentido é desconhecido.
+- Analisador correlaciona falha de porta com conexões, circuitos, enlaces lógicos e canais DWDM por IDs explícitos.
+- Adicionados testes de validação, caminho físico e impacto de falha.
+
+### Integração corporativa
+- Contratos independentes de fornecedor para Excel, Power BI, CRM, ERP, ITSM, Data Warehouse e APIs genéricas.
+- Exportador de inventário físico CSV UTF-8 com BOM e proteção contra formula injection; operação protegida por RBAC.
+- Nenhuma integração SaaS autenticada é declarada como concluída nesta etapa; conectores Microsoft Graph, Power BI REST e CRM dependem de especificação de tenant, OAuth, permissões e produto.
+
+### Homologação
+- A execução de restore, build, testes e NuGet Audit permanece pendente do .NET SDK 10.0.405 ou superior.
+
+## 4.1.0-preview.14 — inventário PON, GIS e integração operacional
+- Modelos de OLT, portas PON e CTO georreferenciada com validação de coordenadas, capacidade e ocupação.
+- Contratos para adaptadores de descoberta de acesso, CRM e mapas; mapeamento de IDs externos, fila e auditoria de sincronização.
+- Adaptador Google Maps Routes API com chave externa, HTTPS, field mask, timeout e limite de payload.
+- Exportador operacional CSV versionado para inventário, rotas, alarmes, diagnósticos, tráfego, profissionais, clientes, circuitos, OLT/PON e CTO.
+- Tela WPF inicial para acesso PON e mapa óptico; mapa ainda ilustrativo, aguardando configuração do provedor e binding de dados.
+- Três verificações Core adicionadas; build e execução permanecem pendentes de SDK .NET.
+
+
+## 4.1.0-preview.16
+
+### Revisão de engenharia e integridade
+- Restringido ao assembly de testes o construtor que injeta autorização simulada no serviço de ordens; a API pública de produção exige sessão autenticada e valida correspondência de identidade.
+- Restrito ao assembly interno o registro direto de metadados de evidência; o fluxo público passa pelo armazenador que valida extensão, MIME, assinatura, tamanho e SHA-256.
+- Medições e evidências agora validam que a execução vinculada pertence à mesma ordem de serviço.
+- Validados limites de identificação do instrumento e observações nas medições.
+- Eventos de ordem passam a usar o `TimeProvider` injetado, permitindo relógio determinístico nos testes.
+- Arquivo temporário da persistência JSON passa a usar nome aleatório e criação exclusiva (`CreateNew`), reduzindo colisão e risco de pré-criação do temporário.
+- Adicionado teste de integridade para vínculo cruzado entre ordens e rejeição de valores não finitos.
+
+### Limitações ainda abertas
+- Compilação, execução dos testes, auditoria NuGet/SCA e análise dinâmica dependem de ambiente com SDK .NET 10 e acesso ao feed de pacotes.
+- Persistência JSON continua sendo modo local/piloto: não fornece transação distribuída, concorrência entre processos, criptografia em repouso, backup gerenciado ou trilha inviolável.
+- A interface de operação de campo ainda precisa ser ligada aos serviços e modelos; a existência do núcleo de serviço não significa fluxo visual completo.
+- Adaptadores por fabricante, CRM/Excel/Power BI e descoberta real de OLT continuam sujeitos a conectores específicos e homologação.
+
+## 4.1.0-preview.15
+
+- Ordens de serviço de campo com workflow, atribuição, execução, medições, pendências e validação independente.
+- Histórico sequencial, repositório JSON local e armazenador de evidências com SHA-256 e limites de segurança.
+- Permissões específicas para técnico e contratos de adaptadores multifabricante/protocolos.
+- Adaptador SNMPv3 genérico experimental para descoberta básica MIB-II.
+- Testes Core adicionais e documentação da etapa 15.
+- Limite conhecido: UI ainda não conectada; JSON local não é persistência multiusuário; adaptadores concretos por fabricante ainda precisam ser desenvolvidos e homologados.

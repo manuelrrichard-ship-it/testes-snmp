@@ -1,5 +1,7 @@
 using Netgatewaysaver.Core.Contratos;
 using Netgatewaysaver.Services;
+using Netgatewaysaver.Services.Campo;
+using Netgatewaysaver.Models;
 using System.Buffers.Binary;
 
 var testes = new (string Nome, Action Executar)[]
@@ -8,7 +10,18 @@ var testes = new (string Nome, Action Executar)[]
     ("Catálogo não contém descrições vazias", TestarDescricoes),
     ("Analisador óptico respeita limites configurados", TestarLimitesOpticos),
     ("Analisador DWDM calcula ocupação e conversão de frequência", TestarDwdm),
+    ("Integridade de vínculos de campo", TestarIntegridadeDeVinculosDeCampo),
+    ("Ingestão óptica rejeita unidade incompatível e timestamps inválidos", TestarIngestaoOptica),
+    ("Ingestão óptica elimina duplicidade e detecta telemetria desatualizada", TestarAtualidadeOptica),
+    ("Alarmes ópticos aplicam confirmação, histerese e ordenação temporal", TestarAlarmesOpticos),
+    ("Inventário físico valida portas e conexões", TestarValidacaoDePortas),
+    ("Mapa físico respeita sentido e confirmação das conexões", TestarCaminhoFisico),
+    ("Falha de porta correlaciona circuitos, enlaces lógicos e canais DWDM", TestarImpactoDePorta),
     ("Contratos aceitam dados IPv4 e IPv6", TestarEnderecos),
+    ("Simulador de contingência encontra caminho alternativo e prefixo BGP redundante", TestarSimulacaoDeContingencia),
+    ("Simulador de contingência não inventa enlace ausente", TestarEnlaceAusenteNaContingencia),
+    ("Simulador preserva custo e direção OSPF sem espelhar adjacência", TestarDirecionalidadeOspf),
+    ("Simulador rejeita custo OSPF zero", TestarCustoOspfZero),
     ("Agregador aceita quadro Ethernet IPv4 e TCP", TestarQuadroIpv4),
     ("Agregador aceita quadro Ethernet com VLAN", TestarQuadroVlan),
     ("Agregador rejeita quadros truncados", TestarQuadroTruncado),
@@ -23,7 +36,17 @@ var testes = new (string Nome, Action Executar)[]
     ("Normalizador valida IHL e comprimento IPv4", TestarCabecalhoIpv4Invalido),
     ("Normalizador valida cabeçalho IPv6 truncado", TestarCabecalhoIpv6Truncado),
     ("Normalizador respeita limite de tamanho", TestarLimiteDeTamanho),
-    ("Normalizador converte loopback IPv6", TestarLoopbackIpv6)
+    ("Normalizador converte loopback IPv6", TestarLoopbackIpv6),
+    ("Inventário PON valida coordenadas e ocupação de CTO", TestarValidacaoCto),
+    ("Consulta geográfica seleciona CTOs dentro do trecho", TestarCtosNoRetangulo),
+    ("Inventário OLT preserva identidade e contagem de portas PON", TestarInventarioOlt),
+    ("Ordem de serviço percorre fluxo controlado até validação", TestarFluxoOrdemDeServico),
+    ("Execução de campo exige técnico atribuído e registra histórico", TestarExecucaoDeCampo),
+    ("Ordem de serviço impede transições inválidas e auto validação", TestarRegrasOrdemDeServico),
+    ("Ordens e histórico sobrevivem à reabertura do repositório", TestarPersistenciaDeOrdens),
+    ("Paginação de ordens usa cursor composto e rejeita cursor adulterado", TestarPaginacaoDeOrdens),
+    ("Repositório rejeita atualização obsoleta por versão", TestarConflitoDeVersaoDeOrdem),
+    ("Armazenamento de evidências calcula hash e bloqueia caminho externo", TestarArmazenamentoDeEvidencias)
 };
 
 int falhas = 0;
@@ -68,6 +91,171 @@ static void TestarEnderecos()
     Exigir(conexao4.EnderecoLocal.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork, "IPv4 não foi preservado.");
     Exigir(conexao4.EnderecoRemoto?.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6, "IPv6 não foi preservado.");
     Exigir(vizinho6.Endereco.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6, "Vizinho IPv6 não foi preservado.");
+}
+
+static void TestarSimulacaoDeContingencia()
+{
+    var enlaces = new LigacaoDeRoteamento[]
+    {
+        new("10.0.0.1", "10.0.0.2", 10, 1_000_000_000, "OSPF", 7, "GigabitEthernet0/0/7"),
+        new("10.0.0.2", "10.0.0.4", 10, 1_000_000_000, "OSPF", 8, "GigabitEthernet0/0/8"),
+        new("10.0.0.1", "10.0.0.3", 20, 10_000_000_000, "OSPF", 9, "TenGigabitEthernet0/0/9"),
+        new("10.0.0.3", "10.0.0.4", 20, 10_000_000_000, "OSPF", 10, "TenGigabitEthernet0/0/10")
+    };
+    var rotas = new EntradaDeRota[]
+    {
+        new("R1", "10.0.0.1", "203.0.113.0", "255.255.255.0", "10.0.0.2", 7, 10, "OSPF", "teste")
+    };
+    var bgp = new RotaBgp[]
+    {
+        new("R1", "10.0.0.2", "203.0.113.0/24", "10.0.0.2", "64501", "0", "100", true, "teste"),
+        new("R1", "10.0.0.3", "203.0.113.0/24", "10.0.0.3", "64502", "0", "90", false, "teste")
+    };
+
+    var resultado = new AnalisadorDeContingencia().SimularFalhaDeEnlace(
+        enlaces, rotas, bgp, "10.0.0.1", "10.0.0.2", "10.0.0.1", "10.0.0.4");
+
+    Exigir(resultado.EnlaceEncontrado, "O enlace existente não foi reconhecido.");
+    Exigir(resultado.EnlaceNoCaminhoPrincipal, "O enlace não foi identificado no caminho principal.");
+    Exigir(resultado.CaminhoAlternativo is not null, "O caminho alternativo não foi encontrado.");
+    Exigir(resultado.CaminhoAlternativo!.Nodes.SequenceEqual(new[] { "10.0.0.1", "10.0.0.3", "10.0.0.4" }),
+        "O caminho alternativo calculado está incorreto.");
+    Exigir(resultado.PrefixosRelacionados.Count == 1 && resultado.PrefixosRelacionados[0].QuantidadeDePeersAlternativos == 1,
+        "O prefixo BGP redundante não foi correlacionado corretamente.");
+    Exigir(resultado.Observacoes.Any(o => o.Contains("FIB", StringComparison.OrdinalIgnoreCase)),
+        "A análise não alertou que a FIB precisa ser confirmada.");
+}
+
+static void TestarCustoOspfZero()
+{
+    var enlace = new LigacaoDeRoteamento("10.0.0.1", "10.0.0.2", 0, 1_000_000_000, "OSPF");
+    var resultado = new AnalisadorDeContingencia().SimularFalhaDeEnlace(
+        [enlace], Array.Empty<EntradaDeRota>(), Array.Empty<RotaBgp>(),
+        "10.0.0.1", "10.0.0.2", "10.0.0.1", "10.0.0.2");
+    Exigir(resultado.EnlaceEncontrado, "O enlace foi perdido da detecção por causa da métrica inválida.");
+    Exigir(resultado.CaminhoPrincipal is null, "O custo OSPF zero foi aceito no cálculo.");
+    Exigir(resultado.Observacoes.Any(o => o.Contains("custo de saída positivo", StringComparison.OrdinalIgnoreCase)),
+        "A métrica OSPF inválida não foi explicada ao operador.");
+}
+
+static void TestarDirecionalidadeOspf()
+{
+    var enlaceSomenteRetorno = new LigacaoDeRoteamento("10.0.0.2", "10.0.0.1", 7, 1_000_000_000, "OSPF");
+    var resultado = new AnalisadorDeContingencia().SimularFalhaDeEnlace(
+        [enlaceSomenteRetorno], Array.Empty<EntradaDeRota>(), Array.Empty<RotaBgp>(),
+        "10.0.0.1", "10.0.0.2", "10.0.0.1", "10.0.0.2");
+    Exigir(resultado.EnlaceEncontrado, "O enlace físico não foi reconhecido pela adjacência reversa.");
+    Exigir(resultado.CaminhoPrincipal is null, "O simulador inventou uma aresta de retorno e espelhou o custo OSPF.");
+}
+
+static void TestarEnlaceAusenteNaContingencia()
+{
+    var resultado = new AnalisadorDeContingencia().SimularFalhaDeEnlace(
+        Array.Empty<LigacaoDeRoteamento>(), Array.Empty<EntradaDeRota>(), Array.Empty<RotaBgp>(),
+        "10.0.0.1", "10.0.0.2");
+    Exigir(!resultado.EnlaceEncontrado, "Um enlace não coletado foi tratado como existente.");
+    Exigir(resultado.CaminhoAlternativo is null, "Foi inventado um caminho alternativo para enlace ausente.");
+}
+
+
+static void TestarValidacaoDePortas()
+{
+    var ponto = new PontoFisicoDeRede(Guid.NewGuid(), "POP-01", TipoDePontoFisico.Pop, "São Paulo");
+    var porta = new PortaFisicaInventariada(Guid.NewGuid(), ponto.Id, "TenGigabitEthernet0/0/0", "Cisco", "NCS", MeioFisicoDePorta.FibraMonomodo, IfName: "Te0/0/0", IfIndex: 10, AtualizadoEmUtc: DateTime.UtcNow);
+    var conexao = new ConexaoFisicaInventariada(Guid.NewGuid(), porta.Id, Guid.NewGuid(), TipoDeConexaoFisica.Fibra, SentidoDaConexaoFisica.Bidirecional, OrigemDeEvidenciaTopologica.InventarioManual, 1, DateTime.UtcNow, true);
+    var resultado = new CorrelacionadorDeTopologiaFisica().Validar([ponto], [porta], [conexao]);
+    Exigir(!resultado.Valido, "Conexão com porta de destino inexistente deveria ser rejeitada.");
+    Exigir(resultado.Erros.Count > 0, "Validação deveria explicar a referência inválida.");
+}
+
+static void TestarCaminhoFisico()
+{
+    var portaA = new PortaFisicaInventariada(Guid.NewGuid(), Guid.NewGuid(), "A", "Huawei", "OSN", MeioFisicoDePorta.FibraMonomodo);
+    var portaB = new PortaFisicaInventariada(Guid.NewGuid(), Guid.NewGuid(), "B", "Huawei", "OSN", MeioFisicoDePorta.FibraMonomodo);
+    var portaC = new PortaFisicaInventariada(Guid.NewGuid(), Guid.NewGuid(), "C", "Cisco", "NCS", MeioFisicoDePorta.FibraMonomodo);
+    var conexaoAB = new ConexaoFisicaInventariada(Guid.NewGuid(), portaA.Id, portaB.Id, TipoDeConexaoFisica.Fibra, SentidoDaConexaoFisica.Bidirecional, OrigemDeEvidenciaTopologica.NmsOptico, 0.95, DateTime.UtcNow, true);
+    var conexaoBC = new ConexaoFisicaInventariada(Guid.NewGuid(), portaB.Id, portaC.Id, TipoDeConexaoFisica.Dwdm, SentidoDaConexaoFisica.Unidirecional, OrigemDeEvidenciaTopologica.ApiFabricante, 0.8, DateTime.UtcNow, false);
+    var correlacionador = new CorrelacionadorDeTopologiaFisica();
+    var portas = new[] { portaA, portaB, portaC };
+    var caminho = correlacionador.EncontrarCaminho(portaA.Id, portaC.Id, portas, [conexaoAB, conexaoBC]);
+    Exigir(caminho.Encontrado && caminho.Trechos.Count == 2, "Caminho físico válido não foi encontrado.");
+    Exigir(!caminho.TodosOsTrechosConfirmados, "Caminho com conexão inferida não pode ser marcado como totalmente confirmado.");
+    var somenteConfirmadas = correlacionador.EncontrarCaminho(portaA.Id, portaC.Id, portas, [conexaoAB, conexaoBC], true);
+    Exigir(!somenteConfirmadas.Encontrado, "O caminho não pode atravessar conexão não confirmada quando esse filtro está ativo.");
+    var desconhecida = conexaoAB with { Sentido = SentidoDaConexaoFisica.Desconhecido };
+    var semSentido = correlacionador.EncontrarCaminho(portaB.Id, portaA.Id, portas, [desconhecida]);
+    Exigir(!semSentido.Encontrado, "Sentido desconhecido não pode ser presumido como bidirecional.");
+}
+
+
+static void TestarImpactoDePorta()
+{
+    var elementoOptico = Guid.NewGuid();
+    var portaA = new PortaFisicaInventariada(Guid.NewGuid(), Guid.NewGuid(), "1/1/1", "Huawei", "OSN", MeioFisicoDePorta.FibraMonomodo, ElementoOpticoId: elementoOptico, IdentificadorDoCanalDwdm: "C96");
+    var portaB = new PortaFisicaInventariada(Guid.NewGuid(), Guid.NewGuid(), "1/1/2", "Huawei", "OSN", MeioFisicoDePorta.FibraMonomodo, ElementoOpticoId: elementoOptico, IdentificadorDoCanalDwdm: "C96");
+    var conexao = new ConexaoFisicaInventariada(Guid.NewGuid(), portaA.Id, portaB.Id, TipoDeConexaoFisica.Dwdm, SentidoDaConexaoFisica.Bidirecional, OrigemDeEvidenciaTopologica.NmsOptico, 1, DateTime.UtcNow, true, IdentificadorDoCircuito: "CIR-100");
+    var enlace = new EnlaceInventariado(Guid.NewGuid(), portaA.Id, portaB.Id, CamadaDeRede.L2, "Ethernet", 100_000_000_000, null, null, "CIR-100", OrigemDeEvidenciaTopologica.NmsOptico, 1, DateTime.UtcNow, true);
+    var resultado = new AnalisadorDeImpactoFisico().AnalisarFalhaDePorta(portaA.Id, [portaA, portaB], [conexao], [enlace]);
+    Exigir(resultado.ConexoesFisicasAfetadas.Contains(conexao.Id), "A conexão física afetada não foi identificada.");
+    Exigir(resultado.EnlacesLogicosAfetados.Contains(enlace.Id), "O enlace lógico associado ao circuito não foi correlacionado.");
+    Exigir(resultado.CanaisDwdmAfetados.Contains("C96"), "O canal DWDM não foi identificado.");
+}
+
+
+static void TestarIngestaoOptica()
+{
+    var agora = DateTime.UtcNow;
+    var id = Guid.NewGuid();
+    var boa = new LeituraOpticaRecebida(
+        new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -12.5, "dBm", agora, "SNMPv3"),
+        "pop01", "sample-1", agora);
+    var unidadeRuim = boa with { Leitura = boa.Leitura with { Unidade = "mW" }, IdentificadorDaAmostra = "sample-2" };
+    var processador = new ProcessadorDeTelemetriaOptica();
+    var resultado = processador.ValidarLote([boa, unidadeRuim], agora, TimeSpan.FromMinutes(5), TimeSpan.FromSeconds(10));
+    Exigir(resultado.Aceitas.Count == 1, "A leitura válida deveria ser aceita.");
+    Exigir(resultado.Rejeitadas.Count == 1 && resultado.Rejeitadas[0].Estado == EstadoDaLeituraOptica.UnidadeIncompativel,
+        "A unidade incompatível deveria ser rejeitada sem conversão implícita.");
+}
+
+static void TestarAtualidadeOptica()
+{
+    var agora = DateTime.UtcNow;
+    var id = Guid.NewGuid();
+    var amostras = new[]
+    {
+        new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -10, "dBm", agora.AddMinutes(-4), "NMS"),
+        new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -13, "dBm", agora.AddMinutes(-2), "NMS")
+    };
+    var processador = new ProcessadorDeTelemetriaOptica();
+    var lote = new LeituraOpticaRecebida(amostras[0], "nms", "sample-x", agora);
+    var duplicado = processador.ValidarLote([lote, lote], agora, TimeSpan.FromMinutes(10), TimeSpan.FromSeconds(5));
+    Exigir(duplicado.Aceitas.Count == 1 && duplicado.Duplicadas == 1, "Amostra repetida no lote não foi deduplicada.");
+    var estado = processador.AvaliarAtualidade(id, TipoDeMetricaOptica.PotenciaRxDbm, amostras,
+        agora, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(10));
+    Exigir(estado.Desatualizada, "A telemetria deveria ser marcada como desatualizada.");
+    Exigir(estado.VariacaoAbsoluta == -3, "A tendência de potência não foi calculada corretamente.");
+}
+
+
+static void TestarAlarmesOpticos()
+{
+    var agora = DateTime.UtcNow;
+    var id = Guid.NewGuid();
+    var politica = new PoliticaDeAlarmeOptico(
+        new LimiteDeMetricaOptica(TipoDeMetricaOptica.PotenciaRxDbm, -25, -22, -8, -5, "dBm"),
+        1.0, 2, 2, TimeSpan.FromMinutes(2));
+    var avaliador = new AvaliadorDeAlarmesOpticos();
+    var primeira = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -23, "dBm", agora, "NMS"), politica);
+    Exigir(primeira.SeveridadeAtual == Severidade.Ok && !primeira.TransicaoConfirmada, "Um único ponto não deve ativar o alarme.");
+    var segunda = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -23, "dBm", agora.AddSeconds(30), "NMS"), politica);
+    Exigir(segunda.SeveridadeAtual == Severidade.Warning && segunda.TransicaoConfirmada, "Duas amostras consecutivas devem confirmar o aviso.");
+    var dentroDaHisterese = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -21.5, "dBm", agora.AddSeconds(60), "NMS"), politica);
+    Exigir(dentroDaHisterese.SeveridadeAtual == Severidade.Warning, "A histerese deve evitar oscilação prematura.");
+    var limpeza1 = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -20, "dBm", agora.AddSeconds(90), "NMS"), politica);
+    var limpeza2 = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -20, "dBm", agora.AddSeconds(120), "NMS"), politica);
+    Exigir(limpeza2.SeveridadeAtual == Severidade.Ok && limpeza2.TransicaoConfirmada, "A limpeza deve exigir confirmação consecutiva.");
+    var atrasada = avaliador.Avaliar(new LeituraOptica(id, TipoDeMetricaOptica.PotenciaRxDbm, -30, "dBm", agora.AddSeconds(100), "NMS"), politica);
+    Exigir(atrasada.SeveridadeAtual == Severidade.Ok, "Amostra atrasada não pode reabrir o alarme.");
 }
 
 static void Exigir(bool condicao, string mensagem)
@@ -327,6 +515,38 @@ static void TestarLoopbackIpv6()
     Exigir(BinaryPrimitives.ReadUInt16BigEndian(ethernet.AsSpan(12, 2)) == 0x86DD, "Loopback IPv6 não recebeu EtherType IPv6.");
 }
 
+static void TestarValidacaoCto()
+{
+    var validador = new ValidadorDeInventarioPon();
+    var cto = new CtoInventariada(Guid.NewGuid(), "CTO-001", "POP-CENTRO", "Rua de teste",
+        -23.55, -46.63, OrigemDeCoordenada.GpsCampo, 760, 16, 8, EstadoDeCto.Ativa,
+        Guid.NewGuid(), Guid.NewGuid(), "SPL-01", "ALIM-01", "DIST-01", -8.5, -17.2, DateTime.UtcNow);
+    Exigir(validador.ValidarCto(cto).Valido, "CTO válida foi rejeitada.");
+    Exigir(!validador.ValidarCto(cto with { Latitude = 120 }).Valido, "Latitude fora do intervalo foi aceita.");
+    Exigir(!validador.ValidarCto(cto with { PortasOcupadas = 17 }).Valido, "Ocupação superior à capacidade foi aceita.");
+}
+
+static void TestarCtosNoRetangulo()
+{
+    var validador = new ValidadorDeInventarioPon();
+    CtoInventariada Criar(double lat, double lon, string id) => new(Guid.NewGuid(), id, "POP", "local",
+        lat, lon, OrigemDeCoordenada.GpsCampo, null, 8, 2, EstadoDeCto.Ativa, null, null,
+        null, null, null, null, null, DateTime.UtcNow);
+    var ctos = new[] { Criar(-23.5, -46.6, "A"), Criar(-22.0, -45.0, "B") };
+    var resultado = validador.DentroDoRetangulo(ctos, -24, -47, -23, -46);
+    Exigir(resultado.Count == 1 && resultado[0].Identificador == "A", "Filtro geográfico retornou CTOs incorretas.");
+}
+
+static void TestarInventarioOlt()
+{
+    var olt = new OltInventariada(Guid.NewGuid(), "OLT-POP01", "Huawei", "MA5800", "OLT-001",
+        "POP-CENTRO", "192.0.2.10", 16, 128, DateTime.UtcNow, "release-controlada");
+    var porta = new PortaPonInventariada(Guid.NewGuid(), olt.Id, "0/1/0", TecnologiaPon.Gpon,
+        0, 1, 64, 61, 4.8, -21.4, EstadoDePortaPon.Ativa, "perfil-pon-01", DateTime.UtcNow);
+    Exigir(porta.OltId == olt.Id && porta.OnuOnline <= porta.OnuRegistradas,
+        "Associação da porta PON ou contagem de ONUs inconsistente.");
+}
+
 static void TestarLimitesOpticos()
 {
     var analisador = new AnalisadorDeSaudeOptica();
@@ -342,6 +562,30 @@ static void TestarLimitesOpticos()
         "Potência abaixo do limite crítico não foi classificada como crítica.");
 }
 
+
+static void TestarIntegridadeDeVinculosDeCampo()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var noc = new AtorOperacional(Guid.NewGuid(), "noc-integridade", "NOC");
+    var tecnico = new AtorOperacional(Guid.NewGuid(), "campo-integridade", "SuporteDeCampo");
+    var ordemA = servico.Abrir("Inspecao do enlace A", "Inspecionar enlace óptico entre POP e CTO no setor norte.", TipoDeAtividadeDeCampo.Inspecao, noc);
+    var ordemB = servico.Abrir("Inspecao do enlace B", "Inspecionar enlace óptico entre POP e CTO no setor sul.", TipoDeAtividadeDeCampo.Inspecao, noc);
+    servico.Atribuir(ordemA.Id, tecnico.Id, tecnico.Nome, noc);
+    servico.Atribuir(ordemB.Id, tecnico.Id, tecnico.Nome, noc);
+    servico.AlterarEstado(ordemA.Id, EstadoDaOrdemDeServico.EmExecucao, "Início da inspeção A.", tecnico);
+    servico.AlterarEstado(ordemB.Id, EstadoDaOrdemDeServico.EmExecucao, "Início da inspeção B.", tecnico);
+    var execucaoA = servico.RegistrarExecucao(ordemA.Id, "Inspeção física", "Sem anomalias", tecnico);
+    bool vinculoMedicaoBloqueado = false;
+    try { servico.RegistrarMedicao(ordemB.Id, "PotenciaRx", -18.0, "dBm", "Power meter", "CTO-B", tecnico, execucaoId: execucaoA.Id); }
+    catch (ArgumentException) { vinculoMedicaoBloqueado = true; }
+    Exigir(vinculoMedicaoBloqueado, "Medição aceitou execução pertencente a outra ordem.");
+    bool valorInvalidoBloqueado = false;
+    try { servico.RegistrarMedicao(ordemA.Id, "PotenciaRx", double.NaN, "dBm", "Power meter", "CTO-A", tecnico); }
+    catch (ArgumentOutOfRangeException) { valorInvalidoBloqueado = true; }
+    Exigir(valorInvalidoBloqueado, "Medição aceitou valor não finito.");
+}
+
 static void TestarDwdm()
 {
     var analisador = new AnalisadorDeSaudeOptica();
@@ -355,4 +599,164 @@ static void TestarDwdm()
         "Ocupação de canais DWDM incorreta.");
     double comprimento = AnalisadorDeSaudeOptica.ConverterFrequenciaParaComprimentoDeOnda(193.1);
     Exigir(Math.Abs(comprimento - 1552.524) < 0.01, "Conversão de frequência para comprimento de onda incorreta.");
+}
+
+static void TestarFluxoOrdemDeServico()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var noc = new AtorOperacional(Guid.NewGuid(), "noc.teste", "NOC");
+    var tecnico = new AtorOperacional(Guid.NewGuid(), "campo.teste", "SuporteDeCampo");
+    var ordem = servico.Abrir("Reparo de enlace", "Inspecionar enlace óptico no trecho POP-01 até CTO-22.", TipoDeAtividadeDeCampo.ReparoDeFibra, noc);
+    servico.Atribuir(ordem.Id, tecnico.Id, tecnico.Nome, noc);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.EmDeslocamento, "Equipe iniciou deslocamento.", tecnico);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.EmExecucao, "Equipe chegou ao local.", tecnico);
+    servico.RegistrarExecucao(ordem.Id, "Inspeção e limpeza de conector", "Sinal restabelecido", tecnico, "Conector contaminado", "Limpeza e reconexão", latitude: -23.55, longitude: -46.63);
+    servico.RegistrarMedicao(ordem.Id, "PotenciaRx", -18.4, "dBm", "Power meter", "CTO-22", tecnico);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Concluida, "Serviço executado e medido.", tecnico);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Validada, "NOC conferiu evidências e medição.", noc);
+    var resumo = servico.Consultar(ordem.Id, noc);
+    Exigir(resumo.Ordem.Estado == EstadoDaOrdemDeServico.Validada, "Ordem não chegou ao estado validado.");
+    Exigir(resumo.Historico.Select(x => x.Sequencia).SequenceEqual(Enumerable.Range(1, resumo.Historico.Count).Select(x => (long)x)), "Sequência do histórico não é contínua.");
+    Exigir(resumo.Execucoes.Count == 1 && resumo.Medicoes.Count == 1, "Execução ou medição não foi persistida no repositório.");
+}
+
+static void TestarExecucaoDeCampo()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var noc = new AtorOperacional(Guid.NewGuid(), "noc", "NOC");
+    var tecnico = new AtorOperacional(Guid.NewGuid(), "tecnico", "SuporteDeCampo");
+    var outro = new AtorOperacional(Guid.NewGuid(), "outro", "SuporteDeCampo");
+    var ordem = servico.Abrir("Ativação de cliente", "Ativar circuito e validar potência óptica no endereço.", TipoDeAtividadeDeCampo.Ativacao, noc);
+    servico.Atribuir(ordem.Id, tecnico.Id, tecnico.Nome, noc);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.EmExecucao, "Início do serviço.", tecnico);
+    bool bloqueado = false;
+    try { servico.RegistrarExecucao(ordem.Id, "Ativação", "Concluído", outro); }
+    catch (UnauthorizedAccessException) { bloqueado = true; }
+    Exigir(bloqueado, "Técnico não atribuído conseguiu registrar execução.");
+}
+
+static void TestarRegrasOrdemDeServico()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var tecnico = new AtorOperacional(Guid.NewGuid(), "tecnico", "SuporteDeCampo");
+    var ordem = servico.Abrir("Inspeção de OLT", "Inspecionar portas PON e registrar anomalias encontradas.", TipoDeAtividadeDeCampo.Inspecao, tecnico);
+    bool transicaoBloqueada = false;
+    try { servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Validada, "Validar", tecnico); }
+    catch (InvalidOperationException) { transicaoBloqueada = true; }
+    Exigir(transicaoBloqueada, "Transição direta de aberta para validada foi aceita.");
+    servico.Atribuir(ordem.Id, tecnico.Id, tecnico.Nome, tecnico);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.EmExecucao, "Início", tecnico);
+    servico.RegistrarExecucao(ordem.Id, "Inspeção", "Falha encontrada", tecnico);
+    var pendencia = servico.RegistrarPendencia(ordem.Id, "Substituir módulo óptico com falha.", SeveridadeDaPendencia.Alta, "Equipe de manutenção", tecnico);
+    bool conclusaoBloqueada = false;
+    try { servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Concluida, "Concluir com pendência", tecnico); }
+    catch (InvalidOperationException) { conclusaoBloqueada = true; }
+    Exigir(conclusaoBloqueada, "Conclusão com pendência alta aberta foi aceita.");
+    servico.ResolverPendencia(ordem.Id, pendencia.Id, "Módulo substituído e potência validada.", tecnico);
+    servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Concluida, "Concluída", tecnico);
+    bool autoValidacaoBloqueada = false;
+    try { servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.Validada, "Validação", tecnico); }
+    catch (UnauthorizedAccessException) { autoValidacaoBloqueada = true; }
+    Exigir(autoValidacaoBloqueada, "Técnico validou a própria ordem.");
+}
+
+static void TestarPersistenciaDeOrdens()
+{
+    var pasta = Path.Combine(Path.GetTempPath(), "Netgatewaysaver-Testes", Guid.NewGuid().ToString("N"));
+    var caminho = Path.Combine(pasta, "ordens.json");
+    try
+    {
+        var repositorio = new RepositorioJsonDeOrdensDeServico(caminho);
+        var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+        var ator = new AtorOperacional(Guid.NewGuid(), "noc.persistencia", "NOC");
+        var ordem = servico.Abrir("Vistoria de rota", "Verificar caminho físico entre POP e ponto de distribuição.", TipoDeAtividadeDeCampo.Vistoria, ator);
+        var reaberto = new RepositorioJsonDeOrdensDeServico(caminho);
+        var resumo = reaberto.ObterResumo(ordem.Id);
+        Exigir(resumo is not null && resumo.Ordem.Numero == ordem.Numero && resumo.Historico.Count == 1, "Ordem não foi recuperada após reabrir o repositório.");
+    }
+    finally { if (Directory.Exists(pasta)) Directory.Delete(pasta, true); }
+}
+
+
+static void TestarPaginacaoDeOrdens()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var ator = new AtorOperacional(Guid.NewGuid(), "noc-paginacao", "NOC");
+    servico.Abrir("Ordem de teste A", "Descrição operacional válida para paginação.", TipoDeAtividadeDeCampo.Inspecao, ator);
+    servico.Abrir("Ordem de teste B", "Descrição operacional válida para paginação.", TipoDeAtividadeDeCampo.Inspecao, ator);
+    servico.Abrir("Ordem de teste C", "Descrição operacional válida para paginação.", TipoDeAtividadeDeCampo.Inspecao, ator);
+
+    var primeiraPagina = repositorio.Listar(2, null);
+    Exigir(primeiraPagina.Count == 2, "Primeira página deveria conter dois registros.");
+    var cursor = CursorDeOrdensDeServico.Criar(primeiraPagina[^1]);
+    var segundaPagina = repositorio.Listar(2, cursor);
+    Exigir(segundaPagina.Count == 1, "Segunda página deveria conter somente o registro restante.");
+    Exigir(!primeiraPagina.Select(x => x.Id).Intersect(segundaPagina.Select(x => x.Id)).Any(), "A paginação repetiu uma ordem.");
+
+    bool cursorInvalidoRejeitado = false;
+    try { repositorio.Listar(10, "cursor-adulterado"); }
+    catch (ArgumentException) { cursorInvalidoRejeitado = true; }
+    Exigir(cursorInvalidoRejeitado, "Cursor adulterado foi aceito silenciosamente.");
+}
+
+static void TestarConflitoDeVersaoDeOrdem()
+{
+    var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+    var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+    var ator = new AtorOperacional(Guid.NewGuid(), "noc-versao", "NOC");
+    var ordem = servico.Abrir("Ordem concorrente", "Descrição operacional válida para concorrência.", TipoDeAtividadeDeCampo.Inspecao, ator);
+    var atual = repositorio.Obter(ordem.Id)!;
+    var atualizada = atual with { Versao = atual.Versao + 1, AtualizadaEmUtc = atual.AtualizadaEmUtc.AddSeconds(1) };
+    var evento = new EventoDaOrdemDeServico(Guid.NewGuid(), ordem.Id, 0, "Teste", "Atualização de teste", ator.Id, ator.Nome, ator.Perfil, DateTimeOffset.UtcNow, null, null, null);
+    repositorio.Atualizar(atualizada, evento);
+
+    bool conflitoDetectado = false;
+    try { repositorio.Atualizar(atualizada, evento); }
+    catch (InvalidOperationException) { conflitoDetectado = true; }
+    Exigir(conflitoDetectado, "Atualização obsoleta não foi rejeitada.");
+}
+
+static void TestarArmazenamentoDeEvidencias()
+{
+    var pasta = Path.Combine(Path.GetTempPath(), "Netgatewaysaver-Evidencias", Guid.NewGuid().ToString("N"));
+    try
+    {
+        var armazenamento = new ArmazenadorLocalDeEvidencias(pasta);
+        var bytes = System.Text.Encoding.UTF8.GetBytes("evidencia de teste");
+        using var entrada = new MemoryStream(bytes);
+        var salvo = armazenamento.ArmazenarAsync("relatorio.txt", "text/plain", entrada).GetAwaiter().GetResult();
+        Exigir(salvo.TamanhoBytes == bytes.Length && salvo.Sha256.Length == 64, "Hash ou tamanho de evidência incorreto.");
+        using var leitura = armazenamento.AbrirLeituraAsync(salvo.NomeArmazenado).GetAwaiter().GetResult();
+        using var memoria = new MemoryStream(); leitura.CopyTo(memoria);
+        Exigir(memoria.ToArray().SequenceEqual(bytes), "Conteúdo da evidência não foi preservado.");
+        bool assinaturaBloqueada = false;
+        using (var falsoPdf = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("não é PDF")))
+        {
+            try { armazenamento.ArmazenarAsync("falso.pdf", "application/pdf", falsoPdf).GetAwaiter().GetResult(); }
+            catch (InvalidDataException) { assinaturaBloqueada = true; }
+        }
+        Exigir(assinaturaBloqueada, "Arquivo com extensão PDF e conteúdo incompatível foi aceito.");
+        bool bloqueado = false;
+        try { armazenamento.AbrirLeituraAsync("../" + Path.GetFileName(salvo.NomeArmazenado)).GetAwaiter().GetResult(); }
+        catch (UnauthorizedAccessException) { bloqueado = true; }
+        Exigir(bloqueado, "Caminho de evidência externo não foi bloqueado.");
+
+        var repositorio = new RepositorioEmMemoriaDeOrdensDeServico();
+        var servico = new ServicoDeOrdensDeServico(repositorio, (_, _) => { });
+        var noc = new AtorOperacional(Guid.NewGuid(), "noc-evidencia", "NOC");
+        var tecnico = new AtorOperacional(Guid.NewGuid(), "campo-evidencia", "SuporteDeCampo");
+        var ordem = servico.Abrir("Inspeção de CTO", "Registrar condição física e medição da CTO.", TipoDeAtividadeDeCampo.Inspecao, noc);
+        servico.Atribuir(ordem.Id, tecnico.Id, tecnico.Nome, noc);
+        servico.AlterarEstado(ordem.Id, EstadoDaOrdemDeServico.EmExecucao, "Início da inspeção.", tecnico);
+        using var anexo = new MemoryStream(bytes);
+        var registro = servico.RegistrarEvidenciaAsync(ordem.Id, TipoDeEvidenciaDeCampo.Documento,
+            "relatorio.txt", "text/plain", anexo, armazenamento, tecnico).GetAwaiter().GetResult();
+        using var anexoLido = servico.AbrirEvidenciaAsync(ordem.Id, registro.Id, armazenamento, tecnico).GetAwaiter().GetResult();
+        Exigir(anexoLido.Length == bytes.Length, "Serviço não recuperou evidência vinculada à ordem.");
+    }
+    finally { if (Directory.Exists(pasta)) Directory.Delete(pasta, true); }
 }

@@ -254,11 +254,12 @@ public sealed class MonitorSnmp
         if (v is 1 or 3)
         {
             var hcIn = await PercorrerOuVazio(IfHcIn);
-            if (hcIn.Count > 0)
+            var hcOut = await PercorrerOuVazio(IfHcOut);
+            if (hcIn.Count > 0 && hcOut.Count > 0)
             {
                 hc = true;
                 inOctets = IndexarPorIndice(hcIn, IfHcIn);
-                outOctets = IndexarPorIndice(await PercorrerOuVazio(IfHcOut), IfHcOut);
+                outOctets = IndexarPorIndice(hcOut, IfHcOut);
             }
         }
         if (!hc)

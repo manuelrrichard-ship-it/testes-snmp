@@ -58,6 +58,7 @@ public partial class ModeloDeVisaoPrincipal
     partial void OnSelectedDeviceChanged(LinhaDeDispositivo? value)
     {
         _selectedInterfaceIndex = null;
+        SelectedInterface = null;
         AtualizarDispositivoSelecionado();
     }
 

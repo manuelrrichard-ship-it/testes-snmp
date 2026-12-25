@@ -21,6 +21,8 @@
 | `Manuais/10_Implementacao_Core_Avalonia_Captura_e_DNS.docx` | Consolidação de arquitetura, decisões aplicadas, classes, captura unificada, cache DNS, RFCs e gates. |
 | `Manuais/11_Normalizacao_DLT_e_Validacao_de_Captura.docx` | Normalização de Ethernet, Linux Cooked, raw IP e loopback; limites, metadados sintéticos, testes e critérios de homologação. |
 | `Manuais/12_Registro_de_Validacao_da_Preview.docx` | Estado da entrega, verificações estruturais realizadas, gates não executados e comandos de validação por sistema. |
+| `Manuais/13_Simulador_de_Contingencia_ISP.docx` | Simulação de falha OSPF, correlação BGP e limites da análise de contingência. |
+| `Manuais/14_Camada_Fisica_Integracoes.docx` | Inventário de portas, análise de falha física, DWDM, exportação e arquitetura de integrações corporativas. |
 
 ## Registros editáveis
 
@@ -32,4 +34,11 @@
 - `MATRIZ_RFC_SEGURANCA_2026.md` — RFCs, advisories e fontes primárias consultadas.
 - Os arquivos `REVISAO_SEGURANCA.md`, `ARQUITETURA_E_DECISOES.md`, `BIBLIOTECAS_E_IMPORTS.md` e `INVENTARIO_USINGS.md` preservam relatórios e inventários anteriores; consulte os novos manuais para as decisões da preview 4.1.0.
 
-**Nota:** os manuais 01–04 descrevem os módulos de segurança, arquitetura, bibliotecas e SNMPv3/RBAC que foram preservados. Para o estado atual da preview 4.1.0-preview.3, leia-os em conjunto com os manuais 05–11, que registram a evolução multiplataforma e as validações ainda pendentes.
+**Nota:** os manuais 01–04 descrevem os módulos de segurança, arquitetura, bibliotecas e SNMPv3/RBAC que foram preservados. Para o estado atual da preview 4.1.0-preview.12, leia-os em conjunto com os manuais 05–15, que registram a evolução multiplataforma e as validações ainda pendentes.
+
+- `ETAPA_10_SIMULADOR_CONTINGENCIA.md` — simulação de falha de enlace, limites operacionais, RFCs, segurança e próximos gates.
+
+- `ETAPA_11_CONTINGENCIA_FISICA_INTEGRACOES.md` — inventário de portas, conexões físicas, correlação de falhas e contratos de integração.
+- `ETAPA_11_INTEGRACOES_CORPORATIVAS.md` — arquitetura de integração com Excel, Power BI, CRM, ERP, ITSM e Data Warehouse.
+
+- Etapa 13 — alarmes ópticos com histerese e confirmação de amostras: `ETAPA_13_ALARMES_OPTICOS_COM_HISTERESE.md`.
