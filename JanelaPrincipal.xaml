@@ -61,6 +61,7 @@
                         <ListBoxItem Content="Diagnóstico" />
                         <ListBoxItem Content="Roteamento" />
                         <ListBoxItem Content="Busca global" />
+                        <ListBoxItem Content="Acesso PON &amp; GIS" />
                     </ListBox>
                 </ScrollViewer>
             </DockPanel>
@@ -674,22 +675,70 @@
                         </DockPanel>
                     </Border>
 
-                    <DataGrid Grid.Row="2" Margin="0,16,0,0" Style="{StaticResource Table}"
-                              RowStyle="{StaticResource PlainRow}" ItemsSource="{Binding InterfaceList}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Interface" Width="1.4*" SortMemberPath="Name"
-                                                Binding="{Binding Name, Mode=OneWay}" />
-                            <DataGridTextColumn Header="Tipo" Width="0.9*" Binding="{Binding Type, Mode=OneWay}" />
-                            <DataGridTextColumn Header="Estado" Width="1*" Binding="{Binding Status, Mode=OneWay}" />
-                            <DataGridTextColumn Header="Velocidade" Width="0.9*" Binding="{Binding Speed, Mode=OneWay}" />
-                            <DataGridTextColumn Header="IPv4" Width="1.3*" Binding="{Binding Ipv4, Mode=OneWay}"
-                                                ElementStyle="{StaticResource MonoText}" />
-                            <DataGridTextColumn Header="MAC" Width="1.4*" Binding="{Binding Mac, Mode=OneWay}"
-                                                ElementStyle="{StaticResource MonoText}" />
-                            <DataGridTextColumn Header="Entrada" Width="0.9*" Binding="{Binding DownRate, Mode=OneWay}" />
-                            <DataGridTextColumn Header="Saída" Width="0.9*" Binding="{Binding UpRate, Mode=OneWay}" />
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <TabControl Grid.Row="2" Margin="0,16,0,0">
+                        <TabItem Header="Computador local">
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                      ItemsSource="{Binding InterfaceList}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Interface" Width="1.4*" SortMemberPath="Name"
+                                                        Binding="{Binding Name, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Tipo" Width="0.9*" Binding="{Binding Type, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Estado" Width="1*" Binding="{Binding Status, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Velocidade" Width="0.9*" Binding="{Binding Speed, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="IPv4" Width="1.3*" Binding="{Binding Ipv4, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="MAC" Width="1.4*" Binding="{Binding Mac, Mode=OneWay}"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Entrada" Width="0.9*" Binding="{Binding DownRate, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="Saída" Width="0.9*" Binding="{Binding UpRate, Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                        <TabItem Header="Equipamento SNMP">
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="120" />
+                                </Grid.RowDefinitions>
+                                <DockPanel Margin="0,0,0,10">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding SelectedDevice.Address, TargetNullValue='Sem equipamento selecionado'}"
+                                                   Foreground="{StaticResource InfoBrush}" FontFamily="Cascadia Mono, Consolas"
+                                                   VerticalAlignment="Center" Margin="12,0,0,0" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Equipamento do inventário" Style="{StaticResource Muted}" />
+                                        <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                                                  DisplayMemberPath="Name" MinWidth="260" Height="32"
+                                                  Background="{StaticResource RaisedBrush}" Foreground="{StaticResource TextBrush}"
+                                                  BorderBrush="{StaticResource LineBrush}" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <DataGrid Grid.Row="1" Style="{StaticResource Table}" RowStyle="{StaticResource PlainRow}"
+                                          ItemsSource="{Binding SelectedInterfaces}" SelectedItem="{Binding SelectedInterface, Mode=TwoWay}"
+                                          SelectionMode="Single" SelectionUnit="FullRow">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ifIndex" Width="65" Binding="{Binding Index, Mode=OneWay}"
+                                                            ElementStyle="{StaticResource MonoText}" />
+                                        <DataGridTextColumn Header="Interface" Width="1.2*" SortMemberPath="Name"
+                                                            Binding="{Binding Name, Mode=OneWay}" ElementStyle="{StaticResource MonoText}" />
+                                        <DataGridTextColumn Header="Descrição" Width="1.5*" Binding="{Binding Alias, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Estado" Width="0.8*" Binding="{Binding StatusText, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Velocidade" Width="0.9*" Binding="{Binding SpeedText, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Entrada" Width="0.9*" Binding="{Binding InText, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Saída" Width="0.9*" Binding="{Binding OutText, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Uso" Width="0.6*" Binding="{Binding UtilText, Mode=OneWay}" />
+                                        <DataGridTextColumn Header="Erros" Width="0.6*" Binding="{Binding ErrorsDelta, Mode=OneWay}" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                                    <TextBlock DockPanel.Dock="Top" Text="{Binding InterfaceChartTitle}" Style="{StaticResource Muted}" Margin="0,0,0,4" />
+                                    <ctl:ControleDeGrafico Series="{Binding InterfaceChart}" Unit="bps" MinHeight="90" />
+                                </DockPanel>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
 
                     <TextBlock Grid.Row="3" Margin="0,16,0,6" Style="{StaticResource Muted}"
                                Text="Vizinhos anunciados por CDP, LLDP e STP (precisa da escuta ligada e do Npcap). Dois cliques abrem o pacote com o endereço de gerência." />
@@ -1368,7 +1417,7 @@
                     <TextBlock Grid.Row="1" Text="{Binding RoutingStatus}" Style="{StaticResource Muted}" Margin="0,16,0,14" TextWrapping="Wrap"/>
                     <Grid Grid.Row="2">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions><RowDefinition Height="2*"/><RowDefinition Height="150"/><RowDefinition Height="170"/></Grid.RowDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="1.8*"/><RowDefinition Height="1.15*"/><RowDefinition Height="2.2*"/><RowDefinition Height="1.45*"/><RowDefinition Height="1.35*"/></Grid.RowDefinitions>
                         <GroupBox Header="Tabela de rotas IPv4" Margin="0,0,12,12">
                             <DataGrid ItemsSource="{Binding RoutingEntries}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                 <DataGrid.Columns>
@@ -1378,6 +1427,8 @@
                                     <DataGridTextColumn Header="Máscara" Binding="{Binding Mask}" Width="110"/>
                                     <DataGridTextColumn Header="Next-hop" Binding="{Binding NextHop}" Width="115"/>
                                     <DataGridTextColumn Header="Métrica" Binding="{Binding Metric}" Width="65"/>
+                                    <DataGridTextColumn Header="Protocolo" Binding="{Binding Protocol}" Width="105"/>
+                                    <DataGridTextColumn Header="ifIndex" Binding="{Binding IfIndex}" Width="65"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
@@ -1402,7 +1453,70 @@
                                 </DataGrid.Columns>
                             </DataGrid>
                         </GroupBox>
-                        <GroupBox Grid.Row="1" Grid.Column="1" Header="Árvore OID coletada" Margin="0,0,0,0">
+                        <GroupBox Grid.Row="1" Grid.Column="1" Header="Adjacências OSPF — custo e interface" Margin="0,0,0,0">
+                            <DataGrid ItemsSource="{Binding OspfLinks}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Roteador" Binding="{Binding From}" Width="*"/>
+                                    <DataGridTextColumn Header="Vizinho" Binding="{Binding To}" Width="*"/>
+                                    <DataGridTextColumn Header="Interface local" Binding="{Binding InterfaceName}" Width="1.2*"/>
+                                    <DataGridTextColumn Header="ifIndex" Binding="{Binding InterfaceIndex}" Width="65"/>
+                                    <DataGridTextColumn Header="Custo" Binding="{Binding Cost}" Width="60"/>
+                                    <DataGridTextColumn Header="Capacidade" Binding="{Binding CapacityText}" Width="105"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Row="2" Grid.ColumnSpan="2" Header="Rotas BGP recebidas pelo equipamento">
+                            <DataGrid Style="{StaticResource Table}" RowStyle="{StaticResource BgpRouteRow}"
+                                      ItemsSource="{Binding BgpRoutes}" AutoGenerateColumns="False"
+                                      IsReadOnly="True" CanUserAddRows="False" CanUserSortColumns="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Equipamento" Binding="{Binding Device}" Width="1.05*" />
+                                    <DataGridTextColumn Header="Prefixo" Binding="{Binding Prefix}" Width="1.05*"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Peer" Binding="{Binding PeerAddress}" Width="1*"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="Next-hop" Binding="{Binding NextHop}" Width="1*"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="AS-PATH" Binding="{Binding AsPath}" Width="2.2*"
+                                                        ElementStyle="{StaticResource MonoText}" />
+                                    <DataGridTextColumn Header="LOCAL_PREF" Binding="{Binding LocalPref}" Width="0.85*" />
+                                    <DataGridTextColumn Header="MED" Binding="{Binding Med}" Width="0.65*" />
+                                    <DataGridTemplateColumn Header="Seleção" Width="0.85*" SortMemberPath="IsBest">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="Alternativa" />
+                                                            <Setter Property="Foreground" Value="{StaticResource MuteBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsBest}" Value="True">
+                                                                    <Setter Property="Text" Value="MELHOR" />
+                                                                    <Setter Property="Foreground" Value="{StaticResource GoodBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Row="3" Header="Tabela MAC/FDB — porta física" Margin="0,12,12,0">
+                            <DataGrid ItemsSource="{Binding MacEntries}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Equipamento" Binding="{Binding Device}" Width="*"/>
+                                    <DataGridTextColumn Header="MAC" Binding="{Binding Mac}" Width="1.1*" ElementStyle="{StaticResource MonoText}"/>
+                                    <DataGridTextColumn Header="Bridge Port" Binding="{Binding PortIndex}" Width="85"/>
+                                    <DataGridTextColumn Header="Interface" Binding="{Binding InterfaceName}" Width="1.2*"/>
+                                    <DataGridTextColumn Header="ifIndex" Binding="{Binding InterfaceIndex}" Width="65"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Status}" Width="90"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Grid.Row="3" Grid.Column="1" Header="Árvore OID coletada" Margin="0,12,0,0">
                             <TreeView ItemsSource="{Binding OidRoots}">
                                 <TreeView.ItemTemplate>
                                     <HierarchicalDataTemplate ItemsSource="{Binding Children}">
@@ -1411,18 +1525,18 @@
                                 </TreeView.ItemTemplate>
                             </TreeView>
                         </GroupBox>
-                        <GroupBox Grid.Row="2" Grid.ColumnSpan="2" Header="Rotas BGP recebidas pelo equipamento">
-                            <DataGrid ItemsSource="{Binding BgpRoutes}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Prefixo" Binding="{Binding Prefix}" Width="130"/>
-                                    <DataGridTextColumn Header="Peer" Binding="{Binding PeerAddress}" Width="120"/>
-                                    <DataGridTextColumn Header="Next-hop" Binding="{Binding NextHop}" Width="120"/>
-                                    <DataGridTextColumn Header="AS-PATH" Binding="{Binding AsPath}" Width="2*"/>
-                                    <DataGridTextColumn Header="LOCAL_PREF" Binding="{Binding LocalPref}" Width="95"/>
-                                    <DataGridTextColumn Header="MED" Binding="{Binding Med}" Width="70"/>
-                                    <DataGridCheckBoxColumn Header="Melhor" Binding="{Binding IsBest}" Width="65"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
+                        <GroupBox Grid.Row="4" Grid.ColumnSpan="2" Header="Simulador de contingência — retirada de enlace OSPF" Margin="0,12,0,0">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <TextBlock Text="Extremo A" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="1" Text="{Binding ContingencyLinkFrom, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,8"/>
+                                <TextBlock Grid.Column="2" Text="Extremo B" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="3" Text="{Binding ContingencyLinkTo, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,8"/>
+                                <Button Grid.Column="4" Content="Simular falha" Command="{Binding SimularContingenciaCommand}" Style="{StaticResource Primary}" Padding="14,7" Margin="0,0,12,8"/>
+                                <TextBlock Grid.Column="5" Text="A origem e o destino do tráfego usam os campos do cálculo Dijkstra acima." Style="{StaticResource Muted}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                <ScrollViewer Grid.Row="1" Grid.ColumnSpan="6" MaxHeight="150" VerticalScrollBarVisibility="Auto"><TextBlock Text="{Binding ContingencyResult}" TextWrapping="Wrap"/></ScrollViewer>
+                            </Grid>
                         </GroupBox>
                     </Grid>
                 </Grid>
@@ -1450,6 +1564,100 @@
                                 <DataGridTextColumn Header="Detalhes" Binding="{Binding Detail}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <Grid Margin="34,26,34,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Acesso PON &amp; mapa óptico" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="OLT, portas GPON/XGS-PON, CTOs georreferenciadas, potência óptica e impacto nos clientes." Style="{StaticResource Muted}" Margin="0,5,0,0" />
+                    </StackPanel>
+                    <UniformGrid Grid.Row="1" Columns="4" Margin="0,18,0,18">
+                        <Border Background="#20283A" CornerRadius="10" Padding="14" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Text="OLTs inventariadas" Foreground="#AAB7CC"/><TextBlock Text="—" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="Aguardando descoberta" Foreground="#8B9AB2" FontSize="11"/></StackPanel>
+                        </Border>
+                        <Border Background="#20283A" CornerRadius="10" Padding="14" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Text="Portas PON" Foreground="#AAB7CC"/><TextBlock Text="—" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="Online / capacidade" Foreground="#8B9AB2" FontSize="11"/></StackPanel>
+                        </Border>
+                        <Border Background="#20283A" CornerRadius="10" Padding="14" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Text="CTOs mapeadas" Foreground="#AAB7CC"/><TextBlock Text="—" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="Coordenadas verificadas" Foreground="#8B9AB2" FontSize="11"/></StackPanel>
+                        </Border>
+                        <Border Background="#20283A" CornerRadius="10" Padding="14">
+                            <StackPanel><TextBlock Text="Alarmes ópticos" Foreground="#AAB7CC"/><TextBlock Text="—" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="OLT · splitter · CTO" Foreground="#8B9AB2" FontSize="11"/></StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.8*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#171F2D" CornerRadius="12" Padding="18" Margin="0,0,12,0">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Trecho geográfico" FontSize="17" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Defina origem e destino para consultar a rota e sobrepor CTOs e alarmes." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,14"/>
+                                </StackPanel>
+                                <Border Grid.Row="1" Background="#101722" CornerRadius="9" BorderBrush="#34445B" BorderThickness="1" Padding="12">
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <TextBlock Text="MAPA DE INFRAESTRUTURA · CAMADA ÓPTICA" Foreground="#7FA8D8" FontSize="10" FontWeight="Bold"/>
+                                        <Canvas Grid.Row="1" Margin="8">
+                                            <Path Stroke="#375C83" StrokeThickness="3" Data="M 24,160 C 100,110 135,205 210,130 S 320,80 390,145"/>
+                                            <Path Stroke="#54C7A5" StrokeThickness="2" StrokeDashArray="4 3" Data="M 24,160 C 100,110 135,205 210,130 S 320,80 390,145"/>
+                                            <Ellipse Canvas.Left="16" Canvas.Top="152" Width="16" Height="16" Fill="#58A6FF" Stroke="White" StrokeThickness="2"/>
+                                            <Ellipse Canvas.Left="202" Canvas.Top="122" Width="16" Height="16" Fill="#F2B84B" Stroke="White" StrokeThickness="2"/>
+                                            <Ellipse Canvas.Left="382" Canvas.Top="137" Width="16" Height="16" Fill="#58A6FF" Stroke="White" StrokeThickness="2"/>
+                                            <TextBlock Canvas.Left="2" Canvas.Top="174" Text="POP / OLT" Foreground="#AAB7CC" FontSize="10"/>
+                                            <TextBlock Canvas.Left="183" Canvas.Top="98" Text="CTO" Foreground="#AAB7CC" FontSize="10"/>
+                                            <TextBlock Canvas.Left="365" Canvas.Top="158" Text="CTO" Foreground="#AAB7CC" FontSize="10"/>
+                                        </Canvas>
+                                        <TextBlock Grid.Row="2" Text="Pré-visualização ilustrativa — os elementos reais serão posicionados pelas coordenadas cadastradas." Style="{StaticResource Muted}" TextWrapping="Wrap" FontSize="10"/>
+                                    </Grid>
+                                </Border>
+                                <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                                    <TextBlock Text="Integração de mapas" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Adaptador de provedor preparado para Google Maps, Azure Maps ou OpenStreetMap. Chaves e tokens ficam no cofre de segredos; nenhum mapa externo é chamado sem configuração." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions><RowDefinition Height="0.9*"/><RowDefinition Height="1.1*"/></Grid.RowDefinitions>
+                            <Border Background="#171F2D" CornerRadius="12" Padding="16" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                    <StackPanel><TextBlock Text="Inventário OLT / portas PON" FontSize="17" FontWeight="SemiBold"/><TextBlock Text="Fabricante, chassi, slot, porta, tecnologia, ONUs e níveis ópticos." Style="{StaticResource Muted}" Margin="0,4,0,10"/></StackPanel>
+                                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Background="#111925" Foreground="#DCE6F4" BorderThickness="0" HeadersVisibility="Column">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="OLT / POP" Binding="{Binding Nome}" Width="*"/>
+                                            <DataGridTextColumn Header="Slot/PON" Binding="{Binding Porta}" Width="90"/>
+                                            <DataGridTextColumn Header="Tecnologia" Binding="{Binding Tecnologia}" Width="100"/>
+                                            <DataGridTextColumn Header="ONUs online" Binding="{Binding OnuOnline}" Width="100"/>
+                                            <DataGridTextColumn Header="RX médio" Binding="{Binding PotenciaRxMediaDbm}" Width="90"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Row="1" Background="#171F2D" CornerRadius="12" Padding="16">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                    <StackPanel><TextBlock Text="CTOs e alarmes associados" FontSize="17" FontWeight="SemiBold"/><TextBlock Text="Localização, ocupação, potência, OLT/PON de origem e serviços potencialmente afetados." Style="{StaticResource Muted}" Margin="0,4,0,10"/></StackPanel>
+                                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Background="#111925" Foreground="#DCE6F4" BorderThickness="0" HeadersVisibility="Column">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="CTO" Binding="{Binding Identificador}" Width="*"/>
+                                            <DataGridTextColumn Header="POP / OLT" Binding="{Binding Pop}" Width="120"/>
+                                            <DataGridTextColumn Header="Portas" Binding="{Binding PortasOcupadas}" Width="75"/>
+                                            <DataGridTextColumn Header="RX dBm" Binding="{Binding PotenciaSaidaDbm}" Width="85"/>
+                                            <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="100"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                        </Grid>
                     </Grid>
                 </Grid>
             </TabItem>

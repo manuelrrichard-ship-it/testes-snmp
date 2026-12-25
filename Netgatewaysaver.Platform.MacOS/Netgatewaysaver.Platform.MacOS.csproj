@@ -7,7 +7,7 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <RootNamespace>Netgatewaysaver</RootNamespace>
     <AssemblyName>Netgatewaysaver.Platform.MacOS</AssemblyName>
-    <Version>4.1.0-preview.8</Version>
+    <Version>4.1.0-preview.17</Version>
 	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	  <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>

@@ -1,0 +1,51 @@
+name: Qualidade e segurança
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Core - build, testes e dependências
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.405
+      - name: Restaurar dependências com lock
+        run: dotnet restore Tests/Core/Netgatewaysaver.Core.Tests.csproj --locked-mode
+      - name: Compilar Core em Release
+        run: dotnet build Tests/Core/Netgatewaysaver.Core.Tests.csproj -c Release --no-restore
+      - name: Executar testes Core
+        run: dotnet run --project Tests/Core/Netgatewaysaver.Core.Tests.csproj -c Release --no-build
+      - name: Auditar dependências vulneráveis
+        shell: bash
+        run: |
+          dotnet list Tests/Core/Netgatewaysaver.Core.Tests.csproj package --vulnerable --include-transitive | tee auditoria-nuget.txt
+          if grep -Eiq '(^|[^a-z])(critical|high)([^a-z]|$)' auditoria-nuget.txt; then
+            echo "Vulnerabilidade NuGet alta/crítica encontrada. Release bloqueado."
+            exit 1
+          fi
+
+  windows:
+    name: Windows - solução completa
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.405
+      - name: Restaurar solução com lock
+        run: dotnet restore Netgatewaysaver.slnx --locked-mode
+      - name: Compilar solução em Release
+        run: dotnet build Netgatewaysaver.slnx -c Release --no-restore
+      - name: Executar auditoria de dependências
+        shell: pwsh
+        run: |
+          dotnet list Netgatewaysaver.slnx package --vulnerable --include-transitive | Tee-Object -FilePath auditoria-nuget.txt
+          if (Select-String -Path auditoria-nuget.txt -Pattern '\b(Critical|High)\b' -Quiet) { throw 'Vulnerabilidade NuGet alta/crítica encontrada. Release bloqueado.' }

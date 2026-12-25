@@ -28,7 +28,18 @@ public enum PermissaoAplicacao
     ExecutarComandoRemoto,
     AlterarConfiguracaoDeRede,
     GerenciarUsuarios,
-    AprovarSolicitacoes
+    AprovarSolicitacoes,
+    AbrirOrdemDeServico,
+    ConsultarOrdensDeServico,
+    AtribuirOrdemDeServico,
+    AtualizarOrdemDeServico,
+    RegistrarExecucaoDeCampo,
+    RegistrarMedicaoDeCampo,
+    RegistrarPendenciaDeCampo,
+    RegistrarEvidenciaDeCampo,
+    ValidarOrdemDeServico,
+    AtualizarPropriaOrdemDeServico,
+    ResolverPendenciaDeCampo
 }
 
 public sealed class UsuarioAutenticado
@@ -64,13 +75,27 @@ public sealed class ControleDeAcesso
                 PermissaoAplicacao.ConsultarMonitoramento,
                 PermissaoAplicacao.ConsultarInventario,
                 PermissaoAplicacao.ConsultarTopologia,
-                PermissaoAplicacao.ExecutarDiagnostico
+                PermissaoAplicacao.ExecutarDiagnostico,
+                PermissaoAplicacao.ConsultarOrdensDeServico,
+                PermissaoAplicacao.AtualizarPropriaOrdemDeServico,
+                PermissaoAplicacao.RegistrarExecucaoDeCampo,
+                PermissaoAplicacao.RegistrarMedicaoDeCampo,
+                PermissaoAplicacao.RegistrarPendenciaDeCampo,
+                PermissaoAplicacao.ResolverPendenciaDeCampo,
+                PermissaoAplicacao.RegistrarEvidenciaDeCampo
             ],
             [CargoUsuario.SuporteDeCampo] =
             [
                 PermissaoAplicacao.ConsultarMonitoramento,
                 PermissaoAplicacao.ConsultarInventario,
-                PermissaoAplicacao.ExecutarDiagnostico
+                PermissaoAplicacao.ExecutarDiagnostico,
+                PermissaoAplicacao.ConsultarOrdensDeServico,
+                PermissaoAplicacao.AtualizarPropriaOrdemDeServico,
+                PermissaoAplicacao.RegistrarExecucaoDeCampo,
+                PermissaoAplicacao.RegistrarMedicaoDeCampo,
+                PermissaoAplicacao.RegistrarPendenciaDeCampo,
+                PermissaoAplicacao.ResolverPendenciaDeCampo,
+                PermissaoAplicacao.RegistrarEvidenciaDeCampo
             ]
         };
 

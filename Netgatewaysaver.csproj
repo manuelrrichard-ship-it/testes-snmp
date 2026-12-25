@@ -17,15 +17,12 @@
 		<WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
 		<RootNamespace>Netgatewaysaver</RootNamespace>
 		<AssemblyName>Netgatewaysaver</AssemblyName>
-		<Version>4.1.0-preview.8</Version>
+		<Version>4.1.0-preview.17</Version>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
 
 	<ItemGroup>
-		
-			<!-- ... seus ProjectReference e PackageReference ... -->
-			<!-- ADICIONE ESTA LINHA: exclui qualquer .cs gerado em pastas obj de ser compilado -->
-	<Compile Remove="**/obj/**/*.cs" />
+		<Compile Remove="**/obj/**/*.cs" />
 
 		<Compile Remove="Tests/**/*.cs" />
 		<Compile Remove="Netgatewaysaver.Core/**/*.cs" />
