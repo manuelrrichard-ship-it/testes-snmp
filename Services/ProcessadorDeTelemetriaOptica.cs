@@ -46,7 +46,7 @@ public sealed class ProcessadorDeTelemetriaOptica
                 continue;
             }
 
-            if (!UnidadeCompativel(leitura.Metrica, leitura.Unidade))
+            if (string.IsNullOrWhiteSpace(leitura.Unidade) || !UnidadeCompativel(leitura.Metrica, leitura.Unidade))
             {
                 rejeitadas.Add((amostra, EstadoDaLeituraOptica.UnidadeIncompativel, "Unidade incompatível com a métrica; conversão implícita não é permitida."));
                 continue;

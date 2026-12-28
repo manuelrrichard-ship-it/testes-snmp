@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows7.0": {
+    "net10.0": {
       "BouncyCastle.Cryptography": {
         "type": "Transitive",
         "resolved": "2.7.0",
@@ -16,11 +16,6 @@
         "type": "Transitive",
         "resolved": "12.5.9",
         "contentHash": "JymeXJ7mcuDLaeiIsAh2FyfUoeecrm5n/eMcK52aQcpDWrbxnStM6ZbInpTWTd7QRmNgLcTjr3KdM1NhY7ME4Q=="
-      },
-      "ManagedNativeWifi": {
-        "type": "Transitive",
-        "resolved": "3.1.0",
-        "contentHash": "CbjX9ZPzOHim6BM0YUz7fiSi7JlQbhb0UiOxOvyTgXAt0OGQICrQr0d3qM2JNYLsDw8LD+JHmutQzjjj2QJ1ww=="
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Transitive",
@@ -168,20 +163,6 @@
           "runtime.native.System.IO.Ports": "10.0.16"
         }
       },
-      "System.Security.Cryptography.ProtectedData": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw=="
-      },
-      "netgatewaysaver": {
-        "type": "Project",
-        "dependencies": {
-          "CommunityToolkit.Mvvm": "[8.4.2, )",
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )",
-          "Netgatewaysaver.Platform.Windows": "[4.1.0-preview.8, )",
-          "runtime.android-arm.runtime.native.System.IO.Ports": "[10.0.16, )"
-        }
-      },
       "netgatewaysaver.core": {
         "type": "Project",
         "dependencies": {
@@ -190,14 +171,6 @@
           "SSH.NET": "[2026.0.1, )",
           "SharpPcap": "[6.3.1, )",
           "System.IO.Ports": "[10.0.16, )"
-        }
-      },
-      "netgatewaysaver.platform.windows": {
-        "type": "Project",
-        "dependencies": {
-          "ManagedNativeWifi": "[3.1.0, )",
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )",
-          "System.Security.Cryptography.ProtectedData": "[10.0.16, )"
         }
       }
     }

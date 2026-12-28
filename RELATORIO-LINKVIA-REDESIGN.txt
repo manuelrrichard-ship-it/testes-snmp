@@ -1,0 +1,13 @@
+NETGATEWAYSAVER PREVIEW 49 — LINKVIA CYBERPUNK
+
+Alterações aplicadas aos fontes originais:
+- Paleta consistente em todos os arquivos XAML, AXAML e CSS encontrados.
+- Estilos globais WPF e Avalonia para controles comuns.
+- Janela principal WPF: aba de roteamento com divisores verticais/horizontais arrastáveis e rolagem para notebooks.
+- Mantidos arquivos C#, bindings e demais abas.
+
+LIMITAÇÕES IMPORTANTES:
+- Não foi realizada compilação .NET no Windows nem testes de interface visual.
+- Não foi implementada persistência dos tamanhos dos painéis entre sessões.
+- A interface Avalonia existente tem estrutura diferente da WPF; não foram inventadas abas equivalentes que não existiam no código original.
+- Estilos locais explícitos podem prevalecer sobre estilos globais; revisão visual por tela ainda é necessária.

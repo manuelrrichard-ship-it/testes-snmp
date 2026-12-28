@@ -1,201 +1,157 @@
+# Netgatewaysaver 4.1.0-preview.72
 
-## Preview 17 — baseline de qualidade e integridade operacional
+- [Novidades e configuração da Preview 72](PREVIEW72.md)
+- [Novidades e configuração da Preview 71](PREVIEW71.md)
+- [Novidades e configuração da Preview 70](PREVIEW70.md)
+- [Novidades e configuração da Preview 69](PREVIEW69.md)
+- [Novidades e configuração da Preview 68](PREVIEW68.md)
+- [Novidades e configuração da Preview 67](PREVIEW67.md)
+- [Novidades e configuração da Preview 66](PREVIEW66.md)
+- [Novidades e configuração da Preview 65](PREVIEW65.md)
+- [Novidades e configuração da Preview 64](PREVIEW64.md)
+- [Novidades e configuração da Preview 63](PREVIEW63.md)
+- [Novidades e configuração da Preview 62](PREVIEW62.md)
+- [Novidades e configuração da Preview 61](PREVIEW61.md)
+- [Novidades e configuração da Preview 60](PREVIEW60.md)
+- [Novidades e configuração da Preview 59](PREVIEW59.md)
+- [Novidades e configuração da Preview 58](PREVIEW58.md)
+- [Novidades e configuração da Preview 57](PREVIEW57.md)
+- [Novidades e configuração da Preview 56](PREVIEW56.md)
+- [Novidades e configuração da Preview 55](PREVIEW55.md)
+- [Novidades e configuração da Preview 54](PREVIEW54.md)
+- [Novidades e configuração da Preview 53](PREVIEW53.md)
+- [Novidades e configuração da Preview 52](PREVIEW52.md)
+- [Novidades e configuração da Preview 51](PREVIEW51.md)
+- [Novidades e configuração da Preview 50](PREVIEW50.md)
+- [Novidades e configuração da Preview 49](PREVIEW49.md)
+- [Novidades e configuração da Preview 48](PREVIEW48.md)
+- [Novidades e configuração da Preview 47](PREVIEW47.md)
+- [Novidades e configuração da Preview 46](PREVIEW46.md)
+- [Novidades e configuração da Preview 45](PREVIEW45.md)
+- [Novidades e configuração da Preview 44](PREVIEW44.md)
+Veja também o [inventário de sensores e limites desta versão](COBERTURA72.md).
 
-- Paginação por cursor composto (data de atualização + identificador) nos repositórios de ordens.
-- Rejeição de atualizações obsoletas por controle monotônico de versão.
-- Testes de paginação e conflito de versão.
-- Workflow CI para restore lockado, build Release, testes Core e auditoria de dependências.
-- Gates e bloqueadores de produção documentados em `Documentacao/Implantacao/BASELINE_PRODUCAO_E_GATES.md`.
+Veja o [guia de operação da Preview 43](PREVIEW43.md) para executar a central sem o cliente aberto.
 
-A Preview 17 continua sendo pré-produção até que os gates sejam executados e aprovados em ambiente .NET 10 real.
+Veja [as novidades e instruções para Windows](PREVIEW42.md) antes de atualizar.
 
-# Netgatewaysaver 4.1.0-preview.16
+## Preview 41 no Windows
 
-**Plataformas:** WPF permanece como host Windows; Avalonia 12.2.1 é o host multiplataforma. O Core compartilhado e os provedores nativos Windows, Linux e macOS estão separados em assemblies próprios. A interface Avalonia ainda é um painel técnico, não a migração completa de todas as telas WPF.
-
-![status](https://img.shields.io/badge/status-preview-purple) ![.NET](https://img.shields.io/badge/.NET-10%20LTS-512BD4) ![UI](https://img.shields.io/badge/UI-WPF%20Windows-blueviolet)
-
-## Finalidade
-
-Ferramenta desktop para engenharia e operação de redes ISP/NOC: inventário, monitoramento SNMP, consulta de roteamento, terminal de equipamentos, diagnóstico TCP, Nmap, captura de quadros, métricas, descoberta de vizinhos e topologia. Use somente em infraestrutura própria ou autorizada.
-
-## Funcionalidades principais
-
-- SNMP v1/v2c com parser BER local e SNMPv3 USM authPriv via SharpSnmpLib (SHA-2/AES).
-- Monitoramento de equipamentos/interface, alarmes e inventário protegido.
-- Coleta de rotas, vizinhos, informações BGP/OSPF e árvore OID a partir das MIBs expostas pelos agentes.
-- Simulador inicial de contingência OSPF/BGP e análise de impacto físico por falha de porta, com ressalvas explícitas quando o inventário não comprova um caminho.
-- Inventário de portas/chassis/placas, conexões físicas com sentido explícito, evidência, confiança, confirmação e correlação de circuitos/enlaces/canais DWDM.
-- Ingestão óptica normalizada com validação de unidade, timestamp UTC, janela temporal, deduplicação limitada e detecção de telemetria desatualizada/tendência.
-- Exportação CSV UTF-8 de inventário físico para Excel e ingestão em Power BI; contratos neutros para futuros conectores CRM/ERP/ITSM/Data Warehouse.
-- Terminal SSH com pinning de host key, Telnet legado e console serial.
-- Scanner TCP connect, descoberta de hosts IPv4, Nmap externo e políticas de autorização por escopo.
-- Captura via SharpPcap, decodificação de quadros e agregação limitada de fluxos/hosts.
-- Login local, PBKDF2, sessões, RBAC, aprovações com uso único e trilha de auditoria.
-
-## Arquitetura da preview 4.1.0
-
-```text
-Netgatewaysaver.slnx
-├── Netgatewaysaver.Core/                 # net10.0, modelos, serviços, segurança e contratos
-├── Netgatewaysaver.csproj                # host WPF em net10.0-windows
-├── Netgatewaysaver.Desktop/              # host Avalonia 12.2.1 net10.0
-├── Netgatewaysaver.Platform.Windows/     # assembly de provedores nativos Windows
-├── Netgatewaysaver.Platform.Linux/       # assembly de provedores nativos Linux
-├── Netgatewaysaver.Platform.MacOS/       # assembly de provedores nativos macOS
-├── Plataformas/Windows/                  # DPAPI, Wi-Fi, IP Helper e elevação
-├── Plataformas/Linux/                    # NetworkManager, /proc, Secret Service
-├── Plataformas/MacOS/                    # AirPort, lsof, Keychain e elevação
-├── Models/ e Services/                   # fontes vinculadas ao assembly Core
-├── Security/                             # autenticação/RBAC e telas WPF
-├── ViewModels/                           # estado/apresentação WPF
-└── Tests/                                # testes Windows e Core portável
-```
-
-Contratos atuais: `IProtecaoSegredos`, `ILeitorDeRedesWifi`, `ILeitorDePortasLocais`, `ILeitorDeVizinhosDeRede`, `ILocalizadorDeNmap`, `IVerificadorDePermissoesElevadas` e `IControladorDeCaptura`. O Core reúne os modelos, serviços, autenticação/RBAC e contratos. O host Avalonia existe como painel técnico de capacidades e registra os provedores por sistema operacional; a migração de todas as telas WPF para Avalonia continua pendente.
-
-## Dependências principais
-
-| Pacote | Versão | Uso |
-|---|---:|---|
-| CommunityToolkit.Mvvm | 8.4.2 | MVVM / propriedades observáveis e comandos |
-| Lextm.SharpSnmpLib | 12.5.9 (revisão de atualização pendente) | SNMPv3 USM |
-| ManagedNativeWifi | 3.1.0 | Wi-Fi Windows (host WPF) |
-| SharpPcap | 6.3.1 | Captura com Npcap/libpcap |
-| SSH.NET | 2026.0.1 | SSH-2 / shell |
-| System.IO.Ports | 10.0.16 | Console serial |
-| ProtectedData | 10.0.16 | DPAPI Windows |
-
-## Limitações por plataforma
-
-| Recurso | Windows | Linux | macOS |
-|---|---|---|---|
-| Interface | WPF atual + Avalonia inicial | Avalonia inicial | Avalonia inicial |
-| Wi-Fi | ManagedNativeWifi | NetworkManager/nmcli | AirPort/system_profiler |
-| Segredos | DPAPI CurrentUser | Secret Service/secret-tool | Keychain/Security.framework |
-| Portas/PID locais | IP Helper API | /proc/net + /proc/[pid]/fd | lsof + PID |
-| Captura | Npcap/SharpPcap | libpcap a homologar | BPF/libpcap a homologar |
-| Tabela de vizinhos | ARP/NDP best-effort | ip neigh best-effort | arp/ndp best-effort |
-| SNMP / SSH | Bibliotecas .NET | Núcleo reutilizável | Núcleo reutilizável |
-| Serial | COM | ttyUSB/ttyACM (System.IO.Ports) | cu.* (System.IO.Ports) |
-
-O normalizador de captura reconhece DLT Ethernet (1), Linux Cooked v1 (113), Linux Cooked v2 (276), IP bruto (12), NULL (0) e LOOP (108). Outros DLTs, como 802.11/radiotap e PPP, são rejeitados explicitamente. A agregação por IP/porta permanece IPv4; captura IPv6 pode ser decodificada onde o decoder suportar, mas não deve ser confundida com métricas IPv6 completas.
-
-## Segurança operacional
-
-NOC e Administrador de redes mantêm acesso máximo. Suporte técnico e de campo mantêm permissões limitadas e aprovação do NOC/Admin para operações privilegiadas. Endereços públicos são válidos em operação ISP autorizada; o controle usa papel, alvo, escopo e aprovação. Telnet permanece sem criptografia. Nenhum segredo deve aparecer nos logs.
-
-O segundo capturador raw IPv4 foi removido: o gerenciador SharpPcap agora alimenta também o agregador por IP/porta; o parser suporta Ethernet/VLAN/IPv4 com limites. O cache DNS agora usa TTL, cache negativo e concorrência/timeout limitados. Essas mudanças precisam passar por testes runtime e benchmark antes do release.
-
-## Tema
-
-A paleta WPF segue inspiração Visual Studio Code: base `#1E1E1E`, painéis `#252526`, bordas `#3E3E42`, texto `#D4D4D4`, roxo `#9B6DFF`, roxo secundário `#C586C0`, sucesso `#4EC9B0`, aviso `#D7BA7D` e erro `#F48771`.
-
-## Compilação e validação
-
-Requisito: .NET SDK 10.0.405 ou posterior (seleção pelo global.json) e runtime/targeting pack .NET 10.0.16 ou posterior. Para a aplicação WPF, compilar em Windows. Os testes `Tests/Core` podem ser executados em um host com .NET 10 sem carregar WPF.
-
-No Windows, executar o verificador completo em PowerShell:
+Com o Docker Desktop em execução e o SDK .NET 10 instalado, abra o PowerShell nesta pasta. Para iniciar o aplicativo e a sonda com PostgreSQL, use o comando abaixo.
 
 ```powershell
-.\verificar-projeto.ps1
+.\iniciar-postgresql.ps1 -ComSonda
 ```
 
-Em Linux/macOS, executar a validação do Core e a compilação da solução (o host WPF continua sendo destinado ao Windows):
+Se o cadastro ainda está em JSON e o banco está vazio, acrescente `-Importar` na primeira execução. Se já existe uma sonda ativa para este POP, abra o aplicativo sem `-ComSonda`.
 
-```bash
-bash ./verificar-projeto.sh
-```
+No mapa, entre em **Sondas e SLA → Plano de coleta** para configurar as medições. Em **Impacto e rotas**, vincule os enlaces e simule a perda de uma fibra. Consulte o [guia da Preview 41](Documentacao/ETAPA_41_SONDAS_ISP.md) e a [validação](Documentacao/VALIDACAO_PREVIEW41.md).
 
-Os scripts conferem o SDK .NET 10.0.405 ou patch posterior da linha 10.0, restauram os pacotes, consultam vulnerabilidades diretas e transitivas nos seis projetos de produção, compilam em Release e executam os testes portáveis. No Windows, também executam a bateria WPF. Em Linux/macOS, os testes WPF são explicitamente ignorados.
+## Novidade da Preview 40
 
-## Estado desta entrega
+A aba **Fluxos** mostra o histórico geral de 1, 6 e 24 horas, o volume por protocolo e as conversas recentes. O receptor UDP é opcional. Consulte o [guia de ativação e API de fluxos](Documentacao/ETAPA_40_FLUXOS_NOC.md) e a [validação da versão](Documentacao/VALIDACAO_PREVIEW40.md).
 
-Preview de engenharia 4.1.0-preview.14, com provedores nativos Windows/Linux/macOS separados em assemblies, host Avalonia selecionando o provedor da plataforma, captura unificada, normalização de DLTs comuns, inventário óptico e análise de contingência física. O painel Avalonia ainda é um painel técnico e não substitui as telas WPF. Não foi executado restore, build, testes runtime, auditoria transitiva NuGet ou homologação de hardware, porque o ambiente de edição não contém .NET SDK/MSBuild nem ambientes nativos Linux/macOS. Não afirmar que compila ou que está homologado até esses gates passarem.
+## Início rápido no Windows com PostgreSQL
 
-**Atenção ao sistema operacional:** Windows 10 Home/Pro encerrou o suporte regular em 14/10/2025. Em dezembro de 2026, utilizar Windows 11 suportado ou um ciclo LTSC/ESU válido para estações de produção.
+Abra o Docker Desktop e o PowerShell na pasta da solução. Use a mesma conta do Windows que cadastrou os equipamentos. Feche as versões anteriores.
 
-## Documentação
+| Situação | Comando |
+|---|---|
+| Tenho cadastro em JSON e quero importá-lo pela primeira vez | `.\iniciar-postgresql.ps1 -Importar` |
+| Banco novo sem cadastro local ou importação já feita | `.\iniciar-postgresql.ps1` |
+| Quero usar Avalonia com o banco | `.\iniciar-postgresql.ps1 -Avalonia` |
 
-Consulte `Documentacao/README.md` e `Documentacao/Manuais/01` a `13` para segurança, arquitetura, RFCs, hardware, responsabilidades, normalização de captura, testes e contingência ISP. Os manuais 01–04 mantêm o foco funcional original e devem ser lidos em conjunto com a atualização de portabilidade.
+O script prepara o PostgreSQL 17 local, aplica o esquema e usa uma conta de aplicação. Com `-Importar`, cria backup antes de abrir o programa. Entre como NOC ou Administrador de Redes para concluir a importação. Confira a origem dos dados no rodapé do mapa. Os arquivos originais ficam preservados. A importação inclui o inventário, os pontos, os enlaces e as configurações dos sensores. Incidentes e séries históricas dos arquivos locais ficam fora dessa cópia.
 
+Consulte o [guia de banco e API](Documentacao/ETAPA_39_CADASTRO_API.md) da etapa anterior.
 
-## Provedores nativos multiplataforma — preview.6
+## Início com arquivos locais no Windows
 
-A solução separa os contratos no Core e implementa provedores específicos em `Plataformas/Windows`, `Plataformas/Linux` e `Plataformas/MacOS`. O host Avalonia seleciona o provedor pelo sistema operacional em `Netgatewaysaver.Desktop/RegistroDeProvedoresDaPlataforma.cs`.
+1. Extraia a pasta inteira em um diretório novo. Preserve a versão anterior e faça uma cópia dos dados existentes antes de experimentar a prévia. As duas versões usam o mesmo inventário e cofre do usuário do sistema.
+2. Instale o SDK .NET 10.0.405 ou uma atualização compatível com global.json. Feche outra instância do Netgatewaysaver. Execute **iniciar-windows.cmd** na raiz. A restauração precisa de acesso ao NuGet se os pacotes ainda não estiverem em cache. O script gera **compilacao-preview41.txt** na pasta do projeto durante a compilação.
+3. No Visual Studio, a alternativa é abrir **Netgatewaysaver.slnx**, definir **Netgatewaysaver** como projeto de inicialização e executar com F5.
+4. Entre com perfil **NOC** ou **Administrador de Redes**. No primeiro uso, crie o administrador. Em **Inventário**, adicione apenas equipamentos sob sua gestão. Prefira SNMPv3 authPriv de leitura, SHA-256 e AES-128. Use credenciais diferentes para autenticação e privacidade.
+5. Clique em **Mapa e sensores → Abrir mapa e sensores**. A janela abre no navegador padrão desta máquina. Mantenha o aplicativo aberto. O painel atualiza a cada cinco segundos e os dispositivos respeitam o intervalo das respectivas coletas.
 
-- Windows: Native Wi-Fi/ManagedNativeWifi, IP Helper API, DPAPI e verificação de elevação.
-- Linux: NetworkManager/nmcli para Wi-Fi, `/proc/net` e `/proc/[pid]/fd` para sockets/PID, Secret Service por `secret-tool` e `geteuid`.
-- macOS: AirPort por `system_profiler`, sockets/PID por `lsof`, Keychain por Security.framework/CoreFoundation e `geteuid`.
-- Vizinhos IP usam o leitor compartilhado que seleciona `arp`, `ip neigh` ou `ndp` conforme o sistema.
-- Captura continua baseada em SharpPcap e requer Npcap/libpcap/BPF e permissões do sistema.
+A entrega contém o código-fonte completo e os arquivos de dependências travadas. As pastas geradas pela compilação, arquivos da IDE, um pacote anterior, o relatório de erros antigo e o gerador PowerShell de coletores antigos ficaram fora. Os manuais anteriores em Documentacao registram a evolução do projeto. Para esta prévia use este guia.
 
-Dependências operacionais: Linux precisa de NetworkManager para a varredura Wi-Fi e `libsecret-tools`/Secret Service para o cofre; macOS precisa permitir acesso ao subsistema Wi-Fi e conceder as permissões de captura/processos quando solicitadas. A leitura de sockets/PID pode retornar PID/nome incompletos quando o usuário não tem permissão para inspecionar processos de outros usuários.
+## Outras plataformas
 
-A implementação foi integrada estaticamente nesta prévia, mas precisa de compilação e testes de execução em Windows, Linux e macOS. O ambiente de edição não dispõe do .NET SDK nem de máquinas macOS/Linux para homologação nativa; portanto, não declarar estas plataformas homologadas até executar a matriz de testes documentada.
+O aplicativo Avalonia usa o mesmo painel, com login e cadastro de equipamento por endereço, inclusive em modo de inventário sem SNMP. O formulário novo oferece SNMPv3 na porta 161. O WPF conserva as demais opções originais de edição do inventário.
 
+~~~sh
+dotnet restore Netgatewaysaver.slnx --locked-mode -m:1
+dotnet build Netgatewaysaver.slnx -c Release --no-restore -m:1
+dotnet run --project Netgatewaysaver.Desktop/Netgatewaysaver.Desktop.csproj -c Release --no-build
+~~~
 
-## Preview 4.1.0-preview.7 — NMS óptico e topologia física
+O painel depende de Microsoft.AspNetCore.App 10, incluído no SDK. A interface WPF também usa o Desktop Runtime do Windows. O cofre da plataforma precisa estar acessível. No Linux, verifique o Secret Service, o chaveiro desbloqueado e o comando secret-tool. No macOS, conceda as permissões necessárias ao Keychain. ICMP também depende dos recursos e permissões do sistema operacional.
 
-Esta atualização adiciona contratos de inventário óptico, leituras de telemetria, canais DWDM, limites configuráveis, análise de saúde óptica e modelos de topologia física/circuitos. Consulte `Documentacao/PLANO_NMS_OPTICO_E_TOPOLOGIA.md` para o estado real, limitações e etapas de integração. A coleta óptica por fabricante ainda não está implementada nesta etapa.
+## Do equipamento ao mapa
 
+- Selecione uma OLT cadastrada e use **Editar ponto**. Informe POP, latitude e longitude WGS 84 em graus decimais. Sem coordenadas o ativo continua na topologia lógica. A contagem de portas ocupadas no cadastro é manual. A tabela de interfaces mostra as respostas do agente.
+- **Ativar ruas** pede confirmação antes de requisitar as imagens do OpenStreetMap. O provedor recebe o IP da conexão e a área visualizada. Os metadados dos ativos são desenhados localmente. A atribuição aparece no mapa. Sem internet é possível usar o fundo local e a topologia.
+- Para marcar a posição com o mouse, selecione o ativo, clique em **Posicionar** e depois no mapa. Confira as coordenadas e salve.
+- Use **+ Ponto** para adicionar infraestrutura passiva, como CTO ou splitter. Para obter telemetria própria de uma OLT, firewall, switch, roteador ou DWDM, cadastre o equipamento no inventário do aplicativo.
+- **+ Enlace** associa duas portas e um circuito. O filtro permite separar GPON, DWDM, VLAN, MPLS, BGP, OSPF ou camadas L1 a L3. As linhas cadastradas são segmentos retos entre pontos. O percurso físico do cabo depende de levantamento de campo. Ligações tracejadas dependem de vizinhos LLDP ou CDP correlacionados com um único nome ou IP do inventário. Confirme a identidade quando houver nomes repetidos.
+- A classificação de firewall e as ligações manuais vêm do cadastro. Não há inferência de políticas, NAT, sessões ou ACLs do firewall.
 
-## 4.1.0-preview.10 — simulador inicial de contingência ISP
+## Potências e sensores
 
-- Adicionado `AnalisadorDeContingencia`, independente da UI e de polling SNMP.
-- Simula a retirada bidirecional de um enlace OSPF e recalcula caminho alternativo por Dijkstra.
-- Correlaciona conservadoramente prefixos BGP por peer diretamente coincidente com os extremos do enlace.
-- Mostra custo e capacidade nominal de gargalo, com avisos de ausência de FIB, headroom e correlação canônica de Router ID.
-- Adicionado painel de simulação somente leitura na aba Roteamento OSPF/BGP.
-- Adicionados testes para caminho alternativo, redundância de prefixo e enlace não encontrado.
-- Documentação normativa, limitações, segurança e validação em `Documentacao/ETAPA_10_SIMULADOR_CONTINGENCIA.md`.
-- Build e testes continuam pendentes de execução no Windows com .NET SDK 10.0.405; o ambiente de edição não possui SDK/MSBuild.
+Em **+ Sensor**, escolha a fonte de coleta, a métrica, um rótulo que identifique slot, porta ou canal e, para SNMP, o ponto medido. A fonte pode ser uma OLT e o ponto medido uma ONU. Uma caixa passiva não transmite SNMP. Só atribua a leitura ao ponto onde a potência realmente foi medida.
 
+Para RX, TX, potência da ONU, OSNR, BER, estado PON, CPU, memória, disco, temperatura, fonte, ventilador ou outra instância numérica, consulte a MIB do fabricante compatível com o firmware. Informe o OID numérico com o índice completo, o fator e o eventual valor bruto inválido. Uma leitura bruta de −2675 multiplicada por 0,01 produz −26,75 dBm **se a MIB definir centésimos de dBm**. Esse exemplo pertence ao teste automatizado. Não use essa escala em sensores que retornem outra unidade ou potência em watts. A conversão configurável é linear. Não há perfis universais por fabricante.
 
-## 4.1.0-preview.11 — correlação física e integrações
+Os limites opcionais são aplicados após a conversão. Informe os valores em ordem crescente. Por exemplo, se a documentação do seu módulo estabelecer um limite de aviso baixo, use esse valor no campo **Aviso abaixo de**. Os campos críticos têm prioridade. Para alterar o intervalo ou os limiares, use **Sensores → Limites**. Se trocar o OID, crie outro sensor para manter séries distintas.
 
-- Adicionado inventário tipado de portas físicas, identificação de chassis/slot/placa, ifName/ifIndex, meio, conector, velocidade, estado e vínculo óptico/DWDM.
-- Adicionadas conexões físicas com sentido, evidência, confiança, confirmação, cabo, fibra, circuito, distância e atenuação.
-- Adicionado correlacionador de caminhos físicos; conexões com sentido desconhecido não são presumidas bidirecionais.
-- Adicionado analisador de impacto de falha de porta para conexões físicas, circuitos, enlaces lógicos e canais DWDM associados por identificadores explícitos.
-- Adicionado exportador CSV UTF-8 com BOM, separador regional e mitigação de injeção de fórmulas para inventário de portas; exige RBAC ExportarDados.
-- Adicionados contratos de integração corporativa para Excel, Power BI, CRM, ERP, ITSM, Data Warehouse e APIs genéricas. Conectores autenticados de fornecedores ainda não estão implementados.
-- Adicionados testes de validação de portas, sentido, confirmação, caminho físico e impacto de falha.
-- Build, restore, testes e auditoria NuGet precisam ser executados com .NET SDK 10.0.405 ou superior em ambiente de homologação.
+| Tipo | O que é medido |
+| --- | --- |
+| Ping | Tempo de ida e volta ICMP em milissegundos |
+| Porta TCP | Tempo de estabelecimento da conexão na porta configurada |
+| DNS | Tempo de resolução do nome do inventário pelo sistema, inclusive cache local |
+| HTTP e HTTPS | Tempo até os cabeçalhos de uma requisição HEAD na raiz do host. Respostas 2xx e 3xx são aceitas, sem seguir redirecionamentos |
+| SNMP | Valor numérico da instância configurada. Ausência, erro, sentinela ou tipo incompatível deixam a leitura indisponível |
 
+O motor limita a 12 coletas simultâneas de sensores configurados. Os intervalos variam entre 5 segundos e 24 horas. Falhas acionam novas tentativas com espera progressiva. Três falhas consecutivas geram alarme de ausência de dados. Uma leitura saudável limpa os alarmes de sensor. Leituras simuladas, antigas e de qualidade inválida são rejeitadas. A série exibe até 360 leituras válidas recentes, dentro de 30 dias de calendário UTC. A primeira leitura de um contador de interface estabelece a referência para a taxa seguinte. Uma taxa ausente aparece como traço.
 
-## 4.1.0-preview.14 — telemetria óptica
+## Tabelas e fluxos
 
-- Adicionado processador de ingestão independente do fabricante para leituras ópticas já normalizadas.
-- Validada compatibilidade entre métrica e unidade, timestamp UTC, validade numérica e janela temporal.
-- Deduplicação de amostras limitada a 100.000 IDs recentes para controlar uso de memória. Persistência histórica permanece pendente.
-- Incluída análise de atualidade e variação temporal de métricas, sem declarar falha por tendência isolada.
-- Adicionados dois testes Core para validação de unidade, deduplicação, amostra vencida e tendência RX.
-- Referências atualizadas: RFC 6933, RFC 3433, RFC 2863, RFC 3414, RFC 6353 e ITU-T G.697 (08/2026).
-- Adaptadores reais Huawei NCE-T/Cisco ONC e coleta SNMP de sensores permanecem na próxima etapa; não há configuração remota nem SNMP SET.
+Em **Roteamento e L2**, selecione um ativo IPv4 com SNMP habilitado e clique em **Consultar SNMP**. As tabelas são uma fotografia datada. Use o seletor e o filtro para consultar os peers, prefixos BGP, next hop, MED, LOCAL_PREF, AS path, melhor rota, OIDs, estados OSPF, rotas IPv4, PVID, endereços MAC e segmentos MPLS. O custo OSPF exige adjacência Full e associação inequívoca com a interface. A PVID identifica a VLAN de entrada da porta. A composição completa de trunks, VRFs, BGP multiprotocolo, LSPs ponta a ponta e tabelas proprietárias exige outras MIBs e validação no equipamento. As consultas têm limites de volume, prazo e concorrência. Uma tabela vazia pode indicar ausência de suporte ou de permissão.
 
+Os fluxos são opcionais. Configure no processo do aplicativo **NGS_FLOW_BIND** com um IP local específico e porta UDP a partir de 1024, e **NGS_FLOW_SOURCES** com os IPs permitidos separados por vírgulas. Configure os exportadores para esse mesmo destino. Restrinja a porta no firewall à rede de gerência. A filtragem por origem não autentica o remetente UDP.
 
-### Preview 13 — alarmes ópticos com histerese
+| Formato | Recorte implementado |
+| --- | --- |
+| NetFlow v5 | Registros IPv4 |
+| NetFlow v9 e IPFIX | Templates fixos, endereços IPv4 ou IPv6, protocolo e octetos delta. Aguarde o template do exportador. Campos variáveis e templates de opções ficam fora deste recorte |
+| sFlow v5 | Amostras de fluxo normais e expandidas com registros de IP amostrado ou cabeçalhos IPv4 ou IPv6, inclusive Ethernet com VLAN |
 
-A avaliação de alarmes ópticos agora suporta confirmação por amostras consecutivas, histerese configurável, limpeza confirmada, rejeição temporal de amostras atrasadas e preservação do estado diante de leituras inválidas. Os limites devem vir de documentação do fabricante, tipo de óptica, distância, taxa, FEC e projeto de engenharia; nenhum valor universal é aplicado.
+O histórico conserva até 1.440 minutos com volumes agregados, sem os IPs e portas das conversas. O painel exibe até 100 conversas ordenadas por bytes observados nos últimos 5 minutos. A fila em memória guarda até 10 mil registros. Não extrapola amostras nem calcula faturamento. Os templates são separados por origem, porta, versão e domínio de observação. Expiram após 20 minutos. O receptor é limitado a 1.000 datagramas permitidos por segundo.
 
-## 4.1.0-preview.14 — acesso PON, CTOs e integrações
-A Preview 14 acrescenta modelos de OLT/portas PON/CTOs, validação geográfica, exportação operacional mult domínio, contratos de CRM e descoberta de OLT, adaptador de rotas Google Maps e painel WPF inicial de acesso PON/GIS. A tela usa mapa esquemático ilustrativo e não deve ser confundida com mapa externo conectado. Descoberta real Huawei/ZTE/Nokia, integração CRM/Power BI/Microsoft Graph e persistência da fila dependem de configuração e adaptadores específicos. Não houve build .NET neste ambiente.
+## Segurança e operação
 
+A central usa IPv4 de loopback, porta efêmera, verificação do host e origem das gravações. O código de abertura expira em 60 segundos e vale para uma única troca. A autorização fica na sessão da aba e depende da sessão autenticada no aplicativo. Feche a aba e encerre a sessão ao deixar a estação. O navegador recebe os dados operacionais necessários ao painel. Proteja a conta do sistema e os arquivos locais.
 
-## Preview 15 — operação de campo
+O serviço de sensores inicia ao abrir o aplicativo com o perfil autorizado. Não é um serviço independente do sistema. No modo de arquivos locais, as medições válidas ficam em JSONL por sensor e dia. Cadastro, enlaces, coordenadas, incidentes e fila ficam no diretório local de dados do usuário, em Netgatewaysaver/Dados. Esses arquivos contêm informações operacionais sensíveis e não têm criptografia própria. Restrinja as permissões e utilize criptografia de volume. As credenciais SNMP persistidas usam o provedor de segredos da plataforma.
 
-O Core agora inclui ordens de serviço de campo, histórico de eventos, execução, medições, pendências, evidências com SHA-256, persistência JSON local e contratos de adaptadores multifabricante. Consulte `Documentacao/ETAPA_15_OPERACAO_DE_CAMPO_MULTIFABRICANTE.md`. A tela ainda precisa ser conectada ao serviço e o repositório JSON é destinado a piloto de instância única.
+Os incidentes de sensor são correlacionados por identificador e resolvidos com a recuperação. Para habilitar entregas de transição por SMTP STARTTLS, configure antes de abrir o aplicativo as variáveis **NGS_SMTP_HOST**, **NGS_SMTP_PORT** (padrão 587), **NGS_SMTP_FROM**, **NGS_SMTP_TO** (separados por vírgulas), **NGS_SMTP_USER** e **NGS_SMTP_PASSWORD**. Injete a senha por um gerenciador de segredos no processo, sem gravá-la no projeto. A conta deve permitir AUTH PLAIN após STARTTLS. Com SMTP desativado os alarmes e incidentes são locais. Teste as entregas em uma conta de laboratório. O dispatcher mantém uma fila com tentativas e retenção local.
 
-### Operação de campo — preview 15
-- Fluxo de ordens de serviço, execução do técnico, medições, pendências e evidências com SHA-256.
-- Persistência JSON local de piloto, RBAC por perfil e validação independente pelo NOC.
-- Adaptador SNMPv3 MIB-II genérico experimental para sysDescr/sysObjectID/sysName/sysUpTime e contratos para NETCONF, RESTCONF, HTTP API, gNMI, Syslog e telemetria.
-- 38 verificações Core declaradas; não executadas neste ambiente por ausência do SDK .NET.
-- Manual: `Documentacao/Manuais/17_Operacao_de_Campo_Multifabricante.docx`.
+## Conferência
 
-## Preview 16 — revisão de engenharia
+~~~sh
+dotnet run --project Tests/Core/Netgatewaysaver.Core.Tests.csproj -c Release --no-build
+dotnet run --project Tests/Netgatewaysaver.Tests.csproj -c Release --no-build
+~~~
 
-A Preview 16 inclui endurecimento do fluxo de ordens de serviço, integridade dos vínculos de medições/evidências e uma linha de base documentada de qualidade, segurança e validação. Consulte `Documentacao/REVISAO_ENGENHARIA_PREVIEW16.md` e o manual `Documentacao/Manuais/18_Revisao_Engenharia_Qualidade_Seguranca.docx`.
+A primeira suíte inclui um agente SNMP local de teste, casos de OSPF e BGP, escala óptica, amostras ausentes e simuladas, fluxos, MPLS, validação de coordenadas, HTTP, TCP, DNS e recuperação dos incidentes. O adaptador multifabricante simulado foi isolado no projeto de testes. A simulação de contingência WPF permanece como recurso analítico identificado.
 
-Para validar em Windows com SDK .NET 10, execute `./verificar-qualidade-preview16.ps1`. O script realiza restore em modo lock, build Release, testes e auditoria de pacotes vulneráveis. A execução deve ser registrada como evidência de release; a entrega desta prévia não declara build ou testes aprovados.
+A homologação de campo continua pendente. Compare cada métrica com a CLI ou NMS do equipamento, teste a queda e recuperação de uma porta de laboratório e confira a persistência após reiniciar. Registre modelo, firmware, MIB, unidade, índice, valores inválidos e os limites do fabricante. Esta versão não cobre todas as funcionalidades do PRTG.
+
+## Referências técnicas
+
+- [BGP4-MIB, RFC 4273](https://www.rfc-editor.org/rfc/rfc4273) e [OSPFv2-MIB, RFC 4750](https://www.rfc-editor.org/rfc/rfc4750)
+- [IP-FORWARD-MIB, RFC 4292](https://www.rfc-editor.org/rfc/rfc4292), [Q-BRIDGE-MIB, RFC 4363](https://www.rfc-editor.org/rfc/rfc4363) e [MPLS-LSR-STD-MIB, RFC 3813](https://www.rfc-editor.org/rfc/rfc3813)
+- [NetFlow v9, RFC 3954](https://www.rfc-editor.org/rfc/rfc3954), [IPFIX, RFC 7011](https://www.rfc-editor.org/rfc/rfc7011) e [sFlow v5](https://sflow.org/sflow_version_5.txt)
+- [Política de mapas do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) e [atribuição](https://www.openstreetmap.org/copyright). Leaflet 1.9.4 acompanha o código com licença BSD no diretório Web. Para operação intensiva contrate ou hospede um provedor compatível e ajuste a configuração de imagens.
+
+A pasta **Documentacao/Laboratorio** contém os resultados dos testes e duas capturas feitas com inventário de laboratório. Esses ativos não são pré-carregados no aplicativo.

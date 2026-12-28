@@ -59,7 +59,10 @@ public static class RegistroDeProvedoresDaPlataforma
         var capacidades = new HashSet<string>(StringComparer.Ordinal)
         {
             "redes-wifi", "portas-locais-e-pid", "protecao-segredos", "vizinhos-ipv4-ipv6",
-            "captura-de-pacotes", "nmap", "serial", "terminal-ssh-telnet", "snmp"
+            "captura-de-pacotes", "nmap", "serial", "terminal-ssh-telnet", "snmp",
+            "snmpv3-trap-inform-authpriv", "snmpv3-inventario-ifmib-lldp", "taxa-de-interface-por-delta",
+            "fila-json-notificacoes", "webhook-https-hmac", "smtp-starttls", "retencao-restauracao-json",
+            "resumo-operacional-noc"
         };
         return new ServicosDaPlataforma(wifi, portas, segredos, permissoes,
             new LeitorDeVizinhosDaPlataforma(), new GerenciadorDeCaptura(),

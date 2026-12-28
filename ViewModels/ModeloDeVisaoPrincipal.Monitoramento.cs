@@ -15,10 +15,12 @@ public partial class ModeloDeVisaoPrincipal
 {
     private const int InventoryPageIndex = 10;
 
-    private static readonly string[] DeviceTypes = ["Switch", "Roteador", "OLT", "Transporte óptico", "Servidor", "Outro"];
+    private static readonly string[] DeviceTypes = ["Switch", "Roteador", "OLT", "Transporte óptico", "Servidor", "Outro", "Firewall", "DWDM", "ONU", "ONT"];
 
+    public MonitorSnmp MonitorDaRede => _snmp;
+    private Noc.DadosNoc? _dadosNoc;
+    private bool _gravandoInventario;
     private readonly MonitorSnmp _snmp = new();
-    private volatile IReadOnlyList<DispositivoInventariado> _deviceList = [];
     private Guid? _editingId;
     private int? _selectedInterfaceIndex;
     private long _alarmVersion = -1;
@@ -36,7 +38,7 @@ public partial class ModeloDeVisaoPrincipal
     [ObservableProperty] private string _formPort = "161";
     [ObservableProperty] private string _formPoll = "30";
     [ObservableProperty] private int _formTypeIndex;
-    [ObservableProperty] private int _formVersionIndex = 1;
+    [ObservableProperty] private int _formVersionIndex = 2;
     [ObservableProperty] private string _formSnmpV3UserName = "";
 
     [ObservableProperty] private int _formMonitorIndex;
@@ -70,20 +72,18 @@ public partial class ModeloDeVisaoPrincipal
 
     private void IniciarMonitoramento(CancellationToken ct)
     {
-        var stored = ArmazenamentoDoInventario.Carregar(out var warning);
-        foreach (var device in stored) Devices.Add(new LinhaDeDispositivo(device));
-        PublicarDispositivos();
+        var dados = _dadosNoc ?? throw new InvalidOperationException();
+        foreach (var device in dados.Equipamentos) Devices.Add(new LinhaDeDispositivo(device));
         AtualizarResumo();
-        if (warning is not null) FormStatus = warning;
+        if (dados.Aviso is not null) FormStatus = dados.Aviso;
 
         _snmp.Polled += snapshot => Application.Current.Dispatcher.InvokeAsync(() => AplicarLeitura(snapshot));
         _snmp.Alarms.Raised += alarm => Application.Current.Dispatcher.InvokeAsync(() => AoDispararAlarme(alarm));
-        _ = _snmp.ExecutarMonitoramentoAsync(() => _deviceList, ct);
+        _ = _snmp.ExecutarMonitoramentoAsync(() => dados.Equipamentos, ct);
 
         DetectarNmap();
     }
 
-    private void PublicarDispositivos() => _deviceList = Devices.Select(d => d.Device).ToList();
 
     private void AplicarLeitura(EstadoDoDispositivo snapshot)
     {
@@ -172,7 +172,7 @@ public partial class ModeloDeVisaoPrincipal
         }
     }
 
-    public bool SaveDevice(string community, string v3UserName, string authenticationPassword, string privacyPassword)
+    public async Task<bool> SaveDeviceAsync(string community, string v3UserName, string authenticationPassword, string privacyPassword)
     {
         string name = FormName.Trim(), address = FormAddress.Trim();
         if (name.Length == 0 || address.Length == 0)
@@ -237,10 +237,12 @@ public partial class ModeloDeVisaoPrincipal
         bool alterouCredenciais = community.Length > 0 || v3UserName.Length > 0
             || authenticationPassword.Length > 0 || privacyPassword.Length > 0;
         if (alterouCredenciais) SessaoAplicacao.Exigir(PermissaoAplicacao.GerenciarCredenciais, escopoInventario);
+        var novos = Devices.Select(d => d == existing ? device : d.Device).ToList();
+        if (existing is null) novos.Add(device);
+        if (!await PersistirInventarioAsync(novos)) return false;
         if (existing is null) Devices.Add(new LinhaDeDispositivo(device));
         else existing.Replace(device);
 
-        PersistirInventario();
         LimparFormularioDeDispositivo();
         AtualizarResumo();
         _snmp.ConsultarAgora(device.Id);
@@ -322,16 +324,16 @@ public partial class ModeloDeVisaoPrincipal
     }
 
     [RelayCommand]
-    private void RemoverDispositivoSelecionado()
+    private async Task RemoverDispositivoSelecionadoAsync()
     {
         if (SelectedDevice is not { } row) return;
         SessaoAplicacao.Exigir(PermissaoAplicacao.AlterarConfiguracao, $"inventario:{row.Address}");
 
+        if (!await PersistirInventarioAsync(Devices.Where(d => d != row).Select(d => d.Device).ToArray())) return;
         Devices.Remove(row);
         _snmp.Alarms.LimparDispositivo(row.Id);
         if (_editingId == row.Id) LimparFormularioDeDispositivo();
         SelectedDevice = null;
-        PersistirInventario();
         AtualizarResumo();
         FormStatus = $"\"{row.Name}\" removido.";
     }
@@ -345,21 +347,29 @@ public partial class ModeloDeVisaoPrincipal
         FormPort = "161";
         FormPoll = "30";
         FormTypeIndex = 0;
-        FormVersionIndex = 1;
+        FormVersionIndex = 2;
         FormSnmpV3UserName = "";
         FormMonitorIndex = 0;
     }
 
-    private void PersistirInventario()
+    private async Task<bool> PersistirInventarioAsync(IReadOnlyList<DispositivoInventariado> novos)
     {
-        PublicarDispositivos();
+        if (_dadosNoc is null || _gravandoInventario)
+        {
+            FormStatus = "Aguarde a abertura ou a gravação do inventário.";
+            return false;
+        }
+        _gravandoInventario = true;
         try
         {
-            ArmazenamentoDoInventario.Salvar(Devices.Select(d => d.Device));
+            await _dadosNoc.SalvarInventarioAsync(_dadosNoc.Equipamentos, novos, _cts?.Token ?? default);
+            return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException)
+        catch (Exception ex)
         {
-            FormStatus = $"Não foi possível gravar o inventário: {ex.Message}";
+            FormStatus = Noc.DadosNoc.ExplicarFalha(ex);
+            return false;
         }
+        finally { _gravandoInventario = false; }
     }
 }

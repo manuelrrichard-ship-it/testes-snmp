@@ -51,7 +51,23 @@ public static class CatalogoDeCapacidadesDaPlataforma
             new("nmap", Estado("nmap", true), "Exige executável Nmap instalado; o caminho e a versão são verificados em execução."),
             new("serial", Estado("serial", true), "System.IO.Ports; nomes de dispositivos, drivers e permissões variam por sistema."),
             new("terminal-ssh-telnet", Estado("terminal-ssh-telnet"), "SSH.NET e sockets .NET; validar host keys, algoritmos e shell dos equipamentos."),
-            new("snmp", Estado("snmp"), "SharpSnmpLib e sockets .NET; validar agentes, timeouts, Engine ID e algoritmos homologados.")
+            new("snmp", Estado("snmp"), "SharpSnmpLib e sockets .NET; validar agentes, timeouts, Engine ID e algoritmos homologados."),
+            new("snmpv3-trap-inform-authpriv", Estado("snmpv3-trap-inform-authpriv", true),
+                "Receptor SNMPv3 authPriv Trap/Inform, USM, SHA-2, AES-128 e ACK de Inform; exige perfil, Engine ID e homologação com o agente."),
+            new("snmpv3-inventario-ifmib-lldp", Estado("snmpv3-inventario-ifmib-lldp", true),
+                "Coleta IF-MIB (ifXTable)/LLDP-MIB, interfaces, vizinhos e atributos físicos; exige OIDs visíveis na view do agente."),
+            new("taxa-de-interface-por-delta", Estado("taxa-de-interface-por-delta"),
+                "Calcula bps por delta, trata Counter64, wrap/reset de Counter32 e qualidade conforme velocidade/intervalo."),
+            new("fila-json-notificacoes", Estado("fila-json-notificacoes", true),
+                "Outbox JSON com reserva, retry, backoff, dead-letter, arquivamento e restauração idempotente; exige canais configurados."),
+            new("webhook-https-hmac", Estado("webhook-https-hmac", true),
+                "Webhook HTTPS com allowlist de host, validação DNS/SSRF e assinatura HMAC-SHA-256; exige segredo e endpoint configurados."),
+            new("smtp-starttls", Estado("smtp-starttls", true),
+                "Canal SMTP com STARTTLS obrigatório, AUTH PLAIN sob TLS e MIME Base64; exige servidor e credenciais configurados."),
+            new("retencao-restauracao-json", Estado("retencao-restauracao-json", true),
+                "Retenção terminal, arquivo atômico e restauração idempotente; desktop inicia scheduler automaticamente e hosts externos devem iniciá-lo explicitamente."),
+            new("resumo-operacional-noc", Estado("resumo-operacional-noc"),
+                "Resumo de incidentes por estado/severidade com cache e painel desktop; utiliza o arquivo JSON local compartilhado.")
         ];
     }
 }

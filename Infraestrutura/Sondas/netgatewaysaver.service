@@ -1,0 +1,25 @@
+[Unit]
+Description=Sonda de monitoramento Netgatewaysaver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netgatewaysaver
+Group=netgatewaysaver
+WorkingDirectory=/opt/netgatewaysaver
+EnvironmentFile=/etc/netgatewaysaver/sonda.env
+Environment=NGS_SONDA_DADOS=/var/lib/netgatewaysaver
+ExecStart=/usr/bin/dotnet /opt/netgatewaysaver/Netgatewaysaver.Sonda.dll /etc/netgatewaysaver/plano.json
+StateDirectory=netgatewaysaver
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

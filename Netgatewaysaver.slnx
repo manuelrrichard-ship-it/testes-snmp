@@ -7,4 +7,7 @@
   <Project Path="Netgatewaysaver.csproj" />
   <Project Path="Tests/Netgatewaysaver.Tests.csproj" />
   <Project Path="Tests/Core/Netgatewaysaver.Core.Tests.csproj" />
+  <Project Path="Netgatewaysaver.Noc/Netgatewaysaver.Noc.csproj" />
+  <Project Path="Netgatewaysaver.PostgreSql/Netgatewaysaver.PostgreSql.csproj" />
+  <Project Path="Netgatewaysaver.Sonda/Netgatewaysaver.Sonda.csproj" />
 </Solution>

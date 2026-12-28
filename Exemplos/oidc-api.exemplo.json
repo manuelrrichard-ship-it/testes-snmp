@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://identidade.example.invalid/realms/ngs/protocol/openid-connect/token/introspect",
+  "emissor": "https://identidade.example.invalid/realms/ngs",
+  "audiencia": "ngs-api",
+  "cliente": "ngs-api",
+  "clientesPermitidos": ["ngs-operador"],
+  "escopo": "ngs:api",
+  "regras": [
+    {"grupo": "/ngs/pop-leste", "perfil": "leitura", "pop": "leste"},
+    {"grupo": "/ngs/administradores", "perfil": "administracao"}
+  ]
+}

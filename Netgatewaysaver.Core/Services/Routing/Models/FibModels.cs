@@ -14,7 +14,7 @@ public sealed record FibRoute(
     string Destination,
     int PrefixLength,
     string NextHop,
-    int InterfaceIndex,
-    int RouteMetric,
-    int RouteType,
+    int? InterfaceIndex,
+    int? RouteMetric,
+    int? RouteType,
     string RouteProto);

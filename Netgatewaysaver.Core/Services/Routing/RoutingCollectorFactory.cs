@@ -9,7 +9,7 @@ public static class RoutingCollectorFactory
         "juniper" => new JuniperBgpCollector(),
         "nokia"   => new NokiaBgpCollector(),
         "datacom" => new DatacomBgpCollector(),
-        _         => new CiscoBgpCollector()
+        _         => throw new NotSupportedException("Fabricante não cadastrado no coletor de roteamento.")
     };
 
     public static IOspfCollector CreateOspf(string vendor) => Normalize(vendor) switch
@@ -19,7 +19,7 @@ public static class RoutingCollectorFactory
         "juniper" => new JuniperOspfCollector(),
         "nokia"   => new NokiaOspfCollector(),
         "datacom" => new DatacomOspfCollector(),
-        _         => new CiscoOspfCollector()
+        _         => throw new NotSupportedException("Fabricante não cadastrado no coletor de roteamento.")
     };
 
     public static IMplsCollector CreateMpls(string vendor) => Normalize(vendor) switch
@@ -29,7 +29,7 @@ public static class RoutingCollectorFactory
         "juniper" => new JuniperMplsCollector(),
         "nokia"   => new NokiaMplsCollector(),
         "datacom" => new DatacomMplsCollector(),
-        _         => new CiscoMplsCollector()
+        _         => throw new NotSupportedException("Fabricante não cadastrado no coletor de roteamento.")
     };
 
     public static IFibCollector CreateFib(string vendor) => Normalize(vendor) switch
@@ -39,7 +39,7 @@ public static class RoutingCollectorFactory
         "juniper" => new JuniperFibCollector(),
         "nokia"   => new NokiaFibCollector(),
         "datacom" => new DatacomFibCollector(),
-        _         => new CiscoFibCollector()
+        _         => throw new NotSupportedException("Fabricante não cadastrado no coletor de roteamento.")
     };
 
     private static string Normalize(string vendor)

@@ -1,0 +1,222 @@
+# Cobertura funcional atual do Netgatewaysaver
+
+Inventário extraído das definições de código. Algumas medições aparecem nas duas interfaces. Opções configuráveis não implicam compatibilidade comprovada com equipamentos. A meta é avaliar funcionalidades do PRTG por famílias.
+
+| Família | Já disponível | Lacuna |
+|---|---|---|
+| Central e sondas | Coleta contínua, serviço Windows, eleição de titular, fila, supervisão de nós e seleção do banco primário, distribuição de planos por POP e revisão aplicada | Operação e replicação do cluster PostgreSQL externas; provisionamento remoto de serviços e credenciais ainda parcial |
+| Descoberta | Modelos recorrentes dos ativos registrados, MIBs numéricas, índices via WALK, agrupamento simultâneo de OIDs SNMPv2c/v3, descoberta manual de sub-rede privada com inclusão no plano | Identificação automática e descoberta recorrente de novos hosts; interpretação completa de MIBs |
+| Infraestrutura | SNMP, ICMP, TCP, DNS, storage, CPU, processos, serviços, VMware, Hyper-V, SSH Linux autenticado, CIM Windows remoto por TLS, ODBC, PostgreSQL, Kubernetes, Azure, Google Cloud, gateway AWS | Mais conectores especializados, abrangência das métricas remotas e autenticação cloud nativa |
+| Aplicações | HTTP(S), TLS, DNS TCP, FTP explícito TLS, MQTT TLS, saudação SSH, sequência de GETs, IMAPS/POP3S autenticados, LDAPS, Redis TLS, RabbitMQ, Elasticsearch, NATS, Docker HTTP API, SIP, QoS UDP, JSON, push numérico | Transação ponta a ponta de envio e recepção de e-mail, mais comandos de monitoramento SSH, MQTT de dados, RTP/MOS, outros protocolos |
+| Alertas | Limites, dependências, manutenção, atraso, repetição, soma, variação e incidentes | Agenda de plantão com rodízio e regras avançadas por canal |
+| Relatórios | SLA e cobertura, PDF, JSON e CSV, meta de SLA, painéis, histórico, P95 | Editor de relatórios completo e análise de tendência sazonal |
+| Web e API | Portal leitura/operação/administração, SSO Windows opcional, entrada externa, auditoria, publicação de planos por POP | CRUD remoto integral, granularidade completa por objeto, LDAP/OIDC/SAML |
+| Móvel | Painel web instalável, código MAUI Android/iOS, avisos via ntfy | Compilação/assinatura/app stores, push nativo direto |
+| Interoperabilidade | Revisão estática dos IDs, referências e rotas | Sem compilação, homologação de carga, execução em Windows ou testes com equipamentos reais |
+
+Referência geral oficial: https://www.paessler.com/manuals/prtg (catálogo e capítulos de monitoramento). A implementação tem interface própria e não utiliza ativos visuais do PRTG.
+
+## Plano de coleta — 155 opções
+
+| ID | Medição |
+|---|---|
+| arquivo.idade | Arquivo · idade em horas |
+| arquivo.json | Integração local · canal JSON |
+| arquivo.tamanho | Arquivo · tamanho |
+| aws.gateway | CloudWatch · via gateway |
+| azure.metrica | Azure Monitor · métrica |
+| backup.idade | Backup · horas desde o último arquivo não vazio |
+| certificado | Validade do certificado |
+| cim.cpu | Windows remoto · CPU em uso |
+| cim.disco | Windows remoto · ocupação de volume |
+| cim.disco.escrita | Windows remoto · gravação de disco |
+| cim.disco.leitura | Windows remoto · leitura de disco |
+| cim.filacpu | Windows remoto · fila de CPU |
+| cim.filadisco | Windows remoto · fila de disco |
+| cim.memoria | Windows remoto · memória utilizada |
+| cim.processos | Windows remoto · processos |
+| cim.servico | Windows remoto · serviço Windows |
+| cim.uptime | Windows remoto · tempo ligado |
+| cpu | CPU |
+| disco | Disco |
+| dns | Resolução DNS |
+| dns.registros | DNS TCP · quantidade de respostas |
+| dns.tcp | DNS TCP · tempo de consulta |
+| dns.ttl | DNS TCP · menor TTL |
+| docker.containers | Docker · contêineres em execução |
+| docker.estado | Docker · estado local |
+| docker.imagens | Docker · imagens |
+| docker.parados | Docker · contêineres parados |
+| elastic.nos | Elasticsearch · nós |
+| elastic.saude | Elasticsearch · saúde do cluster |
+| elastic.shards | Elasticsearch · shards não alocados |
+| externo.push | Entrada HTTPS · scripts e integrações |
+| ftps.login | FTP · login e PWD sobre TLS |
+| ftps.tls | FTP · negociação TLS explícita |
+| google.metrica | Google Cloud · série numérica |
+| https | Serviço HTTPS |
+| hyperv | Estado Hyper-V |
+| hyperv.checkpoints | Hyper-V · pontos de verificação |
+| hyperv.cpu | Hyper-V · CPU da máquina virtual |
+| hyperv.ligadas | Hyper-V · VMs ligadas |
+| hyperv.memoria | Hyper-V · memória atribuída |
+| hyperv.pausadas | Hyper-V · VMs pausadas |
+| hyperv.replica | Hyper-V · réplicas com problemas |
+| imaps | IMAPS · tempo até a saudação |
+| imaps.login | IMAPS · tempo de login |
+| imaps.mensagens | IMAPS · mensagens na INBOX |
+| imaps.naolidas | IMAPS · mensagens não lidas |
+| interface.rx | Interface · recepção |
+| interface.tx | Interface · envio |
+| jitter | Variação de latência |
+| kubernetes.falhos | Kubernetes · pods com falha |
+| kubernetes.jobs | Kubernetes · falhas do Job |
+| kubernetes.node | Kubernetes · nó pronto |
+| kubernetes.pendentes | Kubernetes · pods pendentes |
+| kubernetes.pod | Kubernetes · pod pronto |
+| kubernetes.reinicios | Kubernetes · reinícios no pod |
+| kubernetes.replicas | Kubernetes · réplicas prontas |
+| ldaps.bind | LDAPS · autenticação LDAPv3 |
+| ldaps.root | LDAPS · leitura RootDSE |
+| linux.arquivos | Linux · descritores em uso |
+| linux.carga | Linux · carga média |
+| linux.processos | Linux · processos |
+| linux.raid | Linux · membros ausentes do RAID |
+| linux.swap | Linux · swap |
+| linux.temperatura | Linux · temperatura |
+| memoria | Memória |
+| mqtt.ping | MQTT · PINGRESP sobre TLS |
+| mqtt.tls | MQTT · conexão TLS |
+| mysql.ativas | MySQL/MariaDB · conexões ativas visíveis |
+| mysql.sessoes | MySQL/MariaDB · conexões visíveis |
+| nats.conexoes | NATS · conexões |
+| nats.memoria | NATS · memória |
+| nats.subscricoes | NATS · inscrições |
+| ntp | NTP · desvio do relógio |
+| nuvem.json | Métrica de API |
+| odbc.tempo | ODBC · tempo de abertura e SELECT 1 |
+| oracle.ativas | Oracle · sessões ativas de usuário |
+| oracle.sessoes | Oracle · sessões de usuário |
+| oracle.tempo | Oracle · tempo de abertura e SELECT 1 |
+| pasta.quantidade | Pasta · número de arquivos |
+| perda | Perda ICMP |
+| ping | Latência ICMP |
+| pop3s | POP3S · tempo até a saudação |
+| pop3s.bytes | POP3S · tamanho da caixa |
+| pop3s.login | POP3S · tempo de login |
+| pop3s.mensagens | POP3S · mensagens na caixa |
+| postgres.ativas | PostgreSQL · sessões em atividade |
+| postgres.atraso | PostgreSQL · maior diferença de replay em bytes |
+| postgres.bloqueios | PostgreSQL · bloqueios em espera |
+| postgres.conexoes | PostgreSQL · conexões |
+| postgres.deadlocks | PostgreSQL · deadlocks acumulados |
+| postgres.ociosas | PostgreSQL · transações ociosas |
+| postgres.recuperacao | PostgreSQL · em recuperação |
+| postgres.replicas | PostgreSQL · réplicas em streaming |
+| postgres.rollback | PostgreSQL · rollbacks acumulados |
+| postgres.slots | PostgreSQL · slots inativos |
+| postgres.tamanho | PostgreSQL · tamanho |
+| postgres.temporarios | PostgreSQL · bytes temporários acumulados |
+| postgres.transacao | PostgreSQL · idade da transação mais antiga |
+| postgresql | Consulta PostgreSQL |
+| processo | Processo local |
+| processo.memoria | Processo · memória física |
+| processo.threads | Processo · threads |
+| prometheus | Prometheus · consulta instantânea |
+| qos.jitter | QoS UDP · variação de latência |
+| qos.perda | QoS UDP · perda |
+| qos.pico | QoS UDP · pico de latência |
+| qos.rtt | QoS UDP · ida e volta média |
+| rabbit.consumidores | RabbitMQ · consumidores |
+| rabbit.pendentes | RabbitMQ · não confirmadas |
+| rabbit.prontas | RabbitMQ · mensagens prontas |
+| redis.chaves | Redis · chaves no banco padrão |
+| redis.tls | Redis · PING TLS |
+| servico.composto | Serviço composto · defina o mínimo em % |
+| servico.windows | Serviço Windows |
+| sip | Telefonia SIP |
+| smtps | SMTPS · tempo até a saudação |
+| snmp.v3 | SNMPv3 numérico |
+| sqlserver.esperas | SQL Server · requisições bloqueadas |
+| sqlserver.sessoes | SQL Server · sessões de usuários |
+| ssh.banner | SSH · saudação |
+| ssh.linux.carga | Linux SSH · carga de 1 minuto |
+| ssh.linux.cpu | Linux SSH · CPU em uso |
+| ssh.linux.disco | Linux SSH · ocupação de disco |
+| ssh.linux.fila | Linux SSH · processos executáveis |
+| ssh.linux.inodes | Linux SSH · ocupação de inodes |
+| ssh.linux.memoria | Linux SSH · memória utilizada |
+| ssh.linux.processos | Linux SSH · total de processos |
+| ssh.linux.servico | Linux SSH · serviço systemd |
+| ssh.linux.swap | Linux SSH · swap utilizado |
+| ssh.linux.uptime | Linux SSH · tempo ligado |
+| storage.discos | Windows · discos físicos sem integridade confirmada |
+| storage.pools | Windows · pools de armazenamento sem integridade confirmada |
+| storage.virtuais | Windows · discos virtuais sem integridade confirmada |
+| storage.volumes | Windows · volumes sem integridade confirmada |
+| tcp | Porta TCP |
+| tcp.estabelecidas | TCP · conexões estabelecidas |
+| uptime | Tempo ligado |
+| vmware | Estado VMware |
+| vmware.cpu | vCenter · vCPUs configuradas |
+| vmware.datastore | vCenter · ocupação do datastore |
+| vmware.memoria | vCenter · memória configurada |
+| web.bytes | Web · tamanho da resposta |
+| web.conteudo | HTTPS · texto esperado |
+| web.expressao | Web · expressão regular |
+| web.status | Web · código de resposta |
+| web.transacao | HTTPS · sequência de páginas |
+| windows.disco.fila | Windows · fila total de disco |
+| windows.escrita | Windows · gravação de disco |
+| windows.eventos | Windows · erros e críticos da última hora |
+| windows.fila | Windows · fila de CPU |
+| windows.iops | Windows · operações de disco |
+| windows.leitura | Windows · leitura de disco |
+| windows.paginacao | Windows · uso do arquivo de paginação |
+| windows.processos | Windows · total de processos |
+| windows.smb | Windows · sessões SMB |
+
+## Catálogo NOC — 40 opções
+
+| ID | Medição |
+|---|---|
+| ambient.door | Estado da porta do rack |
+| ambient.humidity | Umidade relativa |
+| bgp.peer | Sessão BGP |
+| dns.query | Consulta DNS |
+| fan.status | Ventiladores |
+| gpon.olt.pon | Estado PON |
+| gpon.olt.rx | Potência recebida na OLT |
+| gpon.onu.rx | Potência ONU RX |
+| gpon.onu.tx | Potência transmitida pela ONU |
+| gpon.pon.offline | ONUs desconectadas |
+| gpon.pon.online | ONUs conectadas |
+| http.response | HTTP/HTTPS |
+| https.response | HTTPS |
+| icmp.ping | Ping |
+| optical.ber | BER |
+| optical.bias | Corrente do laser |
+| optical.fec | Erros corrigidos por FEC |
+| optical.osnr | OSNR |
+| optical.postber | BER após FEC |
+| optical.q | Fator Q |
+| optical.rx | Potência óptica RX |
+| optical.temperature | Temperatura do transceptor |
+| optical.tx | Potência óptica TX |
+| optical.voltage | Tensão do transceptor |
+| ospf.neighbor | Vizinho OSPF |
+| power.battery | Carga da bateria |
+| power.current | Corrente de alimentação |
+| power.runtime | Autonomia estimada |
+| power.supply | Fonte de alimentação |
+| power.voltage | Tensão de alimentação |
+| snmp.cpu | CPU |
+| snmp.disk | Disco e armazenamento |
+| snmp.interface.rx | Entrada de interface |
+| snmp.interface.status | Estado da interface |
+| snmp.interface.tx | Saída de interface |
+| snmp.memory | Memória |
+| snmp.numeric | OID numérico |
+| snmp.temperature | Temperatura |
+| snmp.uptime | Tempo ligado do agente |
+| tcp.port | Porta TCP |

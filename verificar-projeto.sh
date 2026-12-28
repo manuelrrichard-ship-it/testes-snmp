@@ -13,6 +13,7 @@ dotnet restore Netgatewaysaver.slnx --force-evaluate
 projetos_auditados=(
   Netgatewaysaver.csproj
   Netgatewaysaver.Core/Netgatewaysaver.Core.csproj
+  Netgatewaysaver.Noc/Netgatewaysaver.Noc.csproj
   Netgatewaysaver.Desktop/Netgatewaysaver.Desktop.csproj
   Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj
   Netgatewaysaver.Platform.Linux/Netgatewaysaver.Platform.Linux.csproj
@@ -23,15 +24,7 @@ for projeto in "${projetos_auditados[@]}"; do
   dotnet list "$projeto" package --vulnerable --include-transitive
 done
 
-dotnet build Netgatewaysaver.slnx -c Release --no-restore
+dotnet build -m:1 Netgatewaysaver.slnx -c Release --no-restore
 dotnet run --project Tests/Core/Netgatewaysaver.Core.Tests.csproj -c Release --no-build
-sistema="$(uname -s)"
-case "$sistema" in
-  MINGW*|MSYS*|CYGWIN*|Windows_NT)
-    dotnet run --project Tests/Netgatewaysaver.Tests.csproj -c Release --no-build
-    ;;
-  *)
-    printf 'Testes WPF não executados neste host (%s); executar em Windows.\n' "$sistema"
-    ;;
-esac
+dotnet run --project Tests/Netgatewaysaver.Tests.csproj -c Release --no-build
 printf 'Validação concluída. Confira e versione os packages.lock.json gerados.\n'

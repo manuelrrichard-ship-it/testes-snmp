@@ -1,0 +1,17 @@
+{
+  "pop": "leste",
+  "no": "principal",
+  "intervalo": 60,
+  "paralelismo": 4,
+  "descobrirLocal": false,
+  "equipamentos": [],
+  "sensores": [
+    { "id": "roteador", "tipo": "ping", "alvo": "192.0.2.1", "max": 100 },
+    { "id": "perda", "tipo": "perda", "alvo": "192.0.2.1", "max": 10, "depende": "roteador" },
+    { "id": "jitter", "tipo": "jitter", "alvo": "192.0.2.1", "max": 20, "depende": "roteador" },
+    { "id": "uptime.snmp", "tipo": "snmp.v3", "alvo": "192.0.2.1", "campo": "1.3.6.1.2.1.1.3.0", "fator": 0.01, "unidade": "s", "segredo": "NGS_CRED_ROTEADOR", "depende": "roteador" },
+    { "id": "central.sip", "tipo": "sip", "alvo": "192.0.2.2", "porta": 5060, "depende": "roteador", "max": 500 },
+    { "id": "api", "tipo": "https", "alvo": "https://servicos.example.com/health", "depende": "roteador", "max": 1200 },
+    { "id": "validade", "tipo": "certificado", "alvo": "servicos.example.com", "min": 20, "depende": "roteador" }
+  ]
+}

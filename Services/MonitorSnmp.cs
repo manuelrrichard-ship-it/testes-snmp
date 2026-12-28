@@ -36,13 +36,13 @@ public sealed class MonitorSnmp
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private sealed record InterfaceEstaticas(string Name, string Alias, double SpeedBps);
-    private sealed record Contadores(ulong In, ulong Out, ulong ErrIn, ulong ErrOut, bool Hc);
+    private sealed record Contadores(ulong In, ulong Out, ulong ErrIn, ulong ErrOut, bool Hc, bool TemErros);
 
     private sealed class Runtime
     {
         public readonly object Gate = new();
         public DateTime NextPoll = DateTime.MinValue;
-        public bool Running;
+        public volatile bool Running;
         public int Failures;
         public int Polls;
         public ulong? LastUptime;
@@ -93,12 +93,14 @@ public sealed class MonitorSnmp
     public async Task ExecutarMonitoramentoAsync(Func<IReadOnlyList<DispositivoInventariado>> devices, CancellationToken ct)
     {
         using var gate = new SemaphoreSlim(6);
+        var pendentes = new List<Task>();
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
 
         try
         {
             while (await timer.WaitForNextTickAsync(ct))
             {
+                pendentes.RemoveAll(t => t.IsCompletedSuccessfully);
                 var list = devices();
                 var ids = list.Select(d => d.Id).ToHashSet();
 
@@ -118,7 +120,7 @@ public sealed class MonitorSnmp
 
                     rt.Running = true;
                     rt.NextPoll = DateTime.Now.AddSeconds(Math.Clamp(device.PollSeconds, 10, 3600));
-                    _ = Task.Run(() => ConsultarComProtecaoAsync(device, rt, gate, ct), ct);
+                    pendentes.Add(ConsultarComProtecaoAsync(device, rt, gate, ct));
                 }
             }
         }
@@ -126,6 +128,7 @@ public sealed class MonitorSnmp
         {
 
         }
+        finally { await Task.WhenAll(pendentes).ConfigureAwait(false); }
     }
 
     private async Task ConsultarComProtecaoAsync(DispositivoInventariado device, Runtime rt, SemaphoreSlim gate, CancellationToken ct)
@@ -170,6 +173,7 @@ public sealed class MonitorSnmp
         try
         {
             sys = await _client.ConsultarAsync(endpoint, d, [SysUpTime, SysName, SysDescr, SysLocation], ct);
+            if (!sys.Any(item => !item.Value.IsMissing)) throw new ExcecaoSnmp("Sem dados da MIB de sistema.");
         }
         catch (Exception ex) when (ex is ExcecaoSnmp or SocketException or IOException)
         {
@@ -192,8 +196,12 @@ public sealed class MonitorSnmp
         string name = d.Name.Length > 0 ? d.Name : sysName;
 
         if (ticks is { } now && rt.LastUptime is { } last && now + 100 < last && last < 4_200_000_000UL)
+        {
+            rt.Previous.Clear();
+            rt.LastTimestamp = 0;
             Alarms.Disparar(d.Id, name, "reboot", Severidade.Info, "Reinício detectado",
                 $"O uptime caiu de {FormatarTempoAtivo(last)} para {FormatarTempoAtivo(now)}.", TimeSpan.FromMinutes(10));
+        }
         rt.LastUptime = ticks;
 
         var interfaces = new List<EstatisticaDeInterface>();
@@ -218,7 +226,13 @@ public sealed class MonitorSnmp
 
         Polled?.Invoke(new EstadoDoDispositivo(
             d.Id, DateTime.Now, true, note, sysName, sysDescr, uptime, cpu, interfaces,
-            totalIn, totalOut, 0, rt.Neighbors));
+            totalIn, totalOut, 0, rt.Neighbors, TotaisValidos(interfaces)));
+    }
+
+    private static bool TotaisValidos(IReadOnlyList<EstatisticaDeInterface> interfaces)
+    {
+        var candidatas = interfaces.Where(i => i.OperUp && !VirtualInterface.IsMatch(i.Name)).ToArray();
+        return candidatas.Length > 0 && candidatas.All(i=>i.TaxaValida);
     }
 
     private void RegistrarFalha(DispositivoInventariado d, Runtime rt, string message)
@@ -289,24 +303,32 @@ public sealed class MonitorSnmp
 
             double inBps = 0, outBps = 0;
             long errors = 0;
-            if (rt.Previous.TryGetValue(index, out var prev) && prev.Hc == hc && dt > 0)
+            bool temErros = errIn.ContainsKey(index) && errOut.ContainsKey(index);
+            bool temDados = inOctets.TryGetValue(index, out var entrada) && outOctets.TryGetValue(index, out var saida)
+                && entrada.Value.Kind is TipoSnmp.Counter32 or TipoSnmp.Counter64 && saida.Value.Kind == entrada.Value.Kind;
+            bool taxaValida = false, errosValidos = false;
+            if (temDados && rt.Previous.TryGetValue(index, out var prev) && prev.Hc == hc && dt > 0
+                && curIn >= prev.In && curOut >= prev.Out && (hc || info.SpeedBps > 0 && dt * info.SpeedBps < 34359738368d))
             {
                 inBps = CalcularVariacao(curIn, prev.In, hc) * 8 / dt;
                 outBps = CalcularVariacao(curOut, prev.Out, hc) * 8 / dt;
-                errors = (long)(CalcularVariacao(curErrIn, prev.ErrIn, false) + CalcularVariacao(curErrOut, prev.ErrOut, false));
+                taxaValida = info.SpeedBps <= 0 || Math.Max(inBps, outBps) <= info.SpeedBps * 1.1;
+                errosValidos = temErros && prev.TemErros && curErrIn >= prev.ErrIn && curErrOut >= prev.ErrOut;
+                if (errosValidos) errors = (long)(CalcularVariacao(curErrIn, prev.ErrIn, false) + CalcularVariacao(curErrOut, prev.ErrOut, false));
             }
-            rt.Previous[index] = new Contadores(curIn, curOut, curErrIn, curErrOut, hc);
+            if (temDados) rt.Previous[index] = new Contadores(curIn, curOut, curErrIn, curErrOut, hc, temErros);
+            else rt.Previous.Remove(index);
 
-            var stat = new EstatisticaDeInterface(index, info.Name, info.Alias, adminUp, operUp, info.SpeedBps, inBps, outBps, errors);
+            var stat = new EstatisticaDeInterface(index, info.Name, info.Alias, adminUp, operUp, info.SpeedBps, inBps, outBps, errors, taxaValida, errosValidos, admin.ContainsKey(index));
             stats.Add(stat);
 
-            if (operUp && !VirtualInterface.IsMatch(info.Name))
+            if (taxaValida && operUp && !VirtualInterface.IsMatch(info.Name))
             {
                 totalIn += inBps;
                 totalOut += outBps;
             }
 
-            lock (rt.Gate)
+            if (taxaValida) lock (rt.Gate)
             {
                 if (!rt.IfSeries.TryGetValue(index, out var series))
                     rt.IfSeries[index] = series = (new SerieDeslizante(), new SerieDeslizante());
@@ -318,7 +340,7 @@ public sealed class MonitorSnmp
             rt.PreviousOper[index] = operUp;
         }
 
-        lock (rt.Gate)
+        if (TotaisValidos(stats)) lock (rt.Gate)
         {
             rt.TotalIn.Adicionar(totalIn);
             rt.TotalOut.Adicionar(totalOut);
@@ -382,7 +404,7 @@ public sealed class MonitorSnmp
                 "A interface estava ativa e perdeu o link.");
 
         string utilKey = $"if:{s.Index}:util";
-        if (s.OperUp && s.SpeedBps > 0)
+        if (s.TaxaValida && s.OperUp && s.SpeedBps > 0)
         {
             int streak = rt.HighStreak.GetValueOrDefault(s.Index);
             if (s.UtilPercent >= 80)
@@ -399,6 +421,7 @@ public sealed class MonitorSnmp
             }
         }
 
+        if (!s.ErrosValidos) return;
         string errKey = $"if:{s.Index}:err";
         if (s.ErrorsDelta >= 10)
         {

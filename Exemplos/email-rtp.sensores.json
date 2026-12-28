@@ -1,0 +1,6 @@
+[
+  {"id":"email.entrega","tipo":"email.transacao","alvo":"smtp.example.invalid","porta":587,"campo":"imap.example.invalid","segredo":"NGS_CRED_EMAIL_TESTE","max":30000},
+  {"id":"rtp.perda","tipo":"rtp.perda","alvo":"192.168.60.10","porta":5004,"campo":"305419896|0|8000|40","max":2},
+  {"id":"rtp.jitter","tipo":"rtp.jitter","alvo":"192.168.60.10","porta":5004,"campo":"305419896|0|8000|40","max":30},
+  {"id":"rtp.mos","tipo":"rtp.mos","alvo":"192.168.60.10","porta":5004,"campo":"305419896|0|8000|40","min":3.6}
+]

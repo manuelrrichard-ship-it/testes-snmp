@@ -28,18 +28,26 @@ public sealed class DispositivoInventariado
     public int PollSeconds { get; set; } = 30;
 
     public string Community { get; set; } = "";
+
+    public DispositivoInventariado ComNumeroDeSerie(string numero)
+    {
+        var copia = (DispositivoInventariado)MemberwiseClone();
+        copia.SerialNumber = numero;
+        return copia;
+    }
 }
 
 public sealed record EstatisticaDeInterface(
     int Index, string Name, string Alias, bool AdminUp, bool OperUp,
-    double SpeedBps, double InBps, double OutBps, long ErrorsDelta)
+    double SpeedBps, double InBps, double OutBps, long ErrorsDelta, bool TaxaValida = true, bool ErrosValidos = true, bool AdminConhecido = true)
 {
+    public string ErrosTexto => ErrosValidos ? ErrorsDelta.ToString(System.Globalization.CultureInfo.InvariantCulture) : "—";
     public double UtilPercent => SpeedBps > 0 ? Math.Min(100, Math.Max(InBps, OutBps) / SpeedBps * 100) : 0;
-    public string StatusText => !AdminUp ? "Desativada" : OperUp ? "Ativa" : "Sem link";
+    public string StatusText => !AdminConhecido ? (OperUp ? "Ativa" : "Sem link") : !AdminUp ? "Desativada" : OperUp ? "Ativa" : "Sem link";
     public string SpeedText => SpeedBps > 0 ? FormatadorDeBytes.FormatarTaxa(SpeedBps) : "—";
-    public string InText => FormatadorDeBytes.FormatarTaxa(InBps);
-    public string OutText => FormatadorDeBytes.FormatarTaxa(OutBps);
-    public string UtilText => SpeedBps > 0 ? $"{UtilPercent:0.#}%" : "—";
+    public string InText => TaxaValida ? FormatadorDeBytes.FormatarTaxa(InBps) : "—";
+    public string OutText => TaxaValida ? FormatadorDeBytes.FormatarTaxa(OutBps) : "—";
+    public string UtilText => TaxaValida && SpeedBps > 0 ? $"{UtilPercent:0.#}%" : "—";
 }
 
 public sealed record VizinhoSnmp(string Protocol, string LocalPort, string RemoteName, string RemotePort, string? RemoteIp);
@@ -57,7 +65,7 @@ public sealed record EstadoDoDispositivo(
     double TotalInBps,
     double TotalOutBps,
     int Failures,
-    IReadOnlyList<VizinhoSnmp>? Neighbors);
+    IReadOnlyList<VizinhoSnmp>? Neighbors, bool TotaisValidos = true);
 
 public sealed record LinhaDeAlarme(
     Severidade Severidade, string Device, string Title, string Detail,
@@ -129,15 +137,19 @@ public partial class LinhaDeDispositivo : ObservableObject
         ErrorText = s.Error ?? "";
 
         if (s.Reachable) Status = Alcancabilidade.Online;
-        else if (s.Failures >= 3) Status = Alcancabilidade.Offline;
-
-        if (!s.Reachable) return;
+        else
+        {
+            Status = s.Failures >= 3 ? Alcancabilidade.Offline : Alcancabilidade.Unknown;
+            CpuText = UptimeText = InterfacesText = InText = OutText = "—";
+            return;
+        }
 
         int firstLine = s.SysDescr.IndexOfAny(['\r', '\n']);
         SysDescr = firstLine >= 0 ? s.SysDescr[..firstLine] : s.SysDescr;
         UptimeText = s.Uptime is { } u ? $"{(int)u.TotalDays} d {u.Hours:00}:{u.Minutes:00}:{u.Seconds:00}" : "—";
         CpuText = s.CpuPercent is { } cpu ? $"{cpu:0}%" : "—";
         InterfacesText = s.Interfaces.Count == 0 ? "—" : $"{s.Interfaces.Count(i => i.OperUp)} de {s.Interfaces.Count} ativas";
+        if (!s.TotaisValidos || !s.Interfaces.Any(x => x.TaxaValida && x.OperUp)) { InText = OutText = "—"; return; }
         InText = FormatadorDeBytes.FormatarTaxa(s.TotalInBps);
         OutText = FormatadorDeBytes.FormatarTaxa(s.TotalOutBps);
     }

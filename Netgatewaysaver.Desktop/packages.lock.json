@@ -185,6 +185,14 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         }
       },
+      "Npgsql": {
+        "type": "Transitive",
+        "resolved": "9.0.4",
+        "contentHash": "68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        }
+      },
       "PacketDotNet": {
         "type": "Transitive",
         "resolved": "1.4.8",
@@ -367,24 +375,38 @@
           "System.IO.Ports": "[10.0.16, )"
         }
       },
+      "netgatewaysaver.noc": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
+          "Netgatewaysaver.PostgreSql": "[4.1.0-preview.38, )"
+        }
+      },
       "netgatewaysaver.platform.linux": {
         "type": "Project",
         "dependencies": {
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )"
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )"
         }
       },
       "netgatewaysaver.platform.macos": {
         "type": "Project",
         "dependencies": {
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )"
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )"
         }
       },
       "netgatewaysaver.platform.windows": {
         "type": "Project",
         "dependencies": {
           "ManagedNativeWifi": "[3.1.0, )",
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )",
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.16, )"
+        }
+      },
+      "netgatewaysaver.postgresql": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
+          "Npgsql": "[9.0.4, )"
         }
       }
     }

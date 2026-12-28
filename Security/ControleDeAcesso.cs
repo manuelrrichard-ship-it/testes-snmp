@@ -176,8 +176,8 @@ public sealed class GerenciadorDeAprovacoes
     private readonly List<RegistroAuditoriaAcesso> _auditoria = [];
     private readonly object _persistenciaGate = new();
     private readonly AutenticadorLocal? _autenticador;
-    private static readonly string Pasta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Netgatewaysaver", "Security");
-    private static readonly string Caminho = Path.Combine(Pasta, "approvals.dat");
+    private readonly string Pasta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Netgatewaysaver", "Security");
+    private readonly string Caminho;
     private const int LimiteArquivo = 5 * 1024 * 1024;
     private const int LimiteAuditoria = 20000;
     private sealed class EstadoPersistido
@@ -187,8 +187,12 @@ public sealed class GerenciadorDeAprovacoes
         public List<RegistroAuditoriaAcesso> Auditoria { get; set; } = [];
     }
 
-    public GerenciadorDeAprovacoes(AutenticadorLocal? autenticador = null)
+    public GerenciadorDeAprovacoes(AutenticadorLocal? autenticador = null) : this(autenticador, null) { }
+
+    internal GerenciadorDeAprovacoes(AutenticadorLocal? autenticador, string? pastaDeTestes)
     {
+        Pasta = pastaDeTestes ?? Pasta;
+        Caminho = Path.Combine(Pasta, "approvals.dat");
         _autenticador = autenticador;
         CarregarEstado();
     }

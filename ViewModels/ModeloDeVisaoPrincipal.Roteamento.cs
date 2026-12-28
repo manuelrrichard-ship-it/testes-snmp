@@ -75,14 +75,16 @@ public partial class ModeloDeVisaoPrincipal
             var bgpRoutes = new List<RotaBgp>();
             var macEntries = new List<EntradaMac>();
             var oids = new List<EstadoDoOid>();
-            int ok = 0;
+            var seriais = new Dictionary<DispositivoInventariado, string>();
+            int ok = 0, parciais = 0;
 
             foreach (var row in enabled)
             {
                 if (token.IsCancellationRequested) break;
                 try
                 {
-                    var result = await _routingCollector.ColetarAsync(row.Device, token);
+                    var consultado = row.Device;
+                    var result = await _routingCollector.ColetarAsync(consultado, token);
                     routes.AddRange(result.Routes);
                     peers.AddRange(result.BgpPeers);
                     ospfLinks.AddRange(result.OspfLinks);
@@ -91,12 +93,11 @@ public partial class ModeloDeVisaoPrincipal
 
                     if (!string.IsNullOrWhiteSpace(result.SerialNumber) && row.Device.SerialNumber != result.SerialNumber)
                     {
-                        row.Device.SerialNumber = result.SerialNumber;
-                        row.Replace(row.Device);
+                        seriais[consultado] = result.SerialNumber;
                     }
 
                     oids.AddRange(result.Oids);
-                    ok++;
+                    if (result.Falhas == 0) ok++; else parciais++;
                 }
                 catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
@@ -126,10 +127,18 @@ public partial class ModeloDeVisaoPrincipal
             BgpRoutes.Clear(); foreach (var item in bgpRoutes) BgpRoutes.Add(item);
             MacEntries.Clear(); foreach (var item in macEntries) MacEntries.Add(item);
             ConstruirArvoreDeOid(oids);
-            ArmazenamentoDoInventario.Salvar(Devices.Select(d => d.Device));
+            if (seriais.Count > 0 && SessaoAplicacao.UsuarioAtual.Cargo is CargoUsuario.Noc or CargoUsuario.AdministradorDeRedes)
+            {
+                var linhas = Devices.ToArray();
+                var novos = linhas.Select(d => seriais.TryGetValue(d.Device, out var numero)
+                    ? d.Device.ComNumeroDeSerie(numero) : d.Device).ToArray();
+                if (!await PersistirInventarioAsync(novos)) { RoutingStatus = FormStatus; return; }
+                for (int i = 0; i < linhas.Length; i++)
+                    if (linhas[i].Device != novos[i]) linhas[i].Replace(novos[i]);
+            }
 
             int macsComInterface = macEntries.Count(m => m.InterfaceIndex > 0);
-            RoutingStatus = $"Coleta concluída: {ok}/{enabled.Count} equipamentos; {routes.Count} rotas IPv4; {ospfLinks.Count} adjacências OSPF FULL com métrica correlacionada; {peers.Count} peers BGP; {bgpRoutes.Count} rotas BGP; {macEntries.Count} MACs FDB ({macsComInterface} portas físicas mapeadas); {oids.Count} OIDs lidos. A disponibilidade depende das MIBs expostas pelo fabricante.";
+            RoutingStatus = $"{ok} consultas sem erro · {parciais} parciais · {enabled.Count - ok - parciais} falhas · {routes.Count} rotas IPv4; {ospfLinks.Count} adjacências OSPF FULL com métrica correlacionada; {peers.Count} peers BGP; {bgpRoutes.Count} rotas BGP; {macEntries.Count} MACs FDB ({macsComInterface} portas físicas mapeadas); {oids.Count} OIDs lidos. A disponibilidade depende das MIBs expostas pelo fabricante.";
         }
         finally
         {
@@ -150,19 +159,19 @@ public partial class ModeloDeVisaoPrincipal
         var links = new List<LigacaoDeRoteamento>(_ospfLinks);
         foreach (var route in _routingEntries)
         {
-            if (route.Metric <= 0) continue;
+            if (route.Metric is null or <= 0) continue;
             var nextDevice = Devices.FirstOrDefault(d => d.Address.Equals(route.NextHop, StringComparison.OrdinalIgnoreCase));
             if (nextDevice is null) continue;
             var sourceDevice = Devices.FirstOrDefault(d => d.Address.Equals(route.DeviceIp, StringComparison.OrdinalIgnoreCase));
             double capacity = sourceDevice?.LastSnapshot?.Interfaces
                 .FirstOrDefault(i => i.Index == route.IfIndex)?.SpeedBps ?? 0;
-            links.Add(new LigacaoDeRoteamento(route.DeviceIp, route.NextHop, route.Metric, capacity, route.Protocol, route.IfIndex));
+            links.Add(new LigacaoDeRoteamento(route.DeviceIp, route.NextHop, route.Metric.Value, capacity, route.Protocol, route.IfIndex));
         }
 
         var destinationRouter = _routingEntries
             .Where(route => MotorDeRoteamento.EnderecoPertenceAoPrefixo(RouteDestination, route.Destination, route.Mask))
             .OrderByDescending(route => MotorDeRoteamento.ObterPrefixoIpv4(route.Mask))
-            .ThenBy(route => route.Metric)
+            .ThenBy(route => route.Metric ?? long.MaxValue)
             .FirstOrDefault()?.NextHop;
         string target = destinationRouter is not null && Devices.Any(d => d.Address.Equals(destinationRouter, StringComparison.OrdinalIgnoreCase)) ? destinationRouter : RouteDestination;
         var path = _calculadorCaminho.Calcular(links, RouteOrigin, target);

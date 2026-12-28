@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://identidade.example.invalid/realms/ngs/protocol/openid-connect/token/introspect",
+  "emissor": "https://identidade.example.invalid/realms/ngs",
+  "audiencia": "ngs-api",
+  "cliente": "ngs-api",
+  "clientesPermitidos": ["ngs-api", "ngs-operador"],
+  "escopo": "ngs:api",
+  "endpointAutorizacao": "https://identidade.example.invalid/realms/ngs/protocol/openid-connect/auth",
+  "endpointToken": "https://identidade.example.invalid/realms/ngs/protocol/openid-connect/token",
+  "retornoPortal": "https://central.example.invalid:8443/oauth/retorno",
+  "regras": [
+    {"grupo": "/ngs/pop-leste", "perfil": "leitura", "pop": "leste"},
+    {"grupo": "/ngs/administradores", "perfil": "administracao"}
+  ]
+}

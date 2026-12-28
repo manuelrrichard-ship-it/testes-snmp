@@ -11,7 +11,7 @@ public sealed class ExcecaoSnmp(string message) : Exception(message);
 public enum TipoSnmp
 {
     Null, Integer, Gauge, TimeTicks, Counter32, Counter64, OctetString, ObjectId, IpAddress,
-    NoSuchObject, NoSuchInstance, EndOfMibView, Other
+    NoSuchObject, NoSuchInstance, EndOfMibView, Opaque, Other
 }
 
 public sealed record ValorSnmp(
@@ -42,6 +42,7 @@ public sealed record ValorSnmp(
         switch (Kind)
         {
             case TipoSnmp.OctetString:
+            case TipoSnmp.Opaque:
                 var b = Bytes ?? [];
                 bool printable = b.All(x => x is >= 32 and <= 126 or 9 or 10 or 13);
                 return printable
@@ -297,7 +298,7 @@ internal static class Ber
             if (value > (ulong.MaxValue >> 7))
                 throw new ExcecaoSnmp("Subidentificador OID excede 64 bits.");
 
-            value = (value << 7) | (ulong)(d[start + i] & 0x7F);
+            value = (value << 7) | (d[start + i] & 0x7FUL);
 
             if ((d[start + i] & 0x80) != 0)
                 continue;
@@ -361,6 +362,10 @@ internal static class Ber
             0x43 => new ValorSnmp(
                 TipoSnmp.TimeTicks,
                 Unsigned: DecodificarInteiroSemSinal(d, start, length)),
+
+            0x44 => new ValorSnmp(
+                TipoSnmp.Opaque,
+                Bytes: d.AsSpan(start, length).ToArray()),
 
             0x46 => new ValorSnmp(
                 TipoSnmp.Counter64,

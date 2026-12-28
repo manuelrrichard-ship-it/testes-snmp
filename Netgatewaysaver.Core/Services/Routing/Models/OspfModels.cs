@@ -22,4 +22,4 @@ public sealed record OspfNeighbor(
     string Address,
     string State,
     string Interface,
-    uint Priority);
+    uint? Priority);

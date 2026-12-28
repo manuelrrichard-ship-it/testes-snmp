@@ -136,8 +136,9 @@ public partial class ModeloDeVisaoPrincipal : ObservableObject
                || n.Bssid.Contains(Search, StringComparison.OrdinalIgnoreCase);
     }
 
-    public void Iniciar()
+    public void Iniciar(Noc.DadosNoc dados)
     {
+        _dadosNoc = dados;
         _cts = new CancellationTokenSource();
         _ = ExecutarCicloDeVarreduraAsync(_cts.Token);
         _ = ExecutarCicloDeMonitoramentoAsync(_cts.Token);

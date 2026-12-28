@@ -1,0 +1,139 @@
+Netgatewaysaver 4.1.0-preview.31
+Verificação de 26/12/2026 em Linux x64 com SDK .NET 10.0.405
+
+A restauração com --locked-mode em uma pasta nova cobriu os nove projetos.
+Build Release da solução com os analisadores e -m:1 concluído com 0 erros e 1.739 avisos.
+A contagem é do MSBuild e inclui diagnósticos repetidos no projeto temporário WPF.
+Predominaram as recomendações IDE e MVVM Toolkit. Permanecem dois CS8600 no DescobridorDeHosts.
+
+As imagens desta pasta foram capturadas em um teste do painel local em Chromium.
+Os nomes e coordenadas pertencem ao laboratório. O tempo TCP veio de uma conexão local.
+O teste percorreu as sete abas, gravou posições, criou uma CTO, um enlace e um sensor,
+atualizou limites, consultou o histórico e conferiu a largura da página em 390 pixels.
+A API recusou leitura sem autorização, gravação sem origem, reutilização do código
+de entrada e cadastro com latitude inválida. O marcador de comunidade SNMP de teste
+não apareceu no JSON de estado. O fundo do mapa estava em modo local.
+
+O ambiente não disponibilizou o suporte a ping. O primeiro ensaio ICMP indicou falta
+de dados. A medição TCP com sucesso usou uma porta real do servidor de teste local.
+As rotas e a potência foram verificadas contra um agente de laboratório em loopback.
+Os testes de fluxos utilizaram datagramas construídos em memória.
+Não foi realizada homologação em OLTs, DWDM, switches, firewalls, roteadores, redes de
+produção, SMTP externo ou mapas de rua online. As janelas nativas foram compiladas,
+sem execução gráfica de Windows ou macOS. A prévia precisa de validação no destino.
+
+Saída dos executáveis de verificação
+
+[OK] NOC · BGP melhor rota, OSPF e correlação por interface via agente local
+[OK] NOC · coordenadas, ocupação e referências dos enlaces
+[OK] NOC · coleta TCP, HTTP e DNS em loopback
+[OK] NOC · SNMP GET local e potência com escala
+[OK] NOC · histórico, alarme, falha e recuperação sem leituras simuladas
+[OK] NOC · formatos de fluxo, origem e expiração de templates
+[OK] NOC · persistência e recuperação de incidente por sensor
+[OK] NOC · interface sem baseline e falha sem valores antigos
+[OK] NOC · índices MPLS independentes da ordem
+[OK] Syslog RFC 5424 interpreta cabeçalho e structured data
+[OK] Syslog RFC 3164 interpreta cabeçalho legado
+[OK] Syslog rejeita PRI, timestamp e tamanho inválidos
+[OK] Regras Syslog filtram severidade, facilidade e host
+[OK] Repositório JSON persiste e consulta eventos Syslog
+[OK] Motor de incidentes correlaciona eventos e mantém severidade
+[OK] Ciclo de vida de incidentes valida transições e versões
+[OK] Notificações SNMP validam OIDs e normalizam varbinds
+[OK] Notificações SNMP rejeitam origem, versão e varbinds inválidos
+[OK] SNMP warmStart não é classificado como falha crítica
+[OK] Receptor SNMP valida limites de datagrama
+[OK] Interpretador SNMPv2c decodifica Trap e extrai OID padrão
+[OK] Interpretador SNMPv1 decodifica Trap legado
+[OK] Interpretador SNMP rejeita comunidade e BER inválidos
+[OK] SNMPv2c Inform é interpretado e gera Response ACK correspondente
+[OK] Descoberta simulada preserva identidade e origem dos dados
+[OK] Descoberta limita quantidade de alvos e rejeita duplicidade
+[OK] Descoberta SNMPv3 real rejeita alvos simulados
+[OK] Webhook exige HTTPS e host explicitamente autorizado
+[OK] Receptor Syslog TCP TLS valida parâmetros e exige certificado
+[OK] Fila JSON de notificações deduplica, reserva e confirma entregas
+[OK] Fila JSON de notificações aplica tentativas e estado de falha permanente
+[OK] Assinatura HMAC detecta adulteração e expiração
+[OK] Roteador envia somente para equipes e severidades correspondentes
+[OK] Fila arquiva notificações terminais sem perder itens ativos
+[OK] Fila libera reserva interrompida sem consumir tentativa
+[OK] Fila consulta não regrava o arquivo sem mutação
+[OK] Token de reserva impede confirmação de despachante obsoleto
+[OK] Engine ID SNMPv3 respeita PEN e formatos registrados
+[OK] Motor SNMPv3 impede duas instâncias autoritativas simultâneas
+[OK] Catálogo identifica raízes enterprise conhecidas sem inventar fabricante
+[OK] Canal SMTP exige STARTTLS e endereços válidos
+[OK] Motor SNMPv3 mantém Engine ID e incrementa boots após reinicialização
+[OK] Perfil SNMPv3 exige Engine ID e não expõe segredos em ToString
+[OK] Interpretador multiversão encaminha SNMPv1 e SNMPv3 ao decodificador correto
+[OK] Calculador de taxa trata wrap Counter32 sem taxa negativa
+[OK] Calculador ignora amostras repetidas e atrasadas sem regredir o baseline
+[OK] Calculador de taxa detecta reset Counter64 e limita amostras implausíveis
+[OK] Calculador respeita ifCounterDiscontinuityTime ao detectar reset do agente
+[OK] Resumo operacional NOC exclui incidentes encerrados e agrega severidade
+[OK] Receptor SNMPv3 authPriv decodifica Trap com usuário e Engine ID autorizados
+[OK] Receptor SNMPv3 valida autenticação SHA-384 e SHA-512
+[OK] Receptor SNMPv3 Inform authPriv gera Response-PDU autenticada com mesmo Request-ID
+[OK] Outbox JSON serializa gravações concorrentes entre instâncias
+[OK] Motor de incidentes correlaciona eventos concorrentes sem criar incidentes duplicados
+[OK] Catálogo possui capacidades identificadas
+[OK] Catálogo de sensores PRTG possui identificadores únicos e famílias
+[OK] Avaliador de limites classifica aviso e criticidade
+[OK] Histórico JSON de sensores persiste, consulta e deduplica amostras
+[OK] Catálogo não contém descrições vazias
+[OK] Analisador óptico respeita limites configurados
+[OK] Analisador DWDM calcula ocupação e conversão de frequência
+[OK] Integridade de vínculos de campo
+[OK] Ingestão óptica rejeita unidade incompatível e timestamps inválidos
+[OK] Ingestão óptica elimina duplicidade e detecta telemetria desatualizada
+[OK] Topologia óptica valida hierarquia OTSn a ODUk e enlaces
+[OK] Topologia óptica rejeita ciclos, camadas incompatíveis e métricas inválidas
+[OK] Alarmes ópticos aplicam confirmação, histerese e ordenação temporal
+[OK] Inventário físico valida portas e conexões
+[OK] Mapa físico respeita sentido e confirmação das conexões
+[OK] Falha de porta correlaciona circuitos, enlaces lógicos e canais DWDM
+[OK] Contratos aceitam dados IPv4 e IPv6
+[OK] Simulador de contingência encontra caminho alternativo e prefixo BGP redundante
+[OK] Simulador de contingência não inventa enlace ausente
+[OK] Simulador preserva custo e direção OSPF sem espelhar adjacência
+[OK] Simulador rejeita custo OSPF zero
+[OK] Agregador aceita quadro Ethernet IPv4 e TCP
+[OK] Agregador aceita quadro Ethernet com VLAN
+[OK] Agregador rejeita quadros truncados
+[OK] Normalizador preserva Ethernet sem copiar
+[OK] Normalizador preserva metadados de MAC físico
+[OK] Decodificador não inventa MAC em enlaces sem endereço físico
+[OK] Normalizador converte Linux Cooked v1
+[OK] Normalizador converte Linux Cooked v2
+[OK] Normalizador identifica IPv4 e IPv6 brutos
+[OK] Normalizador converte encapsulamento de loopback
+[OK] Normalizador rejeita formatos truncados e desconhecidos
+[OK] Normalizador valida IHL e comprimento IPv4
+[OK] Normalizador valida cabeçalho IPv6 truncado
+[OK] Normalizador respeita limite de tamanho
+[OK] Normalizador converte loopback IPv6
+[OK] Inventário PON valida coordenadas e ocupação de CTO
+[OK] Consulta geográfica seleciona CTOs dentro do trecho
+[OK] Inventário OLT preserva identidade e contagem de portas PON
+[OK] Ordem de serviço percorre fluxo controlado até validação
+[OK] Execução de campo exige técnico atribuído e registra histórico
+[OK] Ordem de serviço impede transições inválidas e auto validação
+[OK] Ordens e histórico sobrevivem à reabertura do repositório
+[OK] Paginação de ordens usa cursor composto e rejeita cursor adulterado
+[OK] Repositório rejeita atualização obsoleta por versão
+[OK] Adaptador simulado entrega contratos normalizados multifabricante
+[OK] Executor multifabricante aplica limite de timeout
+[OK] Armazenamento de evidências calcula hash e bloqueia caminho externo
+Resultado: 102/102 verificações aprovadas.
+[OK] BER: leitura de TLV válido
+[OK] BER: rejeição de mensagens truncadas
+[OK] BER: fuzz determinístico de cabeçalhos e OIDs
+[OK] RBAC: NOC e administrador possuem teto máximo
+[OK] RBAC: suporte não eleva gestão de usuários
+[OK] Aprovação: escopo exato e uso único
+[OK] Aprovação: solicitante não pode aprovar
+[OK] Plataforma: catálogo de capacidades consistente
+[OK] Captura: agregação limita crescimento por IP
+Resultado: 9/9 verificações aprovadas.
