@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Netgatewaysaver · Central de operações</title>
+    <link rel="stylesheet" href="/leaflet.css" />
+    <link rel="stylesheet" href="/estilo.css" />
+    <script defer src="/leaflet.js"></script>
+    <script defer src="/fluxos.js"></script>
+    <script defer src="/paineis.js"></script>
+    <script defer src="/biblioteca.js"></script>
+    <script defer src="/gestao.js"></script>
+    <script defer src="/plano.js"></script>
+    <script defer src="/operacao.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="#35D6A0" stroke-width="2.6">
+          <path d="M5 26V10L18 3l13 7v16l-13 7zM5 10l13 8 13-8M18 18v15" />
+          <circle cx="18" cy="18" r="3" fill="#35D6A0" /></svg
+        >Netgatewaysaver
+      </div>
+      <span class="area">Central de operações</span><span id="clock">Conectando…</span>
+    </header>
+    <main>
+      <section id="stats"></section>
+      <nav id="tabs">
+        <button data-tab="paineis">Painéis</button><button data-tab="isp">Rede ISP</button><button data-tab="mapa">Mapa de rede</button><button data-tab="logica">Topologia</button
+        ><button data-tab="sensores">Sensores</button><button data-tab="interfaces">Interfaces</button
+        ><button data-tab="rotas">Roteamento e L2</button><button data-tab="fluxos">Fluxos</button
+        ><button data-tab="alarmes">Alarmes</button><button data-tab="sondas">Sondas e SLA</button><button data-tab="impacto">Impacto e rotas</button>
+      </nav>
+      <div id="alerta" role="status" hidden></div>
+      <div id="layout">
+        <aside>
+          <div class="linha">
+            <h2>Inventário</h2>
+            <button id="novo" class="link">＋ Ponto</button>
+          </div>
+          <input type="search" id="busca" placeholder="Nome, POP, tipo ou IP" aria-label="Filtrar inventário" />
+          <div id="lista"></div>
+        </aside>
+        <section id="centro">
+          <div id="ferramentas" class="linha"></div>
+          <div id="geo" class="mapa"></div>
+          <div id="grafo" class="mapa" hidden></div>
+          <div id="legenda"></div>
+          <div id="conteudo"></div>
+        </section>
+      </div>
+      <section id="detalhe"></section>
+      <footer>Netgatewaysaver · 4.1.0-preview.72 <span id="rodape"></span></footer>
+    </main>
+    <dialog id="janela">
+      <div class="linha">
+        <h2 id="titulo"></h2>
+        <button class="link" id="fechar" aria-label="Fechar">✕</button>
+      </div>
+      <form id="form"></form>
+      <div id="erro" role="alert"></div>
+    </dialog>
+  </body>
+</html>

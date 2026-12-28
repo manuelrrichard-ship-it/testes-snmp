@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "DcEDtr3+RR8=",
+  "dgSpecHash": "t1VwYK8/U/0=",
   "success": true,
-  "projectFilePath": "C:\\Netgatewaysaver\\Netgatewaysaver.csproj",
+  "projectFilePath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
@@ -10,6 +10,7 @@
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\managednativewifi\\3.1.0\\managednativewifi.3.1.0.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\npgsql\\9.0.4\\npgsql.9.0.4.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\packetdotnet\\1.4.8\\packetdotnet.1.4.8.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm.runtime.native.system.io.ports.10.0.16.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm64.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm64.runtime.native.system.io.ports.10.0.16.nupkg.sha512",

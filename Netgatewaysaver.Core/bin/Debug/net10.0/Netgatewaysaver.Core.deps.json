@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
           "Lextm.SharpSnmpLib": "12.5.9",
@@ -284,7 +284,7 @@
     }
   },
   "libraries": {
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

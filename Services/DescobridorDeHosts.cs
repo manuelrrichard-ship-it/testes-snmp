@@ -129,7 +129,7 @@ public static partial class DescobridorDeHosts
             using var processo = Process.Start(inicio);
             if (processo is null) return [];
 
-            string saida;
+            string? saida;
             try
             {
                 saida = await LerSaidaLimitadaAsync(processo.StandardOutput, timeout.Token).ConfigureAwait(false);
@@ -251,7 +251,7 @@ public static partial class DescobridorDeHosts
             using var process = Process.Start(start);
             if (process is null) return result;
 
-            string output;
+            string? output;
             try
             {
                 output = await LerSaidaLimitadaAsync(process.StandardOutput, timeout.Token).ConfigureAwait(false);

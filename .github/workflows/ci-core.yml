@@ -1,0 +1,51 @@
+name: CI Core
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore Tests/Core/Netgatewaysaver.Core.Tests.csproj --locked-mode
+      - name: Audit vulnerable dependencies
+        run: dotnet list Tests/Core/Netgatewaysaver.Core.Tests.csproj package --vulnerable --include-transitive
+      - name: Build
+        run: dotnet build Tests/Core/Netgatewaysaver.Core.Tests.csproj --no-restore --configuration Release
+      - name: Run tests
+        run: dotnet run --project Tests/Core/Netgatewaysaver.Core.Tests.csproj --no-build --configuration Release
+      - name: Integrar NOC e API com PostgreSQL 17 local
+        shell: bash
+        run: |
+          set -euo pipefail
+          admin=$(openssl rand -hex 24)
+          app=$(openssl rand -hex 24)
+          echo "::add-mask::$admin"
+          echo "::add-mask::$app"
+          export POSTGRES_PASSWORD="$admin"
+          cont=$(docker run --detach --rm --env POSTGRES_PASSWORD --env POSTGRES_DB=ngs_test_ci --publish 127.0.0.1::5432 postgres:17)
+          trap 'docker stop "$cont" >/dev/null' EXIT
+          for espera in {1..60}; do
+            if docker exec "$cont" pg_isready -q -h 127.0.0.1 -U postgres -d ngs_test_ci; then break; fi
+            sleep 1
+          done
+          sql_ngs() { docker exec -i "$cont" psql -Xq -v ON_ERROR_STOP=1 -U postgres -d ngs_test_ci; }
+          echo "CREATE ROLE ngs_app LOGIN PASSWORD '$app';" | sql_ngs
+          for ciclo in 1 2; do
+            for arquivo in Infraestrutura/PostgreSQL/00[3-9]_*.sql Infraestrutura/PostgreSQL/01[012]_*.sql; do sql_ngs < "$arquivo"; done
+          done
+          sql_ngs < Tests/Core/permissoes_sondas.sql
+          porta=$(docker port "$cont" 5432/tcp | cut -d: -f2)
+          export NGS_TEST_POSTGRES="Host=127.0.0.1;Port=$porta;Database=ngs_test_ci;Username=ngs_app;Password=$app;SSL Mode=Disable"
+          dotnet Tests/Core/bin/Release/net10.0/Netgatewaysaver.Core.Tests.dll --postgres

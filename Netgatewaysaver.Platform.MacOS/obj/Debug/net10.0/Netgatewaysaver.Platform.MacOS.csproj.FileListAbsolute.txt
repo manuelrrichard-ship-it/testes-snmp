@@ -3,3 +3,7 @@ C:\Netgatewaysaver\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysa
 C:\Netgatewaysaver\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.AssemblyInfoInputs.cache
 C:\Netgatewaysaver\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.AssemblyInfo.cs
 C:\Netgatewaysaver\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.csproj.CoreCompileInputs.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.csproj.AssemblyReference.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.csproj.CoreCompileInputs.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.MacOS\obj\Debug\net10.0\Netgatewaysaver.Platform.MacOS.sourcelink.json

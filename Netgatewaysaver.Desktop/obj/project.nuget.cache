@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "X4IjyiIALCo=",
+  "dgSpecHash": "1WCpPAUHZAU=",
   "success": true,
-  "projectFilePath": "C:\\Netgatewaysaver\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
+  "projectFilePath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\avalonia\\12.2.1\\avalonia.12.2.1.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.27548.20260419\\avalonia.angle.windows.natives.2.1.27548.20260419.nupkg.sha512",
@@ -29,6 +29,7 @@
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microcom.runtime\\0.11.7\\microcom.runtime.0.11.7.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\npgsql\\9.0.4\\npgsql.9.0.4.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\packetdotnet\\1.4.8\\packetdotnet.1.4.8.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm.runtime.native.system.io.ports.10.0.16.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm64.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm64.runtime.native.system.io.ports.10.0.16.nupkg.sha512",

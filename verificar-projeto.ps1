@@ -13,6 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Falha no restore NuGet.' }
 $projetosAuditados = @(
     '.\Netgatewaysaver.csproj',
     '.\Netgatewaysaver.Core\Netgatewaysaver.Core.csproj',
+    '.\Netgatewaysaver.Noc\Netgatewaysaver.Noc.csproj',
     '.\Netgatewaysaver.Desktop\Netgatewaysaver.Desktop.csproj',
     '.\Netgatewaysaver.Platform.Windows\Netgatewaysaver.Platform.Windows.csproj',
     '.\Netgatewaysaver.Platform.Linux\Netgatewaysaver.Platform.Linux.csproj',
@@ -23,13 +24,13 @@ foreach ($projeto in $projetosAuditados) {
     if ($LASTEXITCODE -ne 0) { throw "Falha ao consultar advisories de $projeto." }
 }
 
-dotnet build .\Netgatewaysaver.slnx -c Release --no-restore
+dotnet build -m:1 .\Netgatewaysaver.slnx -c Release --no-restore
 if ($LASTEXITCODE -ne 0) { throw 'Falha no build Release.' }
 
 dotnet run --project .\Tests\Core\Netgatewaysaver.Core.Tests.csproj -c Release --no-build
 if ($LASTEXITCODE -ne 0) { throw 'Falha nos testes multiplataforma do Core.' }
 
 dotnet run --project .\Tests\Netgatewaysaver.Tests.csproj -c Release --no-build
-if ($LASTEXITCODE -ne 0) { throw 'Falha nos testes Windows/WPF.' }
+if ($LASTEXITCODE -ne 0) { throw 'Falha nos testes segurança e protocolos.' }
 
 Write-Host 'Validação concluída. Confira e versione todos os arquivos packages.lock.json gerados.'

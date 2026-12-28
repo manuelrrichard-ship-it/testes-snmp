@@ -1,0 +1,4 @@
+[
+  { "rede": "192.168.10.0/24", "porta": null, "intervaloMinutos": 60 },
+  { "rede": "10.20.30.0/28", "porta": 443, "intervaloMinutos": 120 }
+]

@@ -34,7 +34,7 @@
 - `MATRIZ_RFC_SEGURANCA_2026.md` — RFCs, advisories e fontes primárias consultadas.
 - Os arquivos `REVISAO_SEGURANCA.md`, `ARQUITETURA_E_DECISOES.md`, `BIBLIOTECAS_E_IMPORTS.md` e `INVENTARIO_USINGS.md` preservam relatórios e inventários anteriores; consulte os novos manuais para as decisões da preview 4.1.0.
 
-**Nota:** os manuais 01–04 descrevem os módulos de segurança, arquitetura, bibliotecas e SNMPv3/RBAC que foram preservados. Para o estado atual da preview 4.1.0-preview.12, leia-os em conjunto com os manuais 05–15, que registram a evolução multiplataforma e as validações ainda pendentes.
+**Nota:** os manuais 01–04 descrevem os módulos de segurança, arquitetura, bibliotecas e SNMPv3/RBAC que foram preservados. Para o estado atual da preview 4.1.0-preview.20, leia-os em conjunto com os manuais 05–15, que registram a evolução multiplataforma e as validações ainda pendentes.
 
 - `ETAPA_10_SIMULADOR_CONTINGENCIA.md` — simulação de falha de enlace, limites operacionais, RFCs, segurança e próximos gates.
 
@@ -42,3 +42,6 @@
 - `ETAPA_11_INTEGRACOES_CORPORATIVAS.md` — arquitetura de integração com Excel, Power BI, CRM, ERP, ITSM e Data Warehouse.
 
 - Etapa 13 — alarmes ópticos com histerese e confirmação de amostras: `ETAPA_13_ALARMES_OPTICOS_COM_HISTERESE.md`.
+
+- `ETAPA_19_CATALOGO_SENSORES_E_AGENDADOR.md` — catálogo de sensores, limites, histórico JSON e agendamento.
+- `ETAPA_20_SYSLOG_EVENTOS_E_REGRAS.md` — parser RFC 5424/RFC 3164, receptor UDP com allowlist, regras e persistência de eventos.

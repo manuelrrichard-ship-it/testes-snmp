@@ -1,0 +1,6 @@
+[
+  {"id":"voz.rr.perda","tipo":"rtcp.perda","alvo":"10.10.10.21","porta":5005,"campo":"5678|1234|8000","max":3},
+  {"id":"voz.rr.jitter","tipo":"rtcp.jitter","alvo":"10.10.10.21","porta":5005,"campo":"5678|1234|8000","max":30},
+  {"id":"voz.xr.mos","tipo":"rtcp.xr.moscq","alvo":"10.10.10.21","porta":5005,"campo":"5678|1234|8000","min":3.5},
+  {"id":"voz.xr.rtt","tipo":"rtcp.xr.rtt","alvo":"10.10.10.21","porta":5005,"campo":"5678|1234|8000","max":300}
+]

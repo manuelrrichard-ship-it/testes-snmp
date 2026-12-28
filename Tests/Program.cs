@@ -2,9 +2,12 @@ using System.Security.Cryptography;
 using Netgatewaysaver.Core.Contratos;
 using Netgatewaysaver.Security;
 using Netgatewaysaver.Services;
+ProtecaoSegredosAplicacao.Configurar(new CofreTemporario());
 
 var testes = new (string Nome, Action Executar)[]
 {
+    ("Óptica: correlação de circuito confirmado", TestarCorrelacaoOptica),
+    ("Óptica: ausência de vínculo não inventa impacto", TestarOpticaSemVinculo),
     ("BER: leitura de TLV válido", TestarTlvValido),
     ("BER: rejeição de mensagens truncadas", TestarTruncamento),
     ("BER: fuzz determinístico de cabeçalhos e OIDs", TestarFuzzBer),
@@ -24,6 +27,44 @@ foreach (var teste in testes)
 }
 Console.WriteLine($"Resultado: {testes.Length - falhas}/{testes.Length} verificações aprovadas.");
 return falhas == 0 ? 0 : 1;
+
+static void TestarCorrelacaoOptica()
+{
+    var elemento = Guid.NewGuid();
+    var a = Guid.NewGuid();
+    var b = Guid.NewGuid();
+    var enlace = Guid.NewGuid();
+    var portas = new[] {
+        new Netgatewaysaver.Models.PortaFisicaInventariada(a, Guid.NewGuid(), "A", "", "", Netgatewaysaver.Models.MeioFisicoDePorta.FibraMonomodo, ElementoOpticoId: elemento),
+        new Netgatewaysaver.Models.PortaFisicaInventariada(b, Guid.NewGuid(), "B", "", "", Netgatewaysaver.Models.MeioFisicoDePorta.FibraMonomodo)
+    };
+    var conexoes = new[] { new Netgatewaysaver.Models.ConexaoFisicaInventariada(Guid.NewGuid(), a, b,
+        Netgatewaysaver.Models.TipoDeConexaoFisica.Fibra, Netgatewaysaver.Models.SentidoDaConexaoFisica.Bidirecional,
+        Netgatewaysaver.Models.OrigemDeEvidenciaTopologica.InventarioManual, 1, DateTime.UtcNow, true,
+        IdentificadorDoCircuito: "CIR-01") };
+    var enlaces = new[] { new Netgatewaysaver.Models.EnlaceInventariado(enlace, a, b,
+        Netgatewaysaver.Models.CamadaDeRede.L2, "Ethernet", null, null, null, "CIR-01",
+        Netgatewaysaver.Models.OrigemDeEvidenciaTopologica.InventarioManual, 1, DateTime.UtcNow, true) };
+    var leitura = new Netgatewaysaver.Models.LeituraOptica(elemento, Netgatewaysaver.Models.TipoDeMetricaOptica.PotenciaRxDbm,
+        -20, "dBm", DateTime.UtcNow, "SNMP");
+    var resultado = new CorrelacionadorDeImpactoOptico().Correlacionar(leitura, portas, conexoes, enlaces);
+    Exigir(resultado.Circuitos.Contains("CIR-01") && resultado.EnlacesLogicos.Contains(enlace) &&
+        resultado.PortasRemotas.Contains(b) && resultado.Qualidade == Netgatewaysaver.Models.QualidadeDaCorrelacaoOptica.Confirmada &&
+        resultado.RequerConfirmacaoOperacional, "A correlação óptica não preservou o circuito e a confirmação operacional.");
+}
+
+static void TestarOpticaSemVinculo()
+{
+    var leitura = new Netgatewaysaver.Models.LeituraOptica(Guid.NewGuid(), Netgatewaysaver.Models.TipoDeMetricaOptica.PotenciaRxDbm,
+        -20, "dBm", DateTime.UtcNow, "SNMP");
+    var resultado = new CorrelacionadorDeImpactoOptico().Correlacionar(leitura,
+        Array.Empty<Netgatewaysaver.Models.PortaFisicaInventariada>(),
+        Array.Empty<Netgatewaysaver.Models.ConexaoFisicaInventariada>(),
+        Array.Empty<Netgatewaysaver.Models.EnlaceInventariado>());
+    Exigir(resultado.Qualidade == Netgatewaysaver.Models.QualidadeDaCorrelacaoOptica.SemVinculo &&
+        resultado.Circuitos.Count == 0 && resultado.EnlacesLogicos.Count == 0,
+        "Uma leitura sem vínculo não pode produzir circuitos fictícios.");
+}
 
 static void TestarTlvValido()
 {
@@ -84,7 +125,7 @@ static void TestarSemEscalada()
 
 static void TestarAprovacaoUsoUnico()
 {
-    var gerenciador = new GerenciadorDeAprovacoes();
+    var gerenciador = new GerenciadorDeAprovacoes(null, Directory.CreateTempSubdirectory("ngs-testes-").FullName);
     var controle = new ControleDeAcesso(gerenciador);
     var agora = DateTimeOffset.UtcNow;
     var suporte = new UsuarioAutenticado(Guid.NewGuid(), "suporte-teste", CargoUsuario.SuporteTecnico, agora, agora.AddMinutes(30));
@@ -120,7 +161,7 @@ static void TestarLimiteDeIpsNaCaptura()
 
 static void TestarSemAutoAprovacao()
 {
-    var gerenciador = new GerenciadorDeAprovacoes();
+    var gerenciador = new GerenciadorDeAprovacoes(null, Directory.CreateTempSubdirectory("ngs-testes-").FullName);
     var agora = DateTimeOffset.UtcNow;
     var suporte = new UsuarioAutenticado(Guid.NewGuid(), "suporte-auto", CargoUsuario.SuporteTecnico, agora, agora.AddMinutes(30));
     var pedido = gerenciador.Solicitar(suporte, PermissaoAplicacao.ExportarDados, "Teste de bloqueio de autoaprovação.", "teste-auto:" + Guid.NewGuid().ToString("N"));

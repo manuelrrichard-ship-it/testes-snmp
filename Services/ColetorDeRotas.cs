@@ -13,7 +13,7 @@ public sealed class ColetorDeRotas
     private const string IpAddressTable = "1.3.6.1.2.1.4.20.1";
     private const string BgpPeerTable = "1.3.6.1.2.1.15.3.1";
     private const string OspfNeighborTable = "1.3.6.1.2.1.14.10.1";
-    private const string OspfIfMetricTable = "1.3.6.1.2.1.14.7.1";
+    private const string OspfIfMetricTable = "1.3.6.1.2.1.14.8.1";
     private const string BgpPathAttrTable = "1.3.6.1.2.1.15.6.1";
     private const string EntitySerialTable = "1.3.6.1.2.1.47.1.1.1.1.11";
     private const string BridgeFdbTable = "1.3.6.1.2.1.17.4.3.1";
@@ -23,7 +23,7 @@ public sealed class ColetorDeRotas
     private const string IfHighSpeedTable = "1.3.6.1.2.1.31.1.1.1.15";
     private const string IfSpeedTable = "1.3.6.1.2.1.2.2.1.5";
 
-    public async Task<(List<EntradaDeRota> Routes, List<VizinhoDeRoteamento> BgpPeers, List<LigacaoDeRoteamento> OspfLinks, List<RotaBgp> BgpRoutes, string SerialNumber, List<EntradaMac> MacEntries, List<EstadoDoOid> Oids)> ColetarAsync(
+    public async Task<(List<EntradaDeRota> Routes, List<VizinhoDeRoteamento> BgpPeers, List<LigacaoDeRoteamento> OspfLinks, List<RotaBgp> BgpRoutes, string SerialNumber, List<EntradaMac> MacEntries, List<EstadoDoOid> Oids, int Falhas)> ColetarAsync(
         DispositivoInventariado device, CancellationToken ct)
     {
         if (!IPAddress.TryParse(device.Address, out var address)
@@ -46,10 +46,16 @@ public sealed class ColetorDeRotas
             }
         }
 
+        int falhas = 0;
         async Task<List<VariavelSnmp>> WalkOpcional(string oid, int maxItems)
         {
-            try { return await Walk(oid, maxItems); }
-            catch (ExcecaoSnmp) { return []; }
+            try
+            {
+                var dados = await Walk(oid, maxItems);
+                if (dados.Count >= maxItems) Interlocked.Increment(ref falhas);
+                return dados;
+            }
+            catch (ExcecaoSnmp) { Interlocked.Increment(ref falhas); return []; }
         }
 
         var routeTask = WalkOpcional(IpCidrRouteTable, 5000);
@@ -107,7 +113,7 @@ public sealed class ColetorDeRotas
                 "4" => "OpenSent", "5" => "OpenConfirm", "6" => "Established",
                 _ => "Desconhecido"
             };
-            peers.Add(new VizinhoDeRoteamento(device.Name, local, remote, asn, state, BgpPeerTable));
+            peers.Add(new VizinhoDeRoteamento(device.Name, local, remote, asn, state, BgpPeerTable + ".2." + pair.Key));
         }
 
         var bgpRouteRows = AgruparLinhas(bgpRouteVars, BgpPathAttrTable, 10);
@@ -115,7 +121,7 @@ public sealed class ColetorDeRotas
         foreach (var pair in bgpRouteRows)
         {
             var parts = pair.Key.Split('.');
-            if (parts.Length < 9 || !parts.Take(4).All(x => byte.TryParse(x, out _))
+            if (parts.Length != 9 || !int.TryParse(parts[4], out var bits) || bits is < 0 or > 32 || !parts.Take(4).All(x => byte.TryParse(x, out _))
                 || !parts.Skip(5).Take(4).All(x => byte.TryParse(x, out _))) continue;
 
             string prefix = string.Join(".", parts.Take(4));
@@ -125,10 +131,12 @@ public sealed class ColetorDeRotas
             string nextHop = ObterTexto(row, "6", "");
             string asPath = row.TryGetValue("5", out var ap) ? DecodeAsPath(ap.Bytes) : "—";
             string med = ObterTexto(row, "7", "—");
+            if (med == "-1") med = "—";
             string localPref = ObterTexto(row, "8", "—");
-            bool best = ObterTexto(row, "13", "0") == "1";
+            if (localPref == "-1") localPref = "—";
+            bool? best = ObterTexto(row, "13", "") switch { "1" => false, "2" => true, _ => null };
             bgpRoutes.Add(new RotaBgp(device.Name, peerIp, $"{prefix}/{prefixLength}", nextHop,
-                asPath, med, localPref, best, BgpPathAttrTable));
+                asPath, med, localPref, best, BgpPathAttrTable + ".6." + pair.Key));
         }
 
         var ipAddresses = LerEnderecosIpv4(ipAddressVars);
@@ -155,7 +163,8 @@ public sealed class ColetorDeRotas
             string interfaceName = interfaceNames.GetValueOrDefault(interfaceInfo.Value.IfIndex, $"if{interfaceInfo.Value.IfIndex}");
             double capacity = interfaceSpeeds.GetValueOrDefault(interfaceInfo.Value.IfIndex, 0d);
             ospfLinks.Add(new LigacaoDeRoteamento(device.Address, neighborIp,
-                interfaceInfo.Value.Cost, capacity, "OSPF", interfaceInfo.Value.IfIndex, interfaceName));
+                interfaceInfo.Value.Cost, capacity, "OSPF", interfaceInfo.Value.IfIndex, interfaceName,
+                ObterTexto(pair.Value, "3", "—"), OspfNeighborTable + ".6." + pair.Key));
         }
 
         string serial = serialVars.Select(v => v.Value.ComoTexto())
@@ -166,8 +175,8 @@ public sealed class ColetorDeRotas
         var macEntries = new List<EntradaMac>(fdbRows.Count);
         foreach (var pair in fdbRows)
         {
-            string mac = pair.Value.TryGetValue("1", out var addressValue)
-                ? addressValue.ComoTexto()
+            string mac = pair.Value.TryGetValue("1", out var addressValue) && addressValue.Bytes is {Length:6} b
+                ? string.Join(":", b.Select(x=>x.ToString("X2")))
                 : FormatarMacDoIndice(pair.Key);
             string bridgePort = ObterTexto(pair.Value, "2", "0");
             string status = TraduzirStatusFdb(ObterTexto(pair.Value, "3", "—"));
@@ -189,7 +198,8 @@ public sealed class ColetorDeRotas
             .Select(variable => new EstadoDoOid($"{device.Name} ({device.Address})",
                 variable.Oid, variable.Value.ComoTexto())).ToList();
 
-        return (routes, peers, ospfLinks, bgpRoutes, serial, macEntries, oidSnapshots);
+        if (oidSnapshots.Count == 0) throw new ExcecaoSnmp("Nenhuma tabela SNMP retornou dados.");
+        return (routes, peers, ospfLinks, bgpRoutes, serial, macEntries, oidSnapshots, falhas);
     }
 
     private static List<EntradaDeRota> LerRotasCidr(DispositivoInventariado device, List<VariavelSnmp> variables)
@@ -210,10 +220,10 @@ public sealed class ColetorDeRotas
             int routeType = (int)ObterInteiro(row, "6", 0);
             if (routeType == 2) continue;
             long metricInformada = ObterInteiro(row, "11", -1);
-            long metric = metricInformada >= 0 ? metricInformada : 0;
+            long? metric = metricInformada >= 0 ? metricInformada : null;
             string protocol = TraduzirProtocoloRota(ObterTexto(row, "7", "0"));
             routes.Add(new EntradaDeRota(device.Name, device.Address, destination, mask,
-                nextHop, ifIndex, metric, protocol, IpCidrRouteTable));
+                nextHop, ifIndex, metric, protocol, IpCidrRouteTable + ".4." + pair.Key));
         }
         return routes;
     }
@@ -230,9 +240,9 @@ public sealed class ColetorDeRotas
             if (destination.Length == 0 || nextHop.Length == 0) continue;
             int ifIndex = (int)Math.Clamp(ObterInteiro(pair.Value, "2", 0), 0, int.MaxValue);
             long metricInformada = ObterInteiro(pair.Value, "3", -1);
-            long metric = metricInformada >= 0 ? metricInformada : 0;
+            long? metric = metricInformada >= 0 ? metricInformada : null;
             routes.Add(new EntradaDeRota(device.Name, device.Address, destination, mask,
-                nextHop, ifIndex, metric, "IP-MIB legado", IpRouteTable));
+                nextHop, ifIndex, metric, "IP-MIB legado", IpRouteTable + ".7." + pair.Key));
         }
         return routes;
     }
@@ -388,7 +398,7 @@ public sealed class ColetorDeRotas
         _ => value
     };
 
-    private static string TraduzirProtocoloRota(string value) => value switch
+    internal static string TraduzirProtocoloRota(string value) => value switch
     {
         "1" => "other", "2" => "local", "3" => "static/netmgmt", "4" => "ICMP",
         "5" => "EGP", "6" => "GGP", "7" => "HELLO", "8" => "RIP",

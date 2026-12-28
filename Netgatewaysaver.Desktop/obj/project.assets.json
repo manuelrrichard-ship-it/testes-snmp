@@ -526,6 +526,22 @@
           "buildTransitive/net6.0/Microsoft.Extensions.Logging.Abstractions.targets": {}
         }
       },
+      "Npgsql/9.0.4": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Npgsql.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Npgsql.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "PacketDotNet/1.4.8": {
         "type": "package",
         "compile": {
@@ -1888,7 +1904,7 @@
           }
         }
       },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
@@ -1905,11 +1921,28 @@
           "bin/placeholder/Netgatewaysaver.Core.dll": {}
         }
       },
-      "Netgatewaysaver.Platform.Linux/4.1.0-preview.8": {
+      "Netgatewaysaver.Noc/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
-          "Netgatewaysaver.Core": "4.1.0-preview.8"
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
+          "Netgatewaysaver.PostgreSql": "4.1.0-preview.72"
+        },
+        "compile": {
+          "bin/placeholder/Netgatewaysaver.Noc.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Netgatewaysaver.Noc.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
+      "Netgatewaysaver.Platform.Linux/4.1.0-preview.72": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Netgatewaysaver.Core": "4.1.0-preview.72"
         },
         "compile": {
           "bin/placeholder/Netgatewaysaver.Platform.Linux.dll": {}
@@ -1918,11 +1951,11 @@
           "bin/placeholder/Netgatewaysaver.Platform.Linux.dll": {}
         }
       },
-      "Netgatewaysaver.Platform.MacOS/4.1.0-preview.8": {
+      "Netgatewaysaver.Platform.MacOS/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
-          "Netgatewaysaver.Core": "4.1.0-preview.8"
+          "Netgatewaysaver.Core": "4.1.0-preview.72"
         },
         "compile": {
           "bin/placeholder/Netgatewaysaver.Platform.MacOS.dll": {}
@@ -1931,12 +1964,12 @@
           "bin/placeholder/Netgatewaysaver.Platform.MacOS.dll": {}
         }
       },
-      "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+      "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "ManagedNativeWifi": "3.1.0",
-          "Netgatewaysaver.Core": "4.1.0-preview.8",
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
           "System.Security.Cryptography.ProtectedData": "10.0.16"
         },
         "compile": {
@@ -1944,6 +1977,20 @@
         },
         "runtime": {
           "bin/placeholder/Netgatewaysaver.Platform.Windows.dll": {}
+        }
+      },
+      "Netgatewaysaver.PostgreSql/4.1.0-preview.72": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
+          "Npgsql": "9.0.4"
+        },
+        "compile": {
+          "bin/placeholder/Netgatewaysaver.PostgreSql.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Netgatewaysaver.PostgreSql.dll": {}
         }
       }
     }
@@ -2662,6 +2709,23 @@
         "microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512",
         "microsoft.extensions.logging.abstractions.nuspec",
         "useSharedDesignerContext.txt"
+      ]
+    },
+    "Npgsql/9.0.4": {
+      "sha512": "68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+      "type": "package",
+      "path": "npgsql/9.0.4",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net6.0/Npgsql.dll",
+        "lib/net6.0/Npgsql.xml",
+        "lib/net8.0/Npgsql.dll",
+        "lib/net8.0/Npgsql.xml",
+        "npgsql.9.0.4.nupkg.sha512",
+        "npgsql.nuspec",
+        "postgresql.png"
       ]
     },
     "PacketDotNet/1.4.8": {
@@ -3549,25 +3613,35 @@
         "tmds.dbus.protocol.nuspec"
       ]
     },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj",
       "msbuildProject": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj"
     },
-    "Netgatewaysaver.Platform.Linux/4.1.0-preview.8": {
+    "Netgatewaysaver.Noc/4.1.0-preview.72": {
+      "type": "project",
+      "path": "../Netgatewaysaver.Noc/Netgatewaysaver.Noc.csproj",
+      "msbuildProject": "../Netgatewaysaver.Noc/Netgatewaysaver.Noc.csproj"
+    },
+    "Netgatewaysaver.Platform.Linux/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Platform.Linux/Netgatewaysaver.Platform.Linux.csproj",
       "msbuildProject": "../Netgatewaysaver.Platform.Linux/Netgatewaysaver.Platform.Linux.csproj"
     },
-    "Netgatewaysaver.Platform.MacOS/4.1.0-preview.8": {
+    "Netgatewaysaver.Platform.MacOS/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Platform.MacOS/Netgatewaysaver.Platform.MacOS.csproj",
       "msbuildProject": "../Netgatewaysaver.Platform.MacOS/Netgatewaysaver.Platform.MacOS.csproj"
     },
-    "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+    "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj",
       "msbuildProject": "../Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj"
+    },
+    "Netgatewaysaver.PostgreSql/4.1.0-preview.72": {
+      "type": "project",
+      "path": "../Netgatewaysaver.PostgreSql/Netgatewaysaver.PostgreSql.csproj",
+      "msbuildProject": "../Netgatewaysaver.PostgreSql/Netgatewaysaver.PostgreSql.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -3575,10 +3649,11 @@
       "Avalonia >= 12.2.1",
       "Avalonia.Desktop >= 12.2.1",
       "Avalonia.Themes.Fluent >= 12.2.1",
-      "Netgatewaysaver.Core >= 4.1.0-preview.8",
-      "Netgatewaysaver.Platform.Linux >= 4.1.0-preview.8",
-      "Netgatewaysaver.Platform.MacOS >= 4.1.0-preview.8",
-      "Netgatewaysaver.Platform.Windows >= 4.1.0-preview.8"
+      "Netgatewaysaver.Core >= 4.1.0-preview.72",
+      "Netgatewaysaver.Noc >= 4.1.0-preview.72",
+      "Netgatewaysaver.Platform.Linux >= 4.1.0-preview.72",
+      "Netgatewaysaver.Platform.MacOS >= 4.1.0-preview.72",
+      "Netgatewaysaver.Platform.Windows >= 4.1.0-preview.72"
     ]
   },
   "packageFolders": {
@@ -3586,19 +3661,19 @@
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
-    "version": "4.1.0-preview.8",
+    "version": "4.1.0-preview.72",
     "restore": {
-      "projectUniqueName": "C:\\Netgatewaysaver\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
+      "projectUniqueName": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
       "projectName": "Netgatewaysaver.Desktop",
-      "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
+      "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Desktop\\Netgatewaysaver.Desktop.csproj",
       "packagesPath": "C:\\Users\\Esther Andrade\\.nuget\\packages\\",
-      "outputPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Desktop\\obj\\",
+      "outputPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Desktop\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Netgatewaysaver\\NuGet.Config",
+        "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\NuGet.Config",
         "C:\\Users\\Esther Andrade\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -3615,17 +3690,20 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj"
             },
-            "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Noc\\Netgatewaysaver.Noc.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Noc\\Netgatewaysaver.Noc.csproj"
             },
-            "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.MacOS\\Netgatewaysaver.Platform.MacOS.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.MacOS\\Netgatewaysaver.Platform.MacOS.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj"
             },
-            "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Windows\\Netgatewaysaver.Platform.Windows.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Windows\\Netgatewaysaver.Platform.Windows.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.MacOS\\Netgatewaysaver.Platform.MacOS.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.MacOS\\Netgatewaysaver.Platform.MacOS.csproj"
+            },
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Windows\\Netgatewaysaver.Platform.Windows.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Windows\\Netgatewaysaver.Platform.Windows.csproj"
             }
           }
         }

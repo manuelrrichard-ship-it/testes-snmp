@@ -8,11 +8,15 @@
         "resolved": "8.4.2",
         "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
       },
-      "runtime.android-arm.runtime.native.System.IO.Ports": {
+      "SSH.NET": {
         "type": "Direct",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "UZgnkCgwC7rxz9FIjJ2g5L37RhLUnl7l6fFzM0sdIhc24MhZsHxWbmEEXP7QxOyO+tuAGqP88omt93v8kRj2og=="
+        "requested": "[2026.0.1, )",
+        "resolved": "2026.0.1",
+        "contentHash": "74/nnq/n7EZLGLsUTt4aEE+/iet3B6ahi2iFfXgRXb6rNAvxsxLwbhLZ6lzITfAEB1vkmuAI3gXxOp2HcUMa2g==",
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
+        }
       },
       "BouncyCastle.Cryptography": {
         "type": "Transitive",
@@ -42,10 +46,23 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         }
       },
+      "Npgsql": {
+        "type": "Transitive",
+        "resolved": "9.0.4",
+        "contentHash": "68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        }
+      },
       "PacketDotNet": {
         "type": "Transitive",
         "resolved": "1.4.8",
         "contentHash": "j4C4QaJmaPCk0KXsIdsZqmBteKWj5znXBmfbPpu48rE5SW2xwXKVlRf7C3g7VM9aZqMHIQedApEuC71nNX5PaQ=="
+      },
+      "runtime.android-arm.runtime.native.System.IO.Ports": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "UZgnkCgwC7rxz9FIjJ2g5L37RhLUnl7l6fFzM0sdIhc24MhZsHxWbmEEXP7QxOyO+tuAGqP88omt93v8kRj2og=="
       },
       "runtime.android-arm64.runtime.native.System.IO.Ports": {
         "type": "Transitive",
@@ -153,15 +170,6 @@
           "PacketDotNet": "1.4.8"
         }
       },
-      "SSH.NET": {
-        "type": "Transitive",
-        "resolved": "2026.0.1",
-        "contentHash": "74/nnq/n7EZLGLsUTt4aEE+/iet3B6ahi2iFfXgRXb6rNAvxsxLwbhLZ6lzITfAEB1vkmuAI3gXxOp2HcUMa2g==",
-        "dependencies": {
-          "BouncyCastle.Cryptography": "2.7.0",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
-        }
-      },
       "System.IO.Ports": {
         "type": "Transitive",
         "resolved": "10.0.16",
@@ -169,6 +177,11 @@
         "dependencies": {
           "runtime.native.System.IO.Ports": "10.0.16"
         }
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw=="
       },
       "netgatewaysaver.core": {
         "type": "Project",
@@ -180,11 +193,26 @@
           "System.IO.Ports": "[10.0.16, )"
         }
       },
+      "netgatewaysaver.noc": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
+          "Netgatewaysaver.PostgreSql": "[4.1.0-preview.38, )"
+        }
+      },
       "netgatewaysaver.platform.windows": {
         "type": "Project",
         "dependencies": {
           "ManagedNativeWifi": "[3.1.0, )",
-          "Netgatewaysaver.Core": "[4.1.0-preview.8, )"
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
+          "System.Security.Cryptography.ProtectedData": "[10.0.16, )"
+        }
+      },
+      "netgatewaysaver.postgresql": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.38, )",
+          "Npgsql": "[9.0.4, )"
         }
       }
     }

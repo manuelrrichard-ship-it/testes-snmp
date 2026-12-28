@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {}
+    "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {}
   },
   "projects": {
-    "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
-      "version": "4.1.0-preview.8",
+    "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
+      "version": "4.1.0-preview.72",
       "restore": {
-        "projectUniqueName": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
+        "projectUniqueName": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
         "projectName": "Netgatewaysaver.Core",
-        "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
+        "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
         "packagesPath": "C:\\Users\\Esther Andrade\\.nuget\\packages\\",
-        "outputPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\obj\\",
+        "outputPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Netgatewaysaver\\NuGet.Config",
+          "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\NuGet.Config",
           "C:\\Users\\Esther Andrade\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"

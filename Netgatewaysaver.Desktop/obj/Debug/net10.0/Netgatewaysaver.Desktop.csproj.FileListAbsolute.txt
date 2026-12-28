@@ -1,0 +1,6 @@
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Netgatewaysaver.Desktop.csproj.AssemblyReference.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Avalonia\Resources.Inputs.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Avalonia\resources
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Netgatewaysaver.Desktop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Netgatewaysaver.Desktop.csproj.CoreCompileInputs.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Desktop\obj\Debug\net10.0\Netgatewaysaver.Desktop.sourcelink.json

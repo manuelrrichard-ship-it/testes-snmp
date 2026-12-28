@@ -30,6 +30,14 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         }
       },
+      "Npgsql": {
+        "type": "Transitive",
+        "resolved": "9.0.4",
+        "contentHash": "68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        }
+      },
       "PacketDotNet": {
         "type": "Transitive",
         "resolved": "1.4.8",
@@ -155,12 +163,30 @@
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         }
       },
+      "System.Diagnostics.EventLog": {
+        "type": "Transitive",
+        "resolved": "10.0.12",
+        "contentHash": "sOZM+VyRj1pg/ItlHsvrSbjws6oGqZveTzTNBGZ9ziwRDyKsOF3ub6vhvOdxotCIqtlnyHAIwP5sLNvgiZC+pQ=="
+      },
       "System.IO.Ports": {
         "type": "Transitive",
         "resolved": "10.0.16",
         "contentHash": "/c1uWGUTXY+WILQ9T3KdvVljITWZGnzdxPkediaZtYykDtg8wYvey4AHYGqDDx4D+7rD5IoiwssfwBz/8KsX8w==",
         "dependencies": {
           "runtime.native.System.IO.Ports": "10.0.16"
+        }
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "10.0.12",
+        "contentHash": "wO0W8VDMeRJZakRySOmemAnrBZMwEFRlbfBtATxUiLf2I3IhSRnCp1Vt157NWptdE4IJ7eftd5n8q9LtaKHFTQ=="
+      },
+      "System.ServiceProcess.ServiceController": {
+        "type": "Transitive",
+        "resolved": "10.0.12",
+        "contentHash": "sFV+RM/yPtshiCAEIuTm8Dt4F7VuKRbL50PnGC9nXHolk/jw+z3T8zx7axKTBC8mqtQU2ZmjsoPC9b1iwOilNQ==",
+        "dependencies": {
+          "System.Diagnostics.EventLog": "10.0.12"
         }
       },
       "netgatewaysaver.core": {
@@ -171,6 +197,28 @@
           "SSH.NET": "[2026.0.1, )",
           "SharpPcap": "[6.3.1, )",
           "System.IO.Ports": "[10.0.16, )"
+        }
+      },
+      "netgatewaysaver.noc": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.72, )",
+          "Netgatewaysaver.PostgreSql": "[4.1.0-preview.72, )"
+        }
+      },
+      "netgatewaysaver.postgresql": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Core": "[4.1.0-preview.72, )",
+          "Npgsql": "[9.0.4, )"
+        }
+      },
+      "netgatewaysaver.sonda": {
+        "type": "Project",
+        "dependencies": {
+          "Netgatewaysaver.Noc": "[4.1.0-preview.72, )",
+          "System.Security.Cryptography.ProtectedData": "[10.0.12, )",
+          "System.ServiceProcess.ServiceController": "[10.0.12, )"
         }
       }
     }

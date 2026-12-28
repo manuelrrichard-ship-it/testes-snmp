@@ -1,0 +1,16 @@
+using UIKit;
+using Foundation;
+using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+
+namespace Netgatewaysaver.Movel;
+
+[Register("AppDelegate")]
+public class AppDelegate:MauiUIApplicationDelegate
+{
+    protected override MauiApp CreateMauiApp()=>MauiProgram.CreateMauiApp();
+}
+internal static class Program
+{
+    private static void Main(string[] args)=>UIApplication.Main(args,null,typeof(AppDelegate));
+}

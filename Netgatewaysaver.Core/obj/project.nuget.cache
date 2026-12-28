@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "HuhX4sDk8FI=",
+  "dgSpecHash": "tX1WWfV0DB0=",
   "success": true,
-  "projectFilePath": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
+  "projectFilePath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",

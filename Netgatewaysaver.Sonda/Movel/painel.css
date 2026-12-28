@@ -1,0 +1,17 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font:16px/1.45 system-ui,sans-serif;color:#edf6ff;background:#080B0A;color-scheme:dark}
+body{margin:0}main,header{max-width:44rem;margin:auto;padding:1.25rem}
+header,.contagem,article>div{display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+header{border-bottom:1px solid #1c3f5c;color:#79e4ff}h1{font-size:1.75rem;margin:.5rem 0}
+p,small{color:#b6cbdd}label{display:block;margin:1rem 0 .5rem}
+button,input{font:inherit;border-radius:.65rem;border:1px solid #275375;min-height:44px}
+button{padding:.6rem 1rem;background:#0c304c;font-weight:600;cursor:pointer}
+button:active,#abrir{background:#69def0;color:#080B0A}
+input[type=password],#abrir{width:100%;margin:0 0 1rem;padding:.8rem}
+input[type=password]{background:#0b2439}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle;accent-color:#5de4fa}
+article{border:1px solid #20405a;background:#0b2337;padding:1rem;border-radius:1rem;margin:.85rem 0}
+article span{font-weight:650;color:#ffd48f}article.ok span{color:#55e1c1}article.critico span,#status{color:#ff9990}
+article strong{font-size:1.35rem;display:block;margin:.6rem 0}article span{flex-shrink:0}
+#lista,h1,p,b{overflow-wrap:anywhere}
+canvas{width:100%;height:auto;background:#0c2335;border-radius:12px;margin:.7rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem}

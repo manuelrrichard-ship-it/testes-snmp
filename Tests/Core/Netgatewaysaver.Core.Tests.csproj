@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <Version>4.1.0-preview.72</Version>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -7,6 +8,9 @@
     <AssemblyName>Netgatewaysaver.Core.Tests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../CofreTemporario.cs" Link="CofreTemporario.cs" />
     <ProjectReference Include="../../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj" />
   </ItemGroup>
+<ItemGroup><ProjectReference Include="../../Netgatewaysaver.Noc/Netgatewaysaver.Noc.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../Netgatewaysaver.Sonda/Netgatewaysaver.Sonda.csproj" /></ItemGroup>
 </Project>

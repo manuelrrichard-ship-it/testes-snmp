@@ -1271,7 +1271,7 @@
           }
         }
       },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
@@ -2076,7 +2076,7 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj",
       "msbuildProject": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj"
@@ -2084,7 +2084,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Netgatewaysaver.Core >= 4.1.0-preview.8"
+      "Netgatewaysaver.Core >= 4.1.0-preview.72"
     ]
   },
   "packageFolders": {
@@ -2092,19 +2092,19 @@
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
-    "version": "4.1.0-preview.8",
+    "version": "4.1.0-preview.72",
     "restore": {
-      "projectUniqueName": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj",
+      "projectUniqueName": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj",
       "projectName": "Netgatewaysaver.Platform.Linux",
-      "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj",
+      "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Linux\\Netgatewaysaver.Platform.Linux.csproj",
       "packagesPath": "C:\\Users\\Esther Andrade\\.nuget\\packages\\",
-      "outputPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Platform.Linux\\obj\\",
+      "outputPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Platform.Linux\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Netgatewaysaver\\NuGet.Config",
+        "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\NuGet.Config",
         "C:\\Users\\Esther Andrade\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -2121,8 +2121,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj"
             }
           }
         }

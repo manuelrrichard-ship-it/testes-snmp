@@ -7,13 +7,13 @@ public sealed record MplsLsrInfo(
     IReadOnlyList<MplsOutSegment> OutSegments);
 
 public sealed record MplsInSegment(
-    uint Index,
+    string Index,
     string Label,
     string Interface,
-    uint XcIndex);
+    string XcIndex);
 
 public sealed record MplsOutSegment(
-    uint Index,
+    string Index,
     string Label,
     string NextHop,
-    string Interface);
+    string Interface, string XcIndex);

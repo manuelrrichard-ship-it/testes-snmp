@@ -11,3 +11,17 @@ C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgateway
 C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\refint\Netgatewaysaver.Platform.Windows.dll
 C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.pdb
 C:\Netgatewaysaver\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\ref\Netgatewaysaver.Platform.Windows.dll
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.deps.json
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.dll
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Platform.Windows.pdb
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Core.dll
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\bin\Debug\net10.0\Netgatewaysaver.Core.pdb
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.csproj.AssemblyReference.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.csproj.CoreCompileInputs.cache
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.sourcelink.json
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatew.B52EC35F.Up2Date
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.dll
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\refint\Netgatewaysaver.Platform.Windows.dll
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\Netgatewaysaver.Platform.Windows.pdb
+C:\Users\Esther Andrade\OneDrive\Documentos\GitHub\testes-snmp\Netgatewaysaver.Platform.Windows\obj\Debug\net10.0\ref\Netgatewaysaver.Platform.Windows.dll

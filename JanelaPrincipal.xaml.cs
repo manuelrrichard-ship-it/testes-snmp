@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
+using System.Windows.Controls.Primitives;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -30,8 +32,74 @@ public partial class JanelaPrincipal : Window
         _vm.ConfirmSshHostKey = ConfirmarNovaChaveSsh;
 
         SourceInitialized += (_, _) => UseDarkTitleBar();
-        Loaded += (_, _) => _vm.Iniciar();
-        Closing += (_, _) => _vm.Parar();
+        Loaded += async (_, _) => await IniciarCentral();
+        Closing += async (_, evento) =>
+        {
+            if (_encerrada) return;
+            evento.Cancel = true;
+            if (_fim.IsCancellationRequested) return;
+            _fim.Cancel();
+            IsEnabled = false;
+            EstadoNoc.Text = "Encerrando as coletas…";
+            await Task.Yield();
+            try
+            {
+                _vm.Parar();
+                if (_abertura != null) await _abertura;
+                try { if (_central != null) await _central.DisposeAsync(); }
+                finally { if (_dados != null) await _dados.DisposeAsync(); }
+            }
+            catch (Exception ex) { Trace.TraceError("Falha ao encerrar o NOC. {0}", ex.GetType().Name); }
+            finally
+            {
+                SessaoAplicacao.Encerrar();
+                _encerrada = true;
+                Close();
+            }
+        };
+    }
+
+
+    private bool _encerrada;
+    private Task? _abertura;
+    private readonly CancellationTokenSource _fim = new();
+    private Noc.DadosNoc? _dados;
+    private Noc.CentralNoc? _central;
+    private Task IniciarCentral()
+    {
+        if (_central != null || _fim.IsCancellationRequested) return Task.CompletedTask;
+        if (_abertura is { IsCompleted: false }) return _abertura;
+        return _abertura = AbrirCentralAsync();
+    }
+    private async Task AbrirCentralAsync()
+    {
+        try
+        {
+            if (_dados is null)
+            {
+                EstadoNoc.Text = "Abrindo o cadastro…";
+                var dados = await Noc.DadosNoc.AbrirAsync(_fim.Token);
+                if (_fim.IsCancellationRequested) { await dados.DisposeAsync(); return; }
+                _dados = dados;
+                _vm.Iniciar(dados);
+            }
+            if (_usuarioAtual.Cargo is not (CargoUsuario.Noc or CargoUsuario.AdministradorDeRedes))
+            {
+                EstadoNoc.Text = "Mapa restrito ao NOC e à administração de redes.";
+                return;
+            }
+            var servico = await Noc.CentralNoc.IniciarAsync(_dados, _vm.MonitorDaRede);
+            if (_fim.IsCancellationRequested) { await servico.DisposeAsync(); return; }
+            _central = servico;
+            EstadoNoc.Text = _dados.Aviso ?? $"{_dados.Origem} · {_dados.Equipamentos.Count} equipamentos na abertura";
+        }
+        catch (Exception ex) { EstadoNoc.Text = Noc.DadosNoc.ExplicarFalha(ex); }
+    }
+    private async void AbrirNoc(object sender, RoutedEventArgs e)
+    {
+        await IniciarCentral();
+        try { _central?.Abrir(); }
+        catch { EstadoNoc.Text = "Verifique a sessão e o navegador padrão."; }
     }
 
     private bool ConfirmarNovaChaveSsh(string mensagem)
@@ -73,12 +141,12 @@ public partial class JanelaPrincipal : Window
         if (_vm.SelectedFrame is not null) _vm.AbrirQuadroSelecionadoCommand.Execute(null);
     }
 
-    private void OnDeviceSave(object sender, RoutedEventArgs e)
+    private async void OnDeviceSave(object sender, RoutedEventArgs e)
     {
 
         try
         {
-            if (_vm.SaveDevice(CommunityInput.Password, SnmpV3UserInput.Text,
+            if (await _vm.SaveDeviceAsync(CommunityInput.Password, SnmpV3UserInput.Text,
                 SnmpV3AuthInput.Password, SnmpV3PrivacyInput.Password))
             {
                 CommunityInput.Clear();
@@ -236,7 +304,7 @@ public partial class JanelaPrincipal : Window
             if (path is null) return;
 
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true, Verb = "runas" });
-            Application.Current.Shutdown();
+            Close();
         }
         catch (System.ComponentModel.Win32Exception)
         {
@@ -264,7 +332,6 @@ public partial class JanelaPrincipal : Window
     {
         SessaoAplicacao.Encerrar();
         Close();
-        Application.Current.Shutdown();
     }
 
     private void OnUsuarios(object sender, RoutedEventArgs e)

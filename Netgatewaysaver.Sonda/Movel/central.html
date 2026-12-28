@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operação · Netgatewaysaver</title><link rel="stylesheet" href="/painel.css">
+<script defer src="/central.js"></script>
+<header><strong>Netgatewaysaver</strong><button id="sair" hidden>Fechar painel</button></header>
+<main><h1>Central de operação</h1>
+<form id="login"><label for="token">Chave da API, token de acesso federado ou Windows</label>
+<input type="password" id="token" autocomplete="off" maxlength="8185" placeholder="Deixe vazio para usar o Windows">
+<button>Entrar</button> <button type="button" id="federar" hidden>Entrar com identidade corporativa</button></form>
+<p role="status" id="aviso"></p><section id="area" hidden>
+<nav><button id="nos">Nós</button> <button id="sondas">Sondas</button> <button id="incidentes">Incidentes</button> <button id="auditoria">Auditoria</button></nav>
+<h2 id="titulo"></h2><div id="itens"></div></section></main></html>

@@ -1,3 +1,65 @@
+## 4.1.0-preview.41 — sondas e impacto de rede
+
+- Sonda autônoma com 21 tipos de medição, descoberta local, dependências, reserva por POP e publicação no PostgreSQL.
+- Seletor de plano na inicialização do Windows, tarefa de logon opcional e modelo para systemd.
+- Painel de sondas com editor visual, filtros, modo TV, CSV, SLA observado e previsão de limite. Relatórios diários em PDF e JSON.
+- Simulação de corte, relações de risco físico, clientes impactados e alternativas com verificação de capacidade.
+- Incidentes de perda de contato e recuperação. Integrações opcionais com Telegram, webhook, Syslog e traps.
+- Painel HTTPS de leitura para celular, acesso por POP e migração 008. Veja o guia da etapa 41.
+
+## 4.1.0-preview.40 — histórico de fluxos no NOC
+
+- Série por minuto em PostgreSQL ou JSON com períodos de 1, 6 e 24 horas. O volume inclui todos os registros processados, mesmo quando a lista de conversas recentes está cheia.
+- Painel com volumes por protocolo, IPv6, amostragem, filtro por exportador e diagnóstico da recepção e do armazenamento.
+- Consultas autenticadas em `/api/v1/fluxos` e `/api/v1/fluxos/historico`. Rota antiga preservada.
+- Leitura de sFlow IPv6 com VLAN e extensões comuns. Modelos NetFlow v9 e IPFIX passam a ser instalados somente após a validação do datagrama.
+- Parâmetros opcionais de fluxo no iniciador Windows, migração 007 e espera pela gravação ao fechar a janela.
+
+## 4.1.0-preview.39 — cadastro PostgreSQL e consultas locais
+
+- Inventário protegido e mapa com pontos, enlaces e sensores em uma revisão compartilhada no PostgreSQL. Importação explícita, validação de dependências e rejeição de gravações obsoletas.
+- Iniciador para Windows com Docker Desktop, backup do cadastro, conta ngs_app e configuração de processo.
+- Seis consultas GET em /api/v1 no serviço local do NOC. O painel e o Desktop usam os mesmos repositórios.
+- Corrigidos parâmetro de pesquisa de incidente por evento, ordem do histórico nos gráficos, projeto WPF e posição do teste óptico no executor Core.
+- Dependências travadas atualizadas e testes de integração PostgreSQL 17 com sessão HTTP e medição TCP em loopback.
+
+## 4.1.0-preview.30 — topologia de transporte óptico por camada
+
+- Criados modelos normalizados para OTSn, OMSn, OCh, OTUk e ODUk, com vínculo hierárquico, equipamento de origem, interface, canal, frequência central, largura e capacidade.
+- Criado validador de topologia para detectar IDs duplicados, referências superiores ausentes, hierarquia incompatível, ciclos, timestamps fora de UTC e valores físicos não finitos ou não positivos.
+- Adicionado modelo de enlace óptico entre entidades, com validação de extremidades, distância e atenuação. Relações entre equipamentos são representadas como enlaces, não como parentesco hierárquico.
+- Acrescentados testes Core para cadeia completa OTSn→OMSn→OCh→OTUk→ODUk e rejeição de ciclos, camadas inválidas e frequência não finita.
+- O modelo é independente de fabricante; OIDs, nomes de MIB e comandos proprietários permanecem responsabilidade dos adaptadores. Não declara compatibilidade homologada com equipamentos.
+- Persistência continua em JSON; nenhum banco de dados foi introduzido.
+- Build e testes runtime não executados neste ambiente por ausência do SDK .NET.
+
+## 4.1.0-preview.29 — integridade temporal da coleta de interfaces
+
+- Corrigido o calculador de taxa SNMP: amostras com timestamp igual ou anterior ao baseline são descartadas sem substituir a amostra mais recente.
+- Amostras atrasadas geram aviso operacional limitado pela fila existente; não alteram o estado usado no próximo delta.
+- Intervalos acima do limite continuam descartando o delta, mas avançam o baseline para permitir retomada da medição sem produzir uma taxa artificial.
+- Adicionado teste de regressão que injeta amostra repetida, amostra atrasada e uma coleta posterior; valida que o cálculo permanece baseado na coleta cronologicamente mais recente.
+- Atualizada a versão dos projetos para `4.1.0-preview.29`.
+- Validação estática do patch e estrutura do pacote; build e testes runtime não executados por ausência do SDK .NET neste ambiente.
+
+## 4.1.0-preview.20 — eventos e Syslog
+
+- Parser Syslog RFC 5424 com structured data e RFC 3164 legado, sem inventar timezone/ano para timestamps legados.
+- Modelo normalizado de eventos e regras por severidade, facilidade, hostname e conteúdo.
+- Receptor UDP com fila limitada, processamento desacoplado e contadores de descarte/erro.
+- Repositório JSON de eventos com deduplicação por ID, consulta temporal e gravação atômica.
+- Cinco novos testes Core registrados; execução runtime depende do SDK .NET 10 no ambiente de validação.
+- Limitações documentadas: UDP não autenticado, ausência de TLS/TCP, SNMP Traps, correlação completa e tela operacional nesta etapa.
+
+## 4.1.0-preview.19
+
+- Catálogo inicial com 35 definições de sensores de monitoramento.
+- Avaliador de limites por canal com estados saudável, aviso, crítico e sem dados.
+- Histórico JSON de amostras com gravação atômica, deduplicação e consulta temporal limitada.
+- Agendador com concorrência limitada, prevenção de execução sobreposta e backoff exponencial.
+- Mantida a arquitetura independente de fabricante e a marcação explícita de dados simulados.
+- Build e execução de testes ainda dependem de validação no ambiente .NET 10.
+
 
 ## 4.1.0-preview.17
 
@@ -6,6 +68,17 @@
 - Adicionados testes para cursor inválido, duplicidade de página e atualização obsoleta.
 - Adicionado workflow de CI e baseline de gates de release/produção.
 - Não houve declaração de build/teste aprovados: execução requer SDK .NET 10.0.405.
+
+## 4.1.0-preview.18
+
+- Criados contratos normalizados para interfaces, métricas, rotas IPv4/IPv6, canais DWDM e alarmes.
+- Separadas interfaces de capacidade por domínio: interfaces, métricas, roteamento, óptica e alarmes.
+- Criado executor de coletas multifabricante com seleção por identidade, limite global de concorrência, timeout e cancelamento.
+- Criado adaptador simulado multifabricante para desenvolvimento e testes sem equipamentos físicos.
+- Dados simulados identificam explicitamente sua origem e carregam aviso para impedir confusão com telemetria operacional.
+- Adicionados dois testes ao harness Core para normalização e execução do adaptador simulado.
+- JSON permanece como persistência atual; nenhum banco SQL foi introduzido.
+- Build e execução dos testes ainda dependem do SDK .NET 10.0.405, ausente neste ambiente.
 
 # Changelog v4
 
@@ -217,3 +290,88 @@
 - Adaptador SNMPv3 genérico experimental para descoberta básica MIB-II.
 - Testes Core adicionais e documentação da etapa 15.
 - Limite conhecido: UI ainda não conectada; JSON local não é persistência multiusuário; adaptadores concretos por fabricante ainda precisam ser desenvolvidos e homologados.
+
+## 4.1.0-preview.21
+- Adicionado motor inicial de incidentes com correlação de eventos Syslog, severidade progressiva, histórico de auditoria e ciclo de vida controlado.
+- Adicionado repositório JSON de incidentes com gravação atômica e controle otimista de versão.
+- Adicionados dois casos de teste ao harness Core; testes ainda dependem de execução no ambiente .NET.
+
+
+## 4.1.0-preview.22
+- Adicionado modelo normalizado de notificações SNMP v1/v2c/v3, com origem, versão, OID, varbinds e indicação de confirmação.
+- Adicionada validação estrita de OIDs, endereço de origem, versão, quantidade de varbinds e limites de campos.
+- Adicionada conversão de notificações SNMP para o pipeline existente de eventos e incidentes, preservando a indicação de dados simulados.
+- Adicionado contrato de processamento para desacoplar o transporte UDP/TLS do pipeline de incidentes.
+- Adicionados dois casos de teste ao harness Core; ainda não executados neste ambiente.
+- Limitação: esta etapa implementa normalização e integração do pipeline, não um decoder BER de pacotes nem um listener SNMP UDP/TLS pronto para produção.
+
+
+## 4.1.0-preview.23
+- Corrigida a classificação SNMP `warmStart` (`1.3.6.1.6.3.1.1.5.2`): aviso, não falha crítica; `linkDown` permanece crítico.
+- Removido do modelo de domínio o campo de comunidade/contexto, evitando que credenciais ou metadados de segurança sejam carregados para o pipeline de incidentes e histórico.
+- Adicionado receptor UDP com limite configurável de datagrama, filtro opcional de IP de origem, cancelamento cooperativo e contadores de recebimento, rejeição e processamento.
+- Adicionado contrato isolado para interpretação BER; o decoder BER ainda não está implementado e o receptor não deve ser habilitado em produção até essa implementação e homologação.
+- Adicionada política inicial de reporte de vulnerabilidades, CI para o harness Core e atualização automatizada de dependências NuGet/GitHub Actions.
+- Adicionado teste para impedir regressão na severidade de `warmStart`.
+- Testes registrados no harness, mas não executados neste ambiente por ausência do SDK .NET.
+
+
+## 4.1.0-preview.24
+
+- Implementado interpretador BER limitado para notificações SNMPv1 Trap e SNMPv2c Trap.
+- Validação de versão, comunidade autorizada, estrutura PDU, OIDs obrigatórios de Trap v2c, varbinds, comprimentos canônicos e limites de tipos numéricos.
+- A comunidade é usada somente para validação em memória e não é copiada para o modelo de evento.
+- O interpretador rejeita SNMPv3, InformRequest e PDUs que não sejam Trap; não há suporte a confirmação Inform nesta versão.
+- O receptor UDP contabiliza falhas de interpretação e comunidades não autorizadas sem encerrar o loop de processamento.
+- Incluídos vetores fixos de teste para Trap v1 e v2c, comunidade inválida e datagrama truncado.
+- Adicionada documentação técnica com limites operacionais, riscos de SNMPv1/v2c e referências RFC.
+- Atualizadas GitHub Actions para runtimes Node.js 24: CodeQL Action v4, checkout v5 e setup-dotnet v5.
+- Limitação de validação: testes registrados, mas não executados neste ambiente por ausência do SDK .NET.
+
+## 4.1.0-preview.25
+
+- Adicionado receptor Syslog TCP/TLS com allowlist de origem, enquadramento RFC 6587 octet-counting, limites de quadro, fila limitada, cancelamento e métricas.
+- Adicionado canal de notificação webhook HTTPS com allowlist de hostname, timeout e redirecionamentos desabilitados.
+- Adicionado orquestrador de descoberta com concorrência e timeout limitados, mais adaptador simulado.
+- Adicionado serviço de resumo operacional NOC baseado em incidentes persistidos.
+- Adicionados quatro testes ao harness Core e revisão técnica com escopo e limitações.
+- SNMP Inform ACK e receptor SNMPv3 USM permanecem explicitamente pendentes; não são declarados como implementados.
+
+## 4.1.0-preview.26
+
+- Syslog TCP/TLS: limite de conexões por origem, timeout de inatividade e tratamento de quadros RFC 6587 inválidos.
+- Webhook HTTPS: validação DNS/IP no momento da conexão para reduzir risco de SSRF e DNS rebinding; redes privadas bloqueadas por padrão.
+- Notificações: fila JSON persistente com deduplicação, reserva de entrega, backoff exponencial com jitter e estado de falha permanente.
+- Novo despachante assíncrono baseado no contrato `ICanalDeNotificacao`.
+- Revisão técnica e limitações documentadas em `REVISAO_TECNICA_PREVIEW26.md`.
+
+- Descoberta: novo adaptador SNMPv3 authPriv para leitura de sysDescr, sysObjectID, sysName e sysUpTime em alvos explícitos; falhas por alvo não interrompem o lote.
+
+
+## 4.1.0-preview.27
+
+- Implementa interpretação de SNMPv2c InformRequest e geração de Response ACK com Request-ID e varbinds preservados.
+- O ACK é transmitido somente após o processamento bem-sucedido da notificação.
+- Mantém Trap sem resposta protocolar.
+- Adiciona testes de estrutura e semântica do Inform/ACK e revisão técnica das limitações SNMPv3.
+
+## 4.1.0-preview.28
+
+- Webhooks HTTPS passam a exigir assinatura HMAC-SHA-256 com timestamp, Event ID e identificador de chave.
+- Adicionado canal SMTP com STARTTLS obrigatório, validação de certificado, autenticação após TLS, buffers temporários de credenciais zerados e limites de entrada.
+- Adicionado roteamento de notificações por origem, severidade e equipe, com fan-out e propagação de falhas parciais para retentativa.
+- Fila JSON recebe liberação de reserva interrompida, arquivamento terminal atômico, restauração idempotente de arquivo e serviço periódico de retenção iniciado automaticamente pelo desktop.
+- Catálogo de PEN/sysObjectID ampliado com raízes IANA de Cisco, Huawei, ZTE, Datacom (3709), Juniper, MikroTik, Nokia e Alcatel-Lucent Enterprise.
+- Descoberta SNMPv3 passa a consultar IF-MIB (ifXTable) e LLDP-MIB, com limites de coleta e avisos de dados ausentes.
+- Calculador de taxa de interface por delta com Counter64, wrap Counter32, detecção de reset e qualidade baseada na velocidade nominal.
+- Receptor SNMPv3 authPriv Trap/Inform integrado ao receptor UDP multiversão, com USM, SHA-2, AES-128, Engine ID, boots/time, timeliness e ACK SNMPv3 para Inform.
+- Engine ID/boots local persistidos em JSON com formato administrativo RFC 3411, PEN da organização e lock exclusivo por instância; adicionada sincronização autenticada de engine time para perfis Trap. O receptor deve ser descartado para liberar o lock.
+- Fábrica de composição do receptor SNMPv1/v2c/v3.
+- IDs de notificação SNMPv1/v2c por datagrama e SNMPv3 por identidade semântica; deduplicação global de Event ID no motor de incidentes.
+- Receptor UDP SNMP exige allowlist explícita de origens e aplica token bucket por origem com cardinalidade limitada.
+- Receptor Syslog TCP/TLS recebe timeout de inatividade, limite de conexões por origem, enquadramento LF e mTLS opcional com validação de certificado.
+- Painel desktop apresenta resumo de incidentes do repositório JSON local e atualiza a cada dez segundos.
+- Repositório de incidentes usa cache invalidado por tamanho/mtime, índices por ID/evento/chave ativa e bloqueio interprocesso; resumo NOC reutiliza agregação até o JSON mudar.
+- Caminhos padrão de dados centralizados em `CaminhosDeDadosDaPlataforma` sob LocalApplicationData.
+- Incluídos plano de interoperabilidade SNMP e revisão técnica com limitações e referências.
+- 90 verificações registradas no harness, incluindo Trap authPriv com SHA-256/384/512; execução não realizada nesta máquina por ausência do SDK .NET.

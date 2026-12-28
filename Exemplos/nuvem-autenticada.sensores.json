@@ -1,0 +1,30 @@
+[
+  {
+    "id": "azure.vm.cpu",
+    "tipo": "azure.oauth",
+    "alvo": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/grupo-exemplo/providers/Microsoft.Compute/virtualMachines/vm-exemplo",
+    "campo": "Percentage CPU|Average",
+    "segredo": "NGS_CRED_AZURE",
+    "unidade": "%",
+    "max": 90
+  },
+  {
+    "id": "gcp.vm.cpu",
+    "tipo": "google.oauth",
+    "alvo": "projeto-exemplo",
+    "campo": "metric.type = \"compute.googleapis.com/instance/cpu/utilization\" AND resource.labels.instance_id = \"0000000000000000000\"",
+    "segredo": "NGS_CRED_GCP",
+    "unidade": "%",
+    "fator": 100,
+    "max": 90
+  },
+  {
+    "id": "aws.ec2.cpu",
+    "tipo": "aws.cloudwatch",
+    "alvo": "sa-east-1",
+    "campo": "AWS/EC2|CPUUtilization|Average|300|InstanceId=i-00000000000000000",
+    "segredo": "NGS_CRED_AWS",
+    "unidade": "%",
+    "max": 90
+  }
+]

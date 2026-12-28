@@ -1,7 +1,7 @@
 {
   "version": 4,
   "targets": {
-    "net10.0-windows": {
+    "net10.0": {
       "BouncyCastle.Cryptography/2.7.0": {
         "type": "package",
         "compile": {
@@ -41,19 +41,6 @@
         "runtime": {
           "lib/net8.0/SharpSnmpLib.dll": {
             "related": ".pdb;.xml"
-          }
-        }
-      },
-      "ManagedNativeWifi/3.1.0": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/ManagedNativeWifi.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/ManagedNativeWifi.dll": {
-            "related": ".xml"
           }
         }
       },
@@ -1284,42 +1271,7 @@
           }
         }
       },
-      "System.Security.Cryptography.ProtectedData/10.0.16": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/System.Security.Cryptography.ProtectedData.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/System.Security.Cryptography.ProtectedData.dll": {
-            "related": ".xml"
-          }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
-        }
-      },
-      "Netgatewaysaver/4.1.0-preview.8": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "CommunityToolkit.Mvvm": "8.4.2",
-          "Netgatewaysaver.Core": "4.1.0-preview.8",
-          "Netgatewaysaver.Platform.Windows": "4.1.0-preview.8",
-          "runtime.android-arm.runtime.native.System.IO.Ports": "10.0.16"
-        },
-        "compile": {
-          "bin/placeholder/Netgatewaysaver.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Netgatewaysaver.dll": {}
-        },
-        "frameworkReferences": [
-          "Microsoft.WindowsDesktop.App.WPF"
-        ]
-      },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
@@ -1334,21 +1286,6 @@
         },
         "runtime": {
           "bin/placeholder/Netgatewaysaver.Core.dll": {}
-        }
-      },
-      "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "ManagedNativeWifi": "3.1.0",
-          "Netgatewaysaver.Core": "4.1.0-preview.8",
-          "System.Security.Cryptography.ProtectedData": "10.0.16"
-        },
-        "compile": {
-          "bin/placeholder/Netgatewaysaver.Platform.Windows.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Netgatewaysaver.Platform.Windows.dll": {}
         }
       }
     }
@@ -1430,22 +1367,6 @@
         "lib/net8.0/SharpSnmpLib.pdb",
         "lib/net8.0/SharpSnmpLib.xml",
         "readme.md"
-      ]
-    },
-    "ManagedNativeWifi/3.1.0": {
-      "sha512": "CbjX9ZPzOHim6BM0YUz7fiSi7JlQbhb0UiOxOvyTgXAt0OGQICrQr0d3qM2JNYLsDw8LD+JHmutQzjjj2QJ1ww==",
-      "type": "package",
-      "path": "managednativewifi/3.1.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "README.md",
-        "lib/net8.0/ManagedNativeWifi.dll",
-        "lib/net8.0/ManagedNativeWifi.xml",
-        "lib/netstandard2.0/ManagedNativeWifi.dll",
-        "lib/netstandard2.0/ManagedNativeWifi.xml",
-        "managednativewifi.3.1.0.nupkg.sha512",
-        "managednativewifi.nuspec"
       ]
     },
     "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
@@ -2155,60 +2076,15 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "System.Security.Cryptography.ProtectedData/10.0.16": {
-      "sha512": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw==",
-      "type": "package",
-      "path": "system.security.cryptography.protecteddata/10.0.16",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "Icon.png",
-        "PACKAGE.md",
-        "THIRD-PARTY-NOTICES.TXT",
-        "buildTransitive/net461/System.Security.Cryptography.ProtectedData.targets",
-        "buildTransitive/net462/_._",
-        "buildTransitive/net8.0/_._",
-        "buildTransitive/netcoreapp2.0/System.Security.Cryptography.ProtectedData.targets",
-        "lib/MonoAndroid10/_._",
-        "lib/MonoTouch10/_._",
-        "lib/net10.0/System.Security.Cryptography.ProtectedData.dll",
-        "lib/net10.0/System.Security.Cryptography.ProtectedData.xml",
-        "lib/net462/System.Security.Cryptography.ProtectedData.dll",
-        "lib/net462/System.Security.Cryptography.ProtectedData.xml",
-        "lib/net8.0/System.Security.Cryptography.ProtectedData.dll",
-        "lib/net8.0/System.Security.Cryptography.ProtectedData.xml",
-        "lib/net9.0/System.Security.Cryptography.ProtectedData.dll",
-        "lib/net9.0/System.Security.Cryptography.ProtectedData.xml",
-        "lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll",
-        "lib/netstandard2.0/System.Security.Cryptography.ProtectedData.xml",
-        "lib/xamarinios10/_._",
-        "lib/xamarinmac20/_._",
-        "lib/xamarintvos10/_._",
-        "lib/xamarinwatchos10/_._",
-        "system.security.cryptography.protecteddata.10.0.16.nupkg.sha512",
-        "system.security.cryptography.protecteddata.nuspec",
-        "useSharedDesignerContext.txt"
-      ]
-    },
-    "Netgatewaysaver/4.1.0-preview.8": {
-      "type": "project",
-      "path": "../Netgatewaysaver.csproj",
-      "msbuildProject": "../Netgatewaysaver.csproj"
-    },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "path": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj",
       "msbuildProject": "../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj"
-    },
-    "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
-      "type": "project",
-      "path": "../Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj",
-      "msbuildProject": "../Netgatewaysaver.Platform.Windows/Netgatewaysaver.Platform.Windows.csproj"
     }
   },
   "projectFileDependencyGroups": {
-    "net10.0-windows": [
-      "Netgatewaysaver >= 4.1.0-preview.8"
+    "net10.0": [
+      "Netgatewaysaver.Core >= 4.1.0-preview.72"
     ]
   },
   "packageFolders": {
@@ -2216,37 +2092,37 @@
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
-    "version": "1.0.0",
+    "version": "4.1.0-preview.72",
     "restore": {
-      "projectUniqueName": "C:\\Netgatewaysaver\\Tests\\Netgatewaysaver.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Tests\\Netgatewaysaver.Tests.csproj",
       "projectName": "Netgatewaysaver.Tests",
-      "projectPath": "C:\\Netgatewaysaver\\Tests\\Netgatewaysaver.Tests.csproj",
+      "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Tests\\Netgatewaysaver.Tests.csproj",
       "packagesPath": "C:\\Users\\Esther Andrade\\.nuget\\packages\\",
-      "outputPath": "C:\\Netgatewaysaver\\Tests\\obj\\",
+      "outputPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Tests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Netgatewaysaver\\NuGet.Config",
+        "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\NuGet.Config",
         "C:\\Users\\Esther Andrade\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
-        "net10.0-windows"
+        "net10.0"
       ],
       "sources": {
         "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
-        "net10.0-windows": {
-          "framework": "net10.0-windows7.0",
-          "targetAlias": "net10.0-windows",
+        "net10.0": {
+          "framework": "net10.0",
+          "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Netgatewaysaver\\Netgatewaysaver.csproj": {
-              "projectPath": "C:\\Netgatewaysaver\\Netgatewaysaver.csproj"
+            "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj": {
+              "projectPath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Netgatewaysaver.Core\\Netgatewaysaver.Core.csproj"
             }
           }
         }
@@ -2273,9 +2149,9 @@
       "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
-      "net10.0-windows": {
-        "framework": "net10.0-windows7.0",
-        "targetAlias": "net10.0-windows",
+      "net10.0": {
+        "framework": "net10.0",
+        "targetAlias": "net10.0",
         "imports": [
           "net461",
           "net462",

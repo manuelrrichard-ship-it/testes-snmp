@@ -6,9 +6,9 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Netgatewaysaver.Platform.Linux/4.1.0-preview.8": {
+      "Netgatewaysaver.Platform.Linux/4.1.0-preview.30": {
         "dependencies": {
-          "Netgatewaysaver.Core": "4.1.0-preview.8"
+          "Netgatewaysaver.Core": "4.1.0-preview.30"
         },
         "runtime": {
           "Netgatewaysaver.Platform.Linux.dll": {}
@@ -277,7 +277,7 @@
           }
         }
       },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.30": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
           "Lextm.SharpSnmpLib": "12.5.9",
@@ -295,7 +295,7 @@
     }
   },
   "libraries": {
-    "Netgatewaysaver.Platform.Linux/4.1.0-preview.8": {
+    "Netgatewaysaver.Platform.Linux/4.1.0-preview.30": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -482,7 +482,7 @@
       "path": "system.io.ports/10.0.16",
       "hashPath": "system.io.ports.10.0.16.nupkg.sha512"
     },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.30": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -1,14 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "diW1zY6VUT4=",
+  "dgSpecHash": "ssPU+VIyGs8=",
   "success": true,
-  "projectFilePath": "C:\\Netgatewaysaver\\Tests\\Core\\Netgatewaysaver.Core.Tests.csproj",
+  "projectFilePath": "C:\\Users\\Esther Andrade\\OneDrive\\Documentos\\GitHub\\testes-snmp\\Tests\\Core\\Netgatewaysaver.Core.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\lextm.sharpsnmplib\\12.5.9\\lextm.sharpsnmplib.12.5.9.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\npgsql\\9.0.4\\npgsql.9.0.4.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\packetdotnet\\1.4.8\\packetdotnet.1.4.8.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm.runtime.native.system.io.ports.10.0.16.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.android-arm64.runtime.native.system.io.ports\\10.0.16\\runtime.android-arm64.runtime.native.system.io.ports.10.0.16.nupkg.sha512",
@@ -29,7 +30,10 @@
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\runtime.osx-x64.runtime.native.system.io.ports\\10.0.16\\runtime.osx-x64.runtime.native.system.io.ports.10.0.16.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\sharppcap\\6.3.1\\sharppcap.6.3.1.nupkg.sha512",
     "C:\\Users\\Esther Andrade\\.nuget\\packages\\ssh.net\\2026.0.1\\ssh.net.2026.0.1.nupkg.sha512",
-    "C:\\Users\\Esther Andrade\\.nuget\\packages\\system.io.ports\\10.0.16\\system.io.ports.10.0.16.nupkg.sha512"
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.12\\system.diagnostics.eventlog.10.0.12.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\system.io.ports\\10.0.16\\system.io.ports.10.0.16.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\system.security.cryptography.protecteddata\\10.0.12\\system.security.cryptography.protecteddata.10.0.12.nupkg.sha512",
+    "C:\\Users\\Esther Andrade\\.nuget\\packages\\system.serviceprocess.servicecontroller\\10.0.12\\system.serviceprocess.servicecontroller.10.0.12.nupkg.sha512"
   ],
   "logs": []
 }

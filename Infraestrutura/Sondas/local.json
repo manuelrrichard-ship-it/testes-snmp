@@ -1,0 +1,12 @@
+{
+  "pop": "local",
+  "no": "principal",
+  "intervalo": 60,
+  "paralelismo": 6,
+  "descobrirLocal": true,
+  "equipamentos": [],
+  "sensores": [
+    { "id": "banco.tcp", "tipo": "tcp", "alvo": "127.0.0.1", "porta": 5432 },
+    { "id": "banco.sql", "tipo": "postgresql", "segredo": "NGS_CRED_BANCO", "depende": "banco.tcp" }
+  ]
+}

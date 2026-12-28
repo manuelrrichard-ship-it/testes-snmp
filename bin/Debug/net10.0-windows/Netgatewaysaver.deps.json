@@ -6,12 +6,13 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Netgatewaysaver/4.1.0-preview.8": {
+      "Netgatewaysaver/4.1.0-preview.72": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
-          "Netgatewaysaver.Core": "4.1.0-preview.8",
-          "Netgatewaysaver.Platform.Windows": "4.1.0-preview.8",
-          "runtime.android-arm.runtime.native.System.IO.Ports": "10.0.16"
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
+          "Netgatewaysaver.Noc": "4.1.0-preview.72",
+          "Netgatewaysaver.Platform.Windows": "4.1.0-preview.72",
+          "SSH.NET": "2026.0.1"
         },
         "runtime": {
           "Netgatewaysaver.dll": {}
@@ -49,22 +50,11 @@
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+      "Npgsql/9.0.4": {
         "runtime": {
-          "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
-          }
-        }
-      },
-      "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
-        },
-        "runtime": {
-          "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1325.6609"
+          "lib/net8.0/Npgsql.dll": {
+            "assemblyVersion": "9.0.4.0",
+            "fileVersion": "9.0.4.0"
           }
         }
       },
@@ -253,8 +243,7 @@
       },
       "SSH.NET/2026.0.1": {
         "dependencies": {
-          "BouncyCastle.Cryptography": "2.7.0",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
+          "BouncyCastle.Cryptography": "2.7.0"
         },
         "runtime": {
           "lib/net10.0/Renci.SshNet.dll": {
@@ -288,7 +277,7 @@
           }
         }
       },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
           "Lextm.SharpSnmpLib": "12.5.9",
@@ -303,10 +292,22 @@
           }
         }
       },
-      "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+      "Netgatewaysaver.Noc/4.1.0-preview.72": {
+        "dependencies": {
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
+          "Netgatewaysaver.PostgreSql": "4.1.0-preview.72"
+        },
+        "runtime": {
+          "Netgatewaysaver.Noc.dll": {
+            "assemblyVersion": "4.1.0.0",
+            "fileVersion": "4.1.0.0"
+          }
+        }
+      },
+      "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
         "dependencies": {
           "ManagedNativeWifi": "3.1.0",
-          "Netgatewaysaver.Core": "4.1.0-preview.8"
+          "Netgatewaysaver.Core": "4.1.0-preview.72"
         },
         "runtime": {
           "Netgatewaysaver.Platform.Windows.dll": {
@@ -314,11 +315,23 @@
             "fileVersion": "0.0.0.0"
           }
         }
+      },
+      "Netgatewaysaver.PostgreSql/4.1.0-preview.72": {
+        "dependencies": {
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
+          "Npgsql": "9.0.4"
+        },
+        "runtime": {
+          "Netgatewaysaver.PostgreSql.dll": {
+            "assemblyVersion": "4.1.0.0",
+            "fileVersion": "4.1.0.0"
+          }
+        }
       }
     }
   },
   "libraries": {
-    "Netgatewaysaver/4.1.0-preview.8": {
+    "Netgatewaysaver/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -351,19 +364,12 @@
       "path": "managednativewifi/3.1.0",
       "hashPath": "managednativewifi.3.1.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+    "Npgsql/9.0.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-3iE7UF7MQkCv1cxzCahz+Y/guQbTqieyxyaWKhrRO91itI9cOKO76OHeQDahqG4MmW5umr3CcCvGmK92lWNlbg==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/8.0.2",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-dL0QGToTxggRLMYY4ZYX5AMwBb+byQBd/5dMiZE07Nv73o6I5Are3C7eQTh7K2+A4ct0PVISSr7TZANbiNb2yQ==",
-      "path": "microsoft.extensions.logging.abstractions/8.0.3",
-      "hashPath": "microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512"
+      "sha512": "sha512-68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+      "path": "npgsql/9.0.4",
+      "hashPath": "npgsql.9.0.4.nupkg.sha512"
     },
     "PacketDotNet/1.4.8": {
       "type": "package",
@@ -512,12 +518,22 @@
       "path": "system.io.ports/10.0.16",
       "hashPath": "system.io.ports.10.0.16.nupkg.sha512"
     },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+    "Netgatewaysaver.Noc/4.1.0-preview.72": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Netgatewaysaver.PostgreSql/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -30,12 +30,20 @@ public sealed class AutenticadorLocal
     private static readonly TimeSpan DuracaoSessao = TimeSpan.FromHours(8);
     private static readonly TimeSpan DuracaoBloqueio = TimeSpan.FromMinutes(15);
     private static readonly JsonSerializerOptions JsonOptions = new() { MaxDepth = 8 };
-    private static readonly string Pasta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Netgatewaysaver", "Security");
-    private static readonly string Caminho = Path.Combine(Pasta, "users.dat");
+    private readonly string Pasta;
+    private readonly string Caminho;
     private readonly object _gate = new();
     private List<UsuarioLocal> _usuarios;
 
-    public AutenticadorLocal() => _usuarios = Carregar();
+    public AutenticadorLocal() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "Netgatewaysaver", "Security")) { }
+
+    internal AutenticadorLocal(string pasta)
+    {
+        Pasta = pasta;
+        Caminho = Path.Combine(pasta, "users.dat");
+        _usuarios = Carregar();
+    }
 
     public bool PrecisaCriarAdministradorInicial { get { lock (_gate) return _usuarios.Count == 0; } }
 

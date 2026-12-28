@@ -6,10 +6,10 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+      "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
         "dependencies": {
           "ManagedNativeWifi": "3.1.0",
-          "Netgatewaysaver.Core": "4.1.0-preview.8",
+          "Netgatewaysaver.Core": "4.1.0-preview.72",
           "System.Security.Cryptography.ProtectedData": "10.0.16"
         },
         "runtime": {
@@ -295,7 +295,7 @@
           }
         }
       },
-      "Netgatewaysaver.Core/4.1.0-preview.8": {
+      "Netgatewaysaver.Core/4.1.0-preview.72": {
         "dependencies": {
           "CommunityToolkit.Mvvm": "8.4.2",
           "Lextm.SharpSnmpLib": "12.5.9",
@@ -313,7 +313,7 @@
     }
   },
   "libraries": {
-    "Netgatewaysaver.Platform.Windows/4.1.0-preview.8": {
+    "Netgatewaysaver.Platform.Windows/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -514,7 +514,7 @@
       "path": "system.security.cryptography.protecteddata/10.0.16",
       "hashPath": "system.security.cryptography.protecteddata.10.0.16.nupkg.sha512"
     },
-    "Netgatewaysaver.Core/4.1.0-preview.8": {
+    "Netgatewaysaver.Core/4.1.0-preview.72": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
