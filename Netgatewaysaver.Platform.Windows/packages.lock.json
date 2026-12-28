@@ -4,9 +4,9 @@
     "net10.0": {
       "ManagedNativeWifi": {
         "type": "Direct",
-        "requested": "[3.1.0, )",
-        "resolved": "3.1.0",
-        "contentHash": "CbjX9ZPzOHim6BM0YUz7fiSi7JlQbhb0UiOxOvyTgXAt0OGQICrQr0d3qM2JNYLsDw8LD+JHmutQzjjj2QJ1ww=="
+        "requested": "[3.2.0, )",
+        "resolved": "3.2.0",
+        "contentHash": "LJ+o84MZsj4nziv283d7XfDsb4Vifj9h0cxx1pHxaCcXTbcdrdB1iYM4Fqf2h3kaWgG7yk9quTQBKWSbw6hPwQ=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Direct",
