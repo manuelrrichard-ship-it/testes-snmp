@@ -1,0 +1,26 @@
+{
+  "portal": "https://central.exemplo.net:8443/",
+  "ldap": {
+    "host": "dc.exemplo.net",
+    "porta": 636,
+    "baseDn": "DC=exemplo,DC=net",
+    "contaConsulta": "CN=consulta-ngs,OU=Servicos,DC=exemplo,DC=net",
+    "atributoUsuario": "sAMAccountName",
+    "atributoGrupos": "memberOf",
+    "regras": [
+      { "perfil": "leitura", "grupo": "CN=NGS-Leitura,OU=Grupos,DC=exemplo,DC=net" },
+      { "perfil": "operacao", "pop": "pop1", "grupo": "CN=NGS-POP1,OU=Grupos,DC=exemplo,DC=net" }
+    ]
+  },
+  "saml": {
+    "entidade": "https://central.exemplo.net/ngs",
+    "emissor": "https://idp.exemplo.net/id",
+    "sso": "https://idp.exemplo.net/sso",
+    "certificado": "C:/NGS/Certificados/idp-assinatura.cer",
+    "atributoGrupos": "groups",
+    "regras": [
+      { "perfil": "leitura", "grupo": "NGS-Leitura" },
+      { "perfil": "operacao", "pop": "pop1", "grupo": "NGS-POP1" }
+    ]
+  }
+}

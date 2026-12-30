@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>4.1.0-preview.127</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Netgatewaysaver.Sonda" />
+    <InternalsVisibleTo Include="Netgatewaysaver.Core.Tests" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Netgatewaysaver.Core/Netgatewaysaver.Core.csproj"/>
+    <ProjectReference Include="../Netgatewaysaver.PostgreSql/Netgatewaysaver.PostgreSql.csproj"/>
+    <EmbeddedResource Include="Web/*" LogicalName="Web/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

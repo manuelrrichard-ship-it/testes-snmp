@@ -1,0 +1,7 @@
+[
+  {"id":"router.fan","tipo":"mikrotik.fan1","alvo":"10.10.10.10","porta":161,"campo":"v3","segredo":"NGS_CRED_ROUTER"},
+  {"id":"router.saude","tipo":"mikrotik.gauge","alvo":"10.10.10.10","porta":161,"campo":"v3|13","segredo":"NGS_CRED_ROUTER"},
+  {"id":"switch.optica","tipo":"cisco.entity.sensor","alvo":"10.10.10.11","porta":161,"campo":"v3|2061","segredo":"NGS_CRED_SWITCH"},
+  {"id":"ups.apc.autonomia","tipo":"apc.bateria.autonomia","alvo":"10.10.10.12","porta":161,"campo":"v3","segredo":"NGS_CRED_UPS","min":15},
+  {"id":"ups.eaton.carga","tipo":"eaton.bateria.carga","alvo":"10.10.10.13","porta":161,"campo":"v3","segredo":"NGS_CRED_EATON","min":50}
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mail-login",
+    "tipo": "imaps.login.oauth",
+    "alvo": "outlook.office365.com",
+    "porta": 993,
+    "campo": "monitor@empresa.example",
+    "segredo": "NGS_CRED_MAILOAUTH_CAIXA",
+    "max": 15000
+  },
+  {
+    "id": "mail-naolidas",
+    "tipo": "imaps.naolidas.oauth",
+    "alvo": "outlook.office365.com",
+    "porta": 993,
+    "campo": "monitor@empresa.example",
+    "segredo": "NGS_CRED_MAILOAUTH_CAIXA"
+  },
+  {
+    "id": "mail-entrega",
+    "tipo": "email.transacao.oauth",
+    "alvo": "smtp.office365.com",
+    "porta": 587,
+    "campo": "outlook.office365.com",
+    "segredo": "NGS_CRED_MAILOAUTH_TRANSACAO",
+    "max": 60000
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "azure.vm.cpu",
+    "tipo": "azure.vm.cpu",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Compute/virtualMachines/minha-vm",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "azure.vm.estado",
+    "tipo": "azure.vm.estado",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Compute/virtualMachines/minha-vm",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "azure.storage.capacidade",
+    "tipo": "azure.storage.capacidade",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Storage/storageAccounts/meustorage",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "azure.sql.cpu",
+    "tipo": "azure.sql.cpu",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Sql/servers/meuservidor/databases/meubanco",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "azure.sql.pool.cpu",
+    "tipo": "azure.sql.pool.cpu",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Sql/servers/meuservidor/elasticPools/meupool",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "azure.web.http5xx",
+    "tipo": "azure.web.http5xx",
+    "alvo": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/teste/providers/Microsoft.Web/sites/meu-app",
+    "segredo": "NGS_CRED_AZUREAPP"
+  },
+  {
+    "id": "gcp.compute.cpu",
+    "tipo": "gcp.compute.cpu",
+    "alvo": "projeto-teste",
+    "campo": "123456789012345678",
+    "segredo": "NGS_CRED_GCPSVC"
+  },
+  {
+    "id": "gcp.sql.estado",
+    "tipo": "gcp.sql.estado",
+    "alvo": "projeto-teste",
+    "campo": "projeto-teste:meu-banco",
+    "segredo": "NGS_CRED_GCPSVC"
+  },
+  {
+    "id": "gcp.sql.cpu",
+    "tipo": "gcp.sql.cpu",
+    "alvo": "projeto-teste",
+    "campo": "projeto-teste:meu-banco",
+    "segredo": "NGS_CRED_GCPSVC"
+  }
+]

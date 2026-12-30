@@ -1,0 +1,4 @@
+[
+  {"nome":"push-noc-android","provedor":"fcm","token":"SUBSTITUIR_PELO_TOKEN_REAL","credencial":"C:/NGS/privado/firebase-adminsdk.json","projeto":"substituir-projeto"},
+  {"nome":"push-noc-ios","provedor":"apns","token":"SUBSTITUIR_PELO_TOKEN_REAL","credencial":"C:/NGS/privado/AuthKey.p8","equipeApple":"XXXXXXXXXX","chaveApple":"YYYYYYYYYY","ambiente":"sandbox"}
+]

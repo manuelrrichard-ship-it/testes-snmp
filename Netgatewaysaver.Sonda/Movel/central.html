@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operação · Netgatewaysaver</title><link rel="stylesheet" href="/painel.css">
+<meta name="theme-color" content="#080B0A"><script defer src="/central.js"></script></head><body>
+<header><div class="identidade"><strong class="marca">LINKVIA_</strong><span>Netgatewaysaver</span></div><button id="sair" hidden>Fechar painel</button></header>
+<main><h1>Central de operação</h1>
+<form id="login" class="acesso"><label for="token">Chave da API, token de acesso federado ou Windows</label>
+<input type="password" id="token" autocomplete="off" maxlength="8185" placeholder="Deixe vazio para usar o Windows">
+<button>Entrar</button> <button type="button" id="federar" hidden>Entrar com identidade corporativa</button></form>
+<form id="login-ldap" class="acesso" hidden><label for="usuario-ldap">Usuário LDAP</label><input id="usuario-ldap" autocomplete="username" maxlength="256" required>
+<label for="senha-ldap">Senha do diretório</label><input type="password" id="senha-ldap" autocomplete="current-password" maxlength="4096" required><button>Entrar com LDAP</button></form>
+<button id="login-saml" hidden>Entrar com SAML</button>
+<p role="status" id="aviso" class="estado"></p><section id="area" hidden>
+<nav aria-label="Módulos da central"><button id="nos">Nós</button> <button id="sondas">Sondas</button> <button id="incidentes">Incidentes</button> <button id="auditoria">Auditoria</button> <button id="relatorios">Relatórios</button> <button id="cadastro-noc" hidden>Cadastro NOC</button></nav>
+<h2 id="titulo"></h2><div id="itens"></div></section></main></body></html>

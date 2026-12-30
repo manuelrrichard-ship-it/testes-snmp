@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mqtt-temperatura",
+    "tipo": "mqtt.valor",
+    "alvo": "mqtt.exemplo.interno",
+    "porta": 8883,
+    "campo": "rack/temperatura",
+    "segredo": "NGS_CRED_MQTTDATA_BROKER",
+    "unidade": "C"
+  },
+  {
+    "id": "mqtt-watts",
+    "tipo": "mqtt.json",
+    "alvo": "mqtt.exemplo.interno",
+    "porta": 8883,
+    "campo": "rack/energia|/entrada/watts",
+    "segredo": "NGS_CRED_MQTTDATA_BROKER",
+    "unidade": "W"
+  },
+  {
+    "id": "mqtt-ativos",
+    "tipo": "mqtt.topicos",
+    "alvo": "mqtt.exemplo.interno",
+    "porta": 8883,
+    "campo": "rack/temperatura,rack/energia",
+    "segredo": "NGS_CRED_MQTTDATA_BROKER"
+  }
+]

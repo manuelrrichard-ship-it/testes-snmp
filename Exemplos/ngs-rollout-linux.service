@@ -1,0 +1,18 @@
+[Unit]
+Description=Atualização sequencial assinada das sondas Netgatewaysaver Linux
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ngs-controlador
+Group=ngs-controlador
+WorkingDirectory=/srv/ngs-controlador
+ExecStart=/usr/bin/python3 /srv/ngs-controlador/distribuir-atualizacao-linux.py --config /srv/ngs-controlador/config.json
+TimeoutStartSec=0
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/ngs-controlador
+ProtectHome=true

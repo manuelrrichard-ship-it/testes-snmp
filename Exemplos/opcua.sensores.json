@@ -1,0 +1,28 @@
+[
+  {
+    "id": "opc-estado",
+    "tipo": "opcua.estado",
+    "alvo": "clp.exemplo.interno",
+    "porta": 4840,
+    "campo": "",
+    "segredo": "NGS_CRED_OPCUA_SERVIDOR"
+  },
+  {
+    "id": "opc-temp",
+    "tipo": "opcua.valor",
+    "alvo": "clp.exemplo.interno",
+    "porta": 4840,
+    "campo": "ns=2;s=Rack.Temperatura",
+    "segredo": "NGS_CRED_OPCUA_SERVIDOR",
+    "unidade": "C"
+  },
+  {
+    "id": "opc-cert",
+    "tipo": "opcua.certificado.dias",
+    "alvo": "clp.exemplo.interno",
+    "porta": 4840,
+    "campo": "",
+    "segredo": "NGS_CRED_OPCUA_SERVIDOR",
+    "min": 30
+  }
+]

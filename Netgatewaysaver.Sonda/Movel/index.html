@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080B0A">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/icone192.png">
+  <title>Netgatewaysaver · Plantão</title>
+  <link rel="stylesheet" href="/painel.css">
+  <script src="/painel.js" defer></script>
+</head>
+<body>
+  <header><div class="identidade"><strong class="marca">LINKVIA_</strong><span>Netgatewaysaver</span></div><button id="sair" hidden>Sair</button></header>
+  <main>
+    <button id="instalar" hidden>Instalar painel</button>
+    <p role="status" id="rede"></p>
+    <section id="acesso" class="acesso">
+      <h1>Plantão</h1>
+      <p>Consulte o estado dos sensores do seu POP e a disponibilidade na última hora.</p>
+      <label for="chave">Chave de leitura</label>
+      <input type="password" autocomplete="off" spellcheck="false" id="chave" maxlength="64">
+      <button id="abrir">Consultar POP</button>
+    </section>
+    <p id="status" role="status" class="estado"></p>
+    <section id="dados" hidden>
+      <h1 id="pop"></h1><p id="tempo"></p>
+      <div class="contagem"><b id="total"></b><button id="atualizar">Atualizar</button></div>
+      <label for="busca">Localizar sensor</label><input type="search" id="busca" maxlength="96" autocomplete="off">
+      <label><input type="checkbox" id="filtrar"> Somente pendências</label>
+      <button id="alertar">Ativar avisos com a tela aberta</button>
+      <div id="lista"></div>
+      <p>O SLA considera o tempo medido. A cobertura mostra a parcela observada na última hora.</p>
+    </section>
+  </main>
+</body>
+</html>

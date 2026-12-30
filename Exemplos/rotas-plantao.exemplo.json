@@ -1,0 +1,24 @@
+{
+  "destinosSmtp": [
+    {"nome": "smtp-plantao-a", "destinatarios": ["plantao-a@example.invalid"]},
+    {"nome": "smtp-plantao-b", "destinatarios": ["plantao-b@example.invalid"]},
+    {"nome": "smtp-coordenacao", "destinatarios": ["coordenacao@example.invalid"]}
+  ],
+  "regras": [
+    {
+      "tipo": "qualquer", "equipe": "noc", "dias": [],
+      "datasIncluidas": ["2026-12-25", "2027-01-01"],
+      "canais": ["smtp-coordenacao"],
+      "fusoMinutos": -180
+    },
+    {
+      "tipo": "qualquer", "equipe": "noc",
+      "dias": [1,2,3,4,5,6,7],
+      "inicio": "18:00", "fim": "08:00",
+      "fusoMinutos": -180,
+      "canais": ["smtp-coordenacao"],
+      "inicioRodizio": "2026-12-21", "rodizioDias": 7,
+      "rodizioCanais": [["smtp-plantao-a"], ["smtp-plantao-b"]]
+    }
+  ]
+}

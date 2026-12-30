@@ -1,0 +1,93 @@
+[
+  {
+    "id": "aws.ec2.cpu",
+    "tipo": "aws.ec2.cpu",
+    "alvo": "sa-east-1",
+    "campo": "i-0123456789abcdef0",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.ebs.leitura",
+    "tipo": "aws.ebs.leitura",
+    "alvo": "sa-east-1",
+    "campo": "vol-0123456789abcdef0",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.rds.cpu",
+    "tipo": "aws.rds.cpu",
+    "alvo": "sa-east-1",
+    "campo": "meu-rds",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.cache.cpu",
+    "tipo": "aws.cache.cpu",
+    "alvo": "sa-east-1",
+    "campo": "meu-cache|0001",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.elb.saudaveis",
+    "tipo": "aws.elb.saudaveis",
+    "alvo": "sa-east-1",
+    "campo": "meu-elb",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.alb.pedidos",
+    "tipo": "aws.alb.pedidos",
+    "alvo": "sa-east-1",
+    "campo": "app/meu-alb/0123456789abcdef",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.alb.target.saudaveis",
+    "tipo": "aws.alb.target.saudaveis",
+    "alvo": "sa-east-1",
+    "campo": "app/meu-alb/0123456789abcdef|targetgroup/meu-grupo/0123456789abcdef",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.nlb.fluxos",
+    "tipo": "aws.nlb.fluxos",
+    "alvo": "sa-east-1",
+    "campo": "net/meu-nlb/0123456789abcdef",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.nlb.target.saudaveis",
+    "tipo": "aws.nlb.target.saudaveis",
+    "alvo": "sa-east-1",
+    "campo": "net/meu-nlb/0123456789abcdef|targetgroup/meu-grupo/0123456789abcdef",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.sqs.visiveis",
+    "tipo": "aws.sqs.visiveis",
+    "alvo": "sa-east-1",
+    "campo": "minha-fila",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.sns.publicadas",
+    "tipo": "aws.sns.publicadas",
+    "alvo": "sa-east-1",
+    "campo": "meu-topico",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "aws.lambda.invocacoes",
+    "tipo": "aws.lambda.invocacoes",
+    "alvo": "sa-east-1",
+    "campo": "minha-funcao",
+    "segredo": "NGS_CRED_AWS"
+  },
+  {
+    "id": "alarme",
+    "tipo": "aws.alarm",
+    "alvo": "sa-east-1",
+    "campo": "alarme-cpu",
+    "segredo": "NGS_CRED_AWS"
+  }
+]

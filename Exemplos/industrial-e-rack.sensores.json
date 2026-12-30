@@ -1,0 +1,9 @@
+[
+  {"id":"clp.temperatura","tipo":"modbus.leitura","alvo":"192.168.50.10","porta":502,"campo":"1|4|0|i16|be","fator":0.1,"unidade":"°C"},
+  {"id":"clp.ventilador.estado","tipo":"modbus.leitura","alvo":"192.168.50.10","porta":502,"campo":"1|2|0|bit|be","unidade":"estado"},
+  {"id":"ups.autonomia","tipo":"ups.autonomia","alvo":"192.168.50.20","porta":161,"campo":"v3","segredo":"NGS_CRED_UPS","min":10},
+  {"id":"ups.saida.carga.1","tipo":"ups.saida.carga","alvo":"192.168.50.20","porta":161,"campo":"v3|1","segredo":"NGS_CRED_UPS","max":90},
+  {"id":"rack.sensor","tipo":"entity.sensor","alvo":"192.168.50.30","porta":161,"campo":"v3|100","segredo":"NGS_CRED_RACK"},
+  {"id":"servidor.storage","tipo":"host.storage.percentual","alvo":"192.168.50.40","porta":161,"campo":"v3|1","segredo":"NGS_CRED_SERVIDOR","max":85},
+  {"id":"equip.sysdescr","tipo":"snmp.texto","alvo":"192.168.50.40","porta":161,"campo":"v3|1.3.6.1.2.1.1.1.0|contem|Linux","segredo":"NGS_CRED_SERVIDOR","min":1}
+]

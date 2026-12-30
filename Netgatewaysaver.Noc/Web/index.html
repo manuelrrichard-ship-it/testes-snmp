@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linkvia · Netgatewaysaver | Central de operações</title>
+  <link rel="stylesheet" href="/leaflet.css">
+  <link rel="stylesheet" href="/estilo.css">
+  <script defer src="/leaflet.js"></script>
+  <script defer src="/fluxos.js"></script>
+  <script defer src="/paineis.js"></script>
+  <script defer src="/biblioteca.js"></script>
+  <script defer src="/gestao.js"></script>
+  <script defer src="/plano.js"></script>
+  <script defer src="/operacao.js"></script>
+  <script defer src="/engenharia.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/linkvia-layout.js"></script>
+</head>
+<body>
+  <a class="pular" href="#ferramentas">Ir para o conteúdo</a>
+  <header class="topo-linkvia">
+    <div class="brand"><svg viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 26V10L18 3l13 7v16l-13 7zM5 10l13 8 13-8M18 18v15"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>LINKVIA<span>_</span></div>
+    <div class="area"><strong>Netgatewaysaver</strong><span>Central de operações</span></div>
+    <span id="clock">Conectando…</span>
+  </header>
+  <main class="workspace">
+    <nav id="tabs" aria-label="Módulos da central" hidden>
+      <div class="nav-head"><h2>Módulos</h2><button id="alternar-modulos" class="nav-toggle" type="button" aria-expanded="true" aria-controls="grupos-modulos">Módulos</button><label for="modulos-busca" class="sr-only">Localizar módulo</label><input id="modulos-busca" type="search" placeholder="Buscar módulo" autocomplete="off"></div>
+      <div id="grupos-modulos">
+      <div class="nav-group">
+        <h3>Operação</h3>
+        <button data-tab="paineis" data-termos="dashboard gráficos tv indicadores">Painéis</button>
+        <button data-tab="alarmes" data-termos="incidentes eventos notificação">Alarmes</button>
+        <button data-tab="sondas" data-termos="provisionamento plano coleta sla relatórios">Sondas e SLA</button>
+        <button data-tab="impacto" data-termos="contingência falha caminhos">Impacto e rotas</button>
+      </div>
+      <div class="nav-group">
+        <h3>Infraestrutura</h3>
+        <button data-tab="isp" data-termos="equipamentos pop modelos ordens relatórios fabricante">Rede ISP</button>
+        <button data-tab="mapa" data-termos="geografia pontos gps olt cto">Mapa de rede</button>
+        <button data-tab="logica" data-termos="conexões lldp cdp enlaces">Topologia</button>
+        <button data-tab="sensores" data-termos="snmp mib monitoramento histórico descoberta">Sensores</button>
+        <button data-tab="interfaces" data-termos="portas switch óptica dwdm">Interfaces</button>
+      </div>
+      <div class="nav-group">
+        <h3>Engenharia</h3>
+        <button data-tab="chassi" data-termos="inventário físico chassis placa slot porta gerenciamento entidade">Inventário físico</button>
+        <button data-tab="optica" data-termos="dwdm otn comprimento de onda espectro canal osnr ber potência">NMS óptico</button>
+        <button data-tab="vlan-stp" data-termos="vlan pvst mstp stp tagged untagged pvid">VLAN / STP</button>
+        <button data-tab="camada-dois" data-termos="stp rstp bridge spanning tree etherchannel lacp lag loop mac">Engenharia L2</button>
+        <button data-tab="ipam" data-termos="endereços ip sub-redes cidr ipv4 ipv6 gateway vrf vlan">IPAM</button>
+        <button data-tab="topologia-integrada" data-termos="topologia física lógica camadas l1 l2 l3 mpls vizinho circuito">Topologia integrada</button>
+        <button data-tab="previsao-engenharia" data-termos="previsão capacidade tendência engenharia preditiva saturação correlação">Engenharia preditiva</button>
+        <button data-tab="dcim" data-termos="rack datacenter dcim energia retificadora pdu ups ambiente temperatura">DCIM / Racks</button>
+        <button data-tab="poe" data-termos="cftv camera poe switch potência câmera energia">PoE / CFTV</button>
+        <button data-tab="redundancia" data-termos="contingência n-1 n-2 srlg redundância falhas capacidade">Redundância N-1/N-2</button>
+        <button data-tab="painel-backbone" data-termos="painel backbone mpls engenharia tráfego srlg capacidade topologia">Painel do backbone</button>
+        <button data-tab="optica-preventiva" data-termos="dwdm óptica preventiva degradação osnr potência ber contingência">Contingência óptica</button>
+        <button data-tab="simulador-backbone" data-termos="simulador n-1 n-2 pop roteador falha mpls bgp prefixo">Simulador de backbone</button>
+        <button data-tab="contingencia-backbone" data-termos="contingência engenharia tráfego mpls bgp capacidade simulação prefixo">Contingência BGP/MPLS</button>
+        <button data-tab="backbone-bgp" data-termos="bgp ospf mpls prefixo next hop local preference contingência">BGP / MPLS</button>
+        <button data-tab="backbone-vrf" data-termos="vrf l3vpn rd route distinguisher route target vpn">VRFs MPLS</button>
+        <button data-tab="backbone-mpls" data-termos="backbone mpls te labels lsp rsvp proteção cross connect">Backbone MPLS</button>
+        <button data-tab="rotas" data-termos="bgp ospf mpls fdb mac tabelas">Roteamento e L2</button>
+        <button data-tab="fluxos" data-termos="netflow sflow ipfix tráfego">Fluxos</button>
+      </div>
+      <p id="modulos-vazio" role="status" hidden>Nenhum módulo encontrado.</p>
+      </div>
+    </nav>
+    <div class="workspace-cabecalho">
+      <h1>Central de operações</h1>
+      <button id="alternar-inventario" type="button" aria-controls="inventario" aria-expanded="true" hidden>Ocultar inventário</button>
+    </div>
+    <section id="stats" aria-label="Indicadores da rede" hidden></section>
+    <div id="alerta" role="status" hidden></div>
+    <div id="layout" hidden>
+      <aside id="inventario" aria-label="Inventário de rede">
+        <div class="linha">
+          <h2>Inventário</h2>
+          <button id="novo" class="link">＋ Ponto</button>
+        </div>
+        <label class="sr-only" for="busca">Filtrar inventário</label>
+        <input type="search" id="busca" placeholder="Nome, POP, tipo ou IP">
+        <div id="lista"></div>
+      </aside>
+      <section id="centro" aria-label="Módulo ativo">
+        <div id="ferramentas" class="linha" tabindex="-1"></div>
+        <div id="geo" class="mapa"></div>
+        <div id="grafo" class="mapa" hidden></div>
+        <div id="legenda"></div>
+        <div id="conteudo"></div>
+      </section>
+    </div>
+    <section id="detalhe" aria-label="Detalhes do ativo" hidden></section>
+    <footer>Netgatewaysaver · 4.1.0-preview.127 <span id="rodape"></span></footer>
+  </main>
+  <dialog id="janela" aria-labelledby="titulo">
+    <div class="linha"><h2 id="titulo"></h2><button class="link" id="fechar" aria-label="Fechar">✕</button></div>
+    <form id="form"></form>
+    <div id="erro" role="alert"></div>
+  </dialog>
+</body>
+</html>

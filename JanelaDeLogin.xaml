@@ -1,0 +1,55 @@
+<Window x:Class="Netgatewaysaver.JanelaDeLogin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Linkvia | Acesso seguro" Height="650" Width="860" MinHeight="510" MinWidth="650"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Background="{StaticResource InkBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Background="{StaticResource DeckBrush}" Padding="12">
+                <DockPanel>
+                    <Border DockPanel.Dock="Left" Background="{StaticResource AccentBrush}" Padding="12,8" CornerRadius="6">
+                        <TextBlock Text="LINKVIA_" FontFamily="Consolas" FontWeight="Bold" FontSize="19" Foreground="{StaticResource InkBrush}"/>
+                    </Border>
+                    <TextBlock Text="Netgatewaysaver  /  Acesso local" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{StaticResource MuteBrush}" TextWrapping="Wrap" Margin="12,0,0,0"/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Row="1" Margin="0,12,0,12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{StaticResource LinkviaGridBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Engenharia de redes" FontFamily="Segoe UI" Foreground="{StaticResource AccentBrush}" FontSize="13" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                        <TextBlock Text="OPERAÇÕES&#x0a;DE REDE" FontFamily="Segoe UI" FontSize="32" FontWeight="SemiBold" Margin="0,15,0,0" TextWrapping="Wrap"/>
+                        <Border Height="3" Width="70" HorizontalAlignment="Left" Background="{StaticResource AccentBrush}" Margin="0,18,0,18"/>
+                        <TextBlock Text="Monitoramento, inventário e diagnóstico de infraestrutura." TextWrapping="Wrap" Foreground="{StaticResource MuteBrush}" FontSize="14"/>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,1" Margin="0,24,0,0" Padding="0,12">
+                            <TextBlock Text="Acesso restrito a operadores autorizados." TextWrapping="Wrap" Foreground="{StaticResource TextBrush}" FontSize="13"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="22" Margin="10,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Acessar plataforma" FontFamily="Segoe UI" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="Descricao" Text="Entre com suas credenciais corporativas locais." Foreground="{StaticResource MuteBrush}" TextWrapping="Wrap" Margin="0,6,0,18"/>
+                        <Label Content="_Usuário" Target="{Binding ElementName=UsuarioInput}" Padding="0,0,0,6"/>
+                        <TextBox x:Name="UsuarioInput" TabIndex="0" AutomationProperties.Name="Usuário" IsReadOnly="False" Style="{x:Null}" Focusable="True" IsTabStop="True" IsHitTestVisible="True" IsEnabled="True" FontSize="16" CaretBrush="#FFFFFF" SelectionBrush="#236448" BorderThickness="1" VerticalContentAlignment="Center" Height="46" Padding="10,6" Background="#18231E" Foreground="#FFFFFF" BorderBrush="#618474"/>
+                        <Label Content="_Senha" Target="{Binding ElementName=SenhaInput}" Padding="0,15,0,6"/>
+                        <PasswordBox x:Name="SenhaInput" TabIndex="1" AutomationProperties.Name="Senha" Style="{x:Null}" Focusable="True" IsTabStop="True" IsHitTestVisible="True" IsEnabled="True" FontSize="16" CaretBrush="#FFFFFF" SelectionBrush="#236448" BorderThickness="1" VerticalContentAlignment="Center" Height="46" Padding="10,6" Background="#18231E" Foreground="#FFFFFF" BorderBrush="#618474"/>
+                        <TextBlock x:Name="ConfirmacaoLabel" Text="Confirmar senha" Foreground="{StaticResource TextBrush}" Margin="0,15,0,6" Visibility="Collapsed"/>
+                        <PasswordBox x:Name="ConfirmacaoInput" TabIndex="2" AutomationProperties.Name="Confirmar senha" Style="{x:Null}" Focusable="True" IsTabStop="True" IsHitTestVisible="True" IsEnabled="True" FontSize="16" CaretBrush="#FFFFFF" SelectionBrush="#236448" BorderThickness="1" VerticalContentAlignment="Center" Height="46" Padding="10,6" Background="#18231E" Foreground="#FFFFFF" BorderBrush="#618474" Visibility="Collapsed"/>
+                        <TextBlock x:Name="Mensagem" Foreground="{StaticResource BadBrush}" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="AcaoButton" Style="{StaticResource Primary}" TabIndex="3" IsDefault="True" Content="Entrar" MinHeight="46" Margin="0,18,0,0" Click="AoAcionar"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,12">
+                <TextBlock Text="Credenciais protegidas localmente  •  Linkvia / Netgatewaysaver" Foreground="{StaticResource MuteBrush}" FontFamily="Segoe UI" FontSize="12" TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>

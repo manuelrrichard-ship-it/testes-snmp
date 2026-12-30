@@ -1,0 +1,11 @@
+{
+  "ativo": false,
+  "lote": "/srv/ngs-controlador/lote",
+  "publica": "/srv/ngs-controlador/publicador.pem",
+  "fingerprintSha256": "",
+  "knownHosts": "/srv/ngs-controlador/known_hosts",
+  "identidade": "/srv/ngs-controlador/id_ngs",
+  "usuario": "ngs-update",
+  "porta": 22,
+  "hosts": ["sonda1.exemplo.net", "sonda2.exemplo.net"]
+}
